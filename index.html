@@ -750,7 +750,23 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
   <div id="ownerActiveBox" class="hide">
    <div class="field" style="margin-top:14px"><label>Nova chave mestra</label><input id="ownerNewRecoveryKey" type="password" autocomplete="new-password" minlength="10" placeholder="Use somente para trocar a chave"></div>
    <div class="appModalActions" style="margin-top:12px"><button class="secondary" onclick="changeOwnerRecoveryKey()">Trocar chave mestra</button></div>
-   <small class="help">Gestão detalhada de funcionários e permissões será habilitada na próxima etapa. Passkey/biometria será adicionada depois sem armazenar biometria no catálogo.</small>
+   <small class="help">A chave mestra é somente para recuperação. O acesso diário usa a conta autorizada.</small>
+   <div style="height:1px;background:#eadccd;margin:18px 0"></div>
+   <h4 style="margin:0 0 10px">Administradores e funcionários</h4>
+   <div class="field"><label>E-mail da conta já cadastrada</label><input id="staffEmail" type="email" autocomplete="off" placeholder="pessoa@email.com"></div>
+   <div class="field" style="margin-top:10px"><label>Função</label><select id="staffRole"><option value="admin_total">Administrador Total</option><option value="funcionario">Funcionário</option></select></div>
+   <div id="staffPermissions" style="margin-top:12px;padding:12px;border:1px solid #eadccd;border-radius:14px;background:#fffaf4">
+    <small class="help" style="display:block;margin-bottom:8px">Permissões do Funcionário</small>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="produtos"> Produtos e imagens</label>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="estoque"> Estoque</label>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="preparacao"> Preparação de pedidos</label>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="faturamento"> Pedidos / faturamento</label>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="clientes"> Clientes</label>
+    <label style="display:block;margin:7px 0"><input type="checkbox" data-staff-permission="precos"> Preços e atacado</label>
+   </div>
+   <div class="appModalActions" style="margin-top:12px"><button class="primary" onclick="saveStaffAccess()">SALVAR ACESSO</button><button class="danger" onclick="removeStaffAccess()">REMOVER ACESSO</button></div>
+   <div id="staffAdminList" style="margin-top:14px"><small class="help">Carregando equipe autorizada…</small></div>
+   <small class="help">Somente o Owner pode conceder ou remover autoridade administrativa. Passkey/biometria será adicionada na etapa final.</small>
   </div>
   <div class="appModalActions" style="margin-top:18px"><button class="secondary" onclick="closeOwnerSecurity()">Fechar</button></div>
  </div>
@@ -774,13 +790,13 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
 <main>
 <section id="loginBox" class="admin adminWorkspace hide">
  <div class="adminWorkspaceHeader"><button class="adminBack" onclick="closeLogin()">‹</button><h2>Ajustes e atualização</h2></div>
- <div class="loginInner"><h3 style="margin-top:0">Acesso administrativo</h3><div class="field"><label>Código de acesso</label><input id="adminPassword" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Digite o código" value=""></div><div class="row"><button class="primary" id="adminLoginButton" onclick="loginAdmin()">ENTRAR</button></div><small class="help">O código é solicitado novamente sempre que a página é recarregada.</small></div>
+ <div class="loginInner"><h3 style="margin-top:0">Acesso administrativo</h3><div class="appModalMessage">Use uma conta autorizada no ALMAMACK. Clientes comuns não têm acesso à administração.</div><div class="row"><button class="primary" id="adminLoginButton" onclick="loginAdmin()">VERIFICAR MINHA CONTA</button><button class="secondary" onclick="openClientAccount()">ENTRAR / TROCAR CONTA</button></div><small class="help">A autoridade é validada no ALMAMACK como Owner, Administrador Total ou Funcionário com permissão.</small></div>
 </section>
 
 
 <section id="deleteAuthBox" class="admin adminWorkspace hide">
  <div class="adminWorkspaceHeader"><button class="adminBack" onclick="closeOrdersAccess()">‹</button><h2>Pedidos / faturamento</h2></div>
- <div class="loginInner"><h3 style="margin-top:0">Acesso ao faturamento</h3><div class="field"><label>Código de acesso</label><input id="deletePermissionPassword" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="Digite o código" value=""></div><div class="row"><button class="primary" onclick="confirmOrdersAccess()">ENTRAR</button></div><small class="help">Digite o código para acessar Pedidos / faturamento.</small></div>
+ <div class="loginInner"><h3 style="margin-top:0">Acesso ao faturamento</h3><div class="appModalMessage">O ALMAMACK verificará sua função e permissão para pedidos/faturamento.</div><div class="row"><button class="primary" onclick="confirmOrdersAccess()">VERIFICAR ACESSO</button></div><small class="help">Owner e Administrador Total têm acesso. Funcionários precisam da permissão correspondente.</small></div>
 </section>
 
 <section id="privatePanel" class="admin adminWorkspace hide">
@@ -1594,7 +1610,14 @@ function openOrdersSettings(){
  if(field){field.value='';setTimeout(()=>field.focus(),80)}
 }
 function closeOrdersAccess(){document.getElementById('deleteAuthBox')?.classList.add('hide');let f=document.getElementById('deletePermissionPassword');if(f)f.value='';document.body.classList.remove('modal-open')}
-function confirmOrdersAccess(){let field=document.getElementById('deletePermissionPassword'),code=(field?.value||'').trim();if(!code)return appNotice('Digite o código de acesso.','Código necessário','warning');if(code!=='44829'){if(field){field.value='';field.focus()}return appNotice('Código incorreto.','Acesso negado','warning')}closeOrdersAccess();ordersPanelOpen=true;document.getElementById('ordersAdmin').classList.remove('hide');document.body.classList.add('modal-open');loadAdminOrders()}
+async function confirmOrdersAccess(){
+ try{
+  const access=await almamackRpc('meu_acesso_almamack');
+  const allowed=!!(access?.is_owner||access?.role==='admin_total'||(access?.role==='funcionario'&&access?.permissions?.faturamento===true));
+  if(!allowed)return appNotice('Sua conta não possui permissão para Pedidos / faturamento.','Acesso negado','warning');
+  closeOrdersAccess();ordersPanelOpen=true;document.getElementById('ordersAdmin').classList.remove('hide');document.body.classList.add('modal-open');loadAdminOrders();
+ }catch(e){appNotice('Entre com uma conta administrativa autorizada.','Sessão necessária','warning')}
+}
 function openClientsSettings(){clientsPanelOpen=true;document.getElementById("clientsAdmin").classList.remove("hide");loadAdminClients()}
 function closeAdminSubpage(id){document.getElementById(id)?.classList.add("hide");if(id==="admin"){editingAdmin=false;document.body.classList.remove("products-edit-mode");let cat=document.getElementById("catalog");if(cat&&catalogHomeParent){if(catalogHomeNext&&catalogHomeNext.parentNode===catalogHomeParent)catalogHomeParent.insertBefore(cat,catalogHomeNext);else catalogHomeParent.appendChild(cat)}}if(id==="ordersAdmin")ordersPanelOpen=false;if(id==="clientsAdmin")clientsPanelOpen=false;render()}
 
@@ -2054,7 +2077,7 @@ async function openOwnerSecurity(){
  try{
   const access=await almamackRpc('meu_acesso_almamack');
   if(!access?.is_admin)throw new Error('ADMIN_REQUIRED');
-  if(access.is_owner){if(status)status.textContent='Owner ativo nesta conta. As ações sensíveis são validadas pelo ALMAMACK.';active?.classList.remove('hide');}
+  if(access.is_owner){if(status)status.textContent='Owner ativo nesta conta. As ações sensíveis são validadas pelo ALMAMACK.';active?.classList.remove('hide');document.getElementById('staffRole')?.addEventListener('change',staffRoleChanged,{once:false});staffRoleChanged();loadStaffAdmins();}
   else{if(status)status.textContent='Sua conta é administradora. Ainda não existe um Owner configurado ou esta conta ainda não é Owner.';init?.classList.remove('hide');}
  }catch(e){
   if(status)status.textContent='Conecte primeiro sua conta administradora ao Supabase central em “Conexão Supabase”.';
@@ -2072,17 +2095,39 @@ async function changeOwnerRecoveryKey(){
  if(key.length<10)return appNotice('Use uma nova chave com pelo menos 10 caracteres.','Chave muito curta','warning');
  try{await almamackRpc('owner_alterar_chave_recuperacao',{p_new_key:key});document.getElementById('ownerNewRecoveryKey').value='';appNotice('A chave mestra foi atualizada no ALMAMACK.','Chave atualizada','success')}catch(e){appNotice(String(e.message||e),'Não foi possível trocar a chave','warning')}
 }
+
+function staffPermissionsPayload(){
+ const out={};document.querySelectorAll('[data-staff-permission]').forEach(x=>out[x.dataset.staffPermission]=!!x.checked);return out;
+}
+function staffRoleChanged(){const role=document.getElementById('staffRole')?.value;const box=document.getElementById('staffPermissions');if(box)box.style.opacity=role==='funcionario'?'1':'.45'}
+async function loadStaffAdmins(){
+ const mount=document.getElementById('staffAdminList');if(!mount)return;
+ try{
+  const rows=await almamackRpc('owner_listar_equipe');
+  mount.innerHTML=(rows||[]).map(r=>`<div style="padding:10px 0;border-top:1px solid #eadccd"><b>${esc(r.email||'Conta')}</b><br><small>${r.role==='owner'?'♛ Owner':r.role==='admin_total'?'Administrador Total':'Funcionário'}${r.active===false?' · inativo':''}</small></div>`).join('')||'<small class="help">Nenhuma outra conta administrativa.</small>';
+ }catch(e){mount.innerHTML='<small class="help">Não foi possível carregar a equipe. Instale primeiro a atualização SQL da V11.</small>'}
+}
+async function saveStaffAccess(){
+ const email=(document.getElementById('staffEmail')?.value||'').trim().toLowerCase(),role=document.getElementById('staffRole')?.value||'funcionario';
+ if(!email||!email.includes('@'))return appNotice('Informe o e-mail da conta que receberá acesso.','E-mail necessário','warning');
+ try{await almamackRpc('owner_definir_acesso_por_email',{p_email:email,p_role:role,p_permissions:role==='funcionario'?staffPermissionsPayload():{}});toast('Acesso administrativo atualizado.');await loadStaffAdmins()}catch(e){appNotice(String(e.message||e),'Não foi possível salvar o acesso','warning')}
+}
+async function removeStaffAccess(){
+ const email=(document.getElementById('staffEmail')?.value||'').trim().toLowerCase();if(!email||!email.includes('@'))return appNotice('Informe o e-mail da conta que deseja remover.','E-mail necessário','warning');
+ if(!confirm('Remover o acesso administrativo desta conta?'))return;
+ try{await almamackRpc('owner_remover_acesso_por_email',{p_email:email});toast('Acesso administrativo removido.');await loadStaffAdmins()}catch(e){appNotice(String(e.message||e),'Não foi possível remover o acesso','warning')}
+}
 async function loginAdmin(){
- const code=(document.getElementById("adminPassword")?.value||'').trim();
- if(!code)return appNotice('Digite o código de acesso.','Código necessário','warning');
- if(code!=='44829'){
-  const field=document.getElementById('adminPassword');if(field){field.value='';field.focus()}
-  return appNotice('Código incorreto.','Acesso negado','warning');
- }
- adminUnlocked=true;
- adminPasswordSession='';
- closeLogin();
- openSettings();
+ const btn=document.getElementById('adminLoginButton');
+ if(btn){btn.disabled=true;btn.textContent='VERIFICANDO…'}
+ try{
+  const access=await almamackRpc('meu_acesso_almamack');
+  const allowed=!!(access?.is_owner||access?.role==='admin_total'||access?.role==='funcionario');
+  if(!allowed)throw new Error('ADMIN_REQUIRED');
+  adminUnlocked=true;adminPasswordSession='';window.almamackAccess=access;
+  closeLogin();openSettings();toast(access.is_owner?'Owner conectado.':access.role==='admin_total'?'Administrador conectado.':'Funcionário conectado.');
+ }catch(e){appNotice('Esta conta não possui acesso administrativo. Entre primeiro em “Minha conta” com uma conta autorizada pelo Owner.','Acesso negado','warning')}
+ finally{if(btn){btn.disabled=false;btn.textContent='VERIFICAR MINHA CONTA'}}
 }
 function logoutAdmin(){centralAdminSession=null;localStorage.removeItem("almamack_admin_session_v1");document.body.classList.remove("products-edit-mode");adminUnlocked=false;adminPasswordSession="";editingAdmin=false;ordersPanelOpen=false;clientsPanelOpen=false;document.getElementById("privatePanel").classList.add("hide");document.getElementById("admin").classList.add("hide");document.getElementById('ordersAdmin').classList.add('hide');document.getElementById('clientsAdmin').classList.add('hide');document.body.classList.remove("modal-open");render();toast("Ajustes bloqueados.")}
 function toggleAdminEditor(){if(!adminUnlocked)return;openProductsSettings()}
@@ -2158,7 +2203,7 @@ async function cancelAdminOrder(orderId,button){
  const oldText=button?.textContent;if(button){button.disabled=true;button.textContent='Devolvendo ao estoque…'}
  try{
   const restored=await centralFetch('/rest/v1/rpc/cancelar_venta_catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:orderId,p_items:items})});
-  await api('rpc/admin_mark_order_cancelled',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:'44829',p_order_id:orderId})});
+  await api('rpc/admin_mark_order_cancelled',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:null,p_order_id:orderId})});
   await loadCatalogFromCloud(false);
   await loadAdminOrders();
   toast(restored?.duplicate?'Pedido marcado como cancelado. O estoque já havia sido devolvido.':'Pedido cancelado e estoque devolvido com sucesso.');
@@ -2177,7 +2222,7 @@ async function deleteSelectedAdminOrders(){
  const active=(window.__adminOrdersCache||[]).filter(o=>ids.includes(String(o.id))&&o.status==='confirmed');
  if(active.length){show('Há pedido(s) confirmado(s) selecionado(s). Para não perder o estoque, cancele e devolva ao estoque antes de eliminar.');return;}
  let btn=document.getElementById('deleteSelectedOrdersBtn');if(btn){btn.disabled=true;btn.textContent='Eliminando...';}show('Eliminando '+ids.length+' pedido(s) cancelado(s)...');
- try{await api('rpc/admin_delete_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:'44829',p_order_ids:ids})});show(ids.length+' pedido(s) eliminado(s) com sucesso.',true);await loadAdminOrders();}
+ try{await api('rpc/admin_delete_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:null,p_order_ids:ids})});show(ids.length+' pedido(s) eliminado(s) com sucesso.',true);await loadAdminOrders();}
  catch(e){show('ERRO AO ELIMINAR: '+(e?.message||String(e)));}
  finally{if(btn){btn.disabled=false;btn.textContent='Eliminar selecionados';}}
 }
