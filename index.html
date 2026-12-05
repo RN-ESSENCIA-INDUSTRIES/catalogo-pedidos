@@ -531,6 +531,33 @@ body.products-edit-mode #adminCatalogMount #catalog .cardFlag{font-size:6px!impo
  .productDetailActions{position:sticky;bottom:0;z-index:8;grid-template-columns:1fr 1fr;padding:9px 10px calc(9px + env(safe-area-inset-bottom));gap:7px}
  .productDetailActions button{min-height:44px;font-size:11px;padding:8px 6px}
 }
+
+/* V11.1 - rolagem segura do Owner em celular */
+#ownerSecurityModal{
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  place-items:start center!important;
+  padding-top:max(14px,env(safe-area-inset-top))!important;
+  padding-bottom:max(22px,env(safe-area-inset-bottom))!important;
+}
+#ownerSecurityModal .appDialog{
+  width:min(560px,100%)!important;
+  max-height:calc(100dvh - 36px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  margin:auto!important;
+}
+@supports not (height:100dvh){
+  #ownerSecurityModal .appDialog{max-height:calc(100vh - 36px)!important}
+}
+@media(max-width:520px){
+  #ownerSecurityModal{padding-left:10px!important;padding-right:10px!important}
+  #ownerSecurityModal .appDialog{max-height:calc(100dvh - 28px)!important;padding-bottom:22px!important}
+}
 </style>
 
 <style id="elody-home-luxury-v1">
