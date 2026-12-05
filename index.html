@@ -566,46 +566,10 @@ body.products-edit-mode #adminCatalogMount #catalog .cardFlag{font-size:6px!impo
 .modelGuideCard{position:relative;z-index:1;width:min(680px,100%);background:#fffdfa;border:1px solid #eadfd5;border-radius:24px;padding:22px;box-shadow:0 22px 70px rgba(60,30,25,.16);margin:auto}
 .modelGuideTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #eee5dd;padding-bottom:15px}.modelGuideTop small{font-size:10px;letter-spacing:.22em;color:#9a8578}.modelGuideTop h2{margin:4px 0 0;color:#65141a;font-family:Georgia,serif;font-size:24px}.modelGuideIntro{font-size:13px;color:#7c716b;padding:15px 0}
 .modelGuideTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #eee6df;border-radius:14px;background:#fff}.modelGuideTable{width:100%;min-width:590px;border-collapse:collapse;font-size:13px}.modelGuideTable th,.modelGuideTable td{padding:13px 12px;text-align:center;border-bottom:1px solid #f0e9e3;white-space:nowrap}.modelGuideTable th{font-size:11px;font-weight:700;color:#655a54;background:#fbf8f4}.modelGuideTable td:first-child,.modelGuideTable th:first-child{position:sticky;left:0;background:#fffdfa;color:#65141a}.modelGuideTable th:first-child{background:#f8f3ee}.modelGuideTable tr:last-child td{border-bottom:0}
-.modelMeasureHow{padding-top:22px}.modelMeasureHow h3{font-size:16px;margin:0 0 13px;color:#302a27}.modelMeasureGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.modelMeasureGrid div{border-top:1px solid #eee6df;padding-top:10px}.modelMeasureGrid b{display:block;font-size:13px;color:#3d3430}.modelMeasureGrid small{display:block;margin-top:3px;color:#8a7e77;line-height:1.45}
+.modelMeasureHow{padding-top:24px}.modelMeasureHow h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:#302a27;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}.modelMeasureHow h3:before,.modelMeasureHow h3:after{content:"";height:1px;background:#eee3da;flex:1}.modelMeasureVisual{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:28px;align-items:center;max-width:500px;margin:0 auto}.measureSilhouette{display:block;width:100%;max-width:190px;height:auto;margin:auto}.measureSilhouette .bodyLine{fill:none;stroke:#c7b8ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.measureSilhouette .measureLine{fill:none;stroke:#65141a;stroke-width:2;stroke-linecap:round}.measureSilhouette .measureDash{stroke-dasharray:4 4}.measureSilhouette text{font:700 10px Arial,sans-serif;fill:#65141a}.modelMeasureLegend{display:grid;gap:12px}.modelMeasureItem{display:flex;align-items:center;gap:10px;color:#3d3430;font-size:13px;font-weight:600}.modelMeasureNum{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #d9c8bd;border-radius:50%;color:#65141a;background:#fffdfa;font-family:Georgia,serif;font-size:12px}.modelMeasureItem:not(:last-child){padding-bottom:10px;border-bottom:1px solid #f0e8e1}
 .modelGuideOpenBtn{width:100%;margin-top:14px;border:1px solid #e9dfd7;background:#fffdfa;color:#65141a;border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.modelGuideOpenBtn span{font-size:20px;font-weight:400}.sizeGuideAdminRows{display:grid;gap:10px;margin:12px 0}.sizeGuideAdminRow{display:grid;grid-template-columns:55px repeat(5,minmax(100px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid #eee4dc;border-radius:12px;overflow-x:auto}.sizeGuideAdminRow>b{align-self:center;color:#65141a}.sizeGuideAdminRow .field label{font-size:10px}.sizeGuideAdminRow input{min-width:90px}
-@media(max-width:600px){.modelGuideCard{padding:18px 14px;border-radius:20px}.modelGuideTop h2{font-size:21px}.modelMeasureGrid{grid-template-columns:1fr}.modelGuideTable{font-size:12px}.modelGuideTable th,.modelGuideTable td{padding:12px 10px}.sizeGuideAdminRow{grid-template-columns:48px repeat(5,112px)}}
-
-
-/* V12.1 · Guia de tamanhos final aprovada */
-.sizeGuideModal{overflow-y:auto!important;-webkit-overflow-scrolling:touch;align-items:flex-start!important;padding:max(18px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom))!important}
-.sizeGuideCard{width:min(920px,100%)!important;max-height:none!important;margin:auto!important;border-radius:30px!important;background:#fffdf9!important;padding:34px!important}
-.sizeGuideTop{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
-.sizeGuideEyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:13px;color:#77706b}
-.sizeGuideTitle{font-family:Georgia,serif;font-size:38px;line-height:1;color:#6f1723;margin:8px 0 0}
-.sizeGuideClose{width:52px;height:52px;border:0;border-radius:50%;background:#f7eee8;color:#7b1422;font-size:28px;font-weight:700}
-.sizeGuideTableWrap{margin-top:28px;overflow-x:auto;border:1px solid #eadfd8;border-radius:22px;background:#fff}
-.sizeGuideTable{width:100%;min-width:700px;border-collapse:collapse;text-align:center}
-.sizeGuideTable th,.sizeGuideTable td{padding:18px 15px;border-right:1px solid #eee4de;border-bottom:1px solid #eee4de;white-space:nowrap}
-.sizeGuideTable th{background:#fbf5f0;font-weight:700}.sizeGuideTable th:first-child,.sizeGuideTable td:first-child{color:#761727;font-weight:800}
-.sizeGuideTable tr:last-child td{border-bottom:0}.sizeGuideTable th:last-child,.sizeGuideTable td:last-child{border-right:0}
-.measureTitle{display:flex;align-items:center;gap:18px;margin:34px 0 22px;font-size:24px;letter-spacing:.18em;text-transform:uppercase;justify-content:center}
-.measureTitle:before,.measureTitle:after{content:"";height:1px;background:#c9a898;flex:1}
-.measureVisual{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,.8fr);align-items:center;gap:34px;max-width:650px;margin:0 auto}
-.bodyDiagram{position:relative;width:220px;height:380px;margin:auto}
-.bodyLine{position:absolute;left:50%;transform:translateX(-50%);border:2px solid #aa9b95}
-.bodyHead{top:10px;width:44px;height:58px;border-radius:50%}
-.bodyTorso{top:64px;width:102px;height:155px;border-radius:45% 45% 35% 35%;border-top:0}
-.bodyLegL,.bodyLegR{top:210px;width:37px;height:155px;border-radius:0 0 22px 22px;border-top:0}
-.bodyLegL{left:43%;transform:translateX(-50%)}.bodyLegR{left:57%;transform:translateX(-50%)}
-.measureMark{position:absolute;left:42px;width:136px;border-top:2px solid #8a1c2b;color:#8a1c2b}
-.measureMark:before,.measureMark:after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-top:2px solid #8a1c2b}
-.measureMark:before{left:0;border-left:2px solid #8a1c2b;transform:rotate(-45deg)}.measureMark:after{right:0;border-right:2px solid #8a1c2b;transform:rotate(45deg)}
-.m1{top:115px}.m2{top:165px;width:110px;left:55px}.m3{top:215px;width:145px;left:37px}
-.lengthMark{position:absolute;right:6px;top:75px;height:290px;border-left:2px solid #8a1c2b}
-.measureLegend{display:grid;gap:17px}.measureLegend div{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:700}
-.measureLegend b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f7eee8;color:#761727}
-@media(max-width:700px){
- .sizeGuideCard{padding:24px 18px!important;border-radius:26px!important}.sizeGuideTitle{font-size:32px}.sizeGuideClose{width:46px;height:46px}
- .sizeGuideTableWrap{margin-top:22px}.sizeGuideTable{min-width:650px}.sizeGuideTable th,.sizeGuideTable td{padding:15px 13px}
- .measureTitle{font-size:20px;margin-top:28px}.measureVisual{grid-template-columns:1fr 1fr;gap:10px}.bodyDiagram{transform:scale(.82);transform-origin:center;width:190px;margin-left:-6px}
- .measureLegend{gap:13px}.measureLegend div{font-size:16px;gap:9px}.measureLegend b{width:32px;height:32px}
-}
-@media(max-width:430px){.measureVisual{grid-template-columns:1.05fr .95fr}.bodyDiagram{transform:scale(.72);margin-left:-20px}.measureLegend div{font-size:15px}}
+@media(max-width:600px){.modelGuideCard{padding:18px 14px;border-radius:20px}.modelGuideTop h2{font-size:21px}.modelGuideTable{font-size:12px}.modelGuideTable th,.modelGuideTable td{padding:12px 10px}.modelMeasureVisual{grid-template-columns:135px 1fr;gap:16px}.measureSilhouette{max-width:135px}.modelMeasureLegend{gap:8px}.modelMeasureItem{font-size:12px;gap:8px}.modelMeasureItem:not(:last-child){padding-bottom:7px}.modelMeasureNum{width:23px;height:23px;flex-basis:23px}.sizeGuideAdminRow{grid-template-columns:48px repeat(5,112px)}}
+@media(max-width:380px){.modelMeasureVisual{grid-template-columns:118px 1fr;gap:10px}.measureSilhouette{max-width:118px}.modelMeasureItem{font-size:11px}}
 
 </style>
 
@@ -787,7 +751,19 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
   <div class="modelGuideTop"><div><small>GUIA DE TAMANHOS</small><h2 id="modelGuideTitle">Modelo</h2></div><button class="productDetailClose" onclick="closeModelSizeGuide()" aria-label="Fechar">×</button></div>
   <div class="modelGuideIntro">Medidas em centímetros. Use como referência para escolher seu tamanho.</div>
   <div class="modelGuideTableWrap"><table class="modelGuideTable"><thead><tr><th>Tamanho</th><th>Equivalência</th><th>Peito</th><th>Cintura</th><th>Quadril</th><th>Comprimento</th></tr></thead><tbody id="modelGuideRows"></tbody></table></div>
-  <div class="modelMeasureHow"><h3>Como medir</h3><div class="modelMeasureGrid"><div><b>Peito</b><small>Meça ao redor da parte mais larga do busto.</small></div><div><b>Cintura</b><small>Meça ao redor da parte mais estreita da cintura.</small></div><div><b>Quadril</b><small>Meça ao redor da parte mais larga do quadril.</small></div><div><b>Comprimento</b><small>Meça do ponto indicado do vestido até a barra.</small></div></div></div>
+  <div class="modelMeasureHow"><h3>Como medir</h3><div class="modelMeasureVisual">
+   <svg class="measureSilhouette" viewBox="0 0 180 300" role="img" aria-label="Referência visual para peito, cintura, quadril e comprimento">
+    <circle class="bodyLine" cx="90" cy="29" r="18"/>
+    <path class="bodyLine" d="M74 48 C68 60 62 70 55 83 C48 99 48 121 55 140 C60 153 62 164 59 181 C56 202 51 226 48 253 M106 48 C112 60 118 70 125 83 C132 99 132 121 125 140 C120 153 118 164 121 181 C124 202 129 226 132 253 M74 49 C79 55 82 61 82 70 M106 49 C101 55 98 61 98 70 M82 70 C79 91 74 111 70 132 C67 150 69 167 75 182 L71 270 M98 70 C101 91 106 111 110 132 C113 150 111 167 105 182 L109 270 M71 270 L64 291 M109 270 L116 291 M75 182 C83 187 97 187 105 182"/>
+    <path class="measureLine" d="M59 91 C75 84 105 84 121 91 M61 132 C77 127 103 127 119 132 M60 166 C77 174 103 174 120 166"/>
+    <path class="measureLine measureDash" d="M137 61 L137 270"/><path class="measureLine" d="M132 66 L137 61 L142 66 M132 265 L137 270 L142 265"/>
+    <circle cx="52" cy="91" r="10" fill="#fffdfa" stroke="#65141a"/><text x="52" y="95" text-anchor="middle">1</text>
+    <circle cx="54" cy="132" r="10" fill="#fffdfa" stroke="#65141a"/><text x="54" y="136" text-anchor="middle">2</text>
+    <circle cx="53" cy="169" r="10" fill="#fffdfa" stroke="#65141a"/><text x="53" y="173" text-anchor="middle">3</text>
+    <circle cx="148" cy="165" r="10" fill="#fffdfa" stroke="#65141a"/><text x="148" y="169" text-anchor="middle">4</text>
+   </svg>
+   <div class="modelMeasureLegend"><div class="modelMeasureItem"><span class="modelMeasureNum">1</span><span>Peito</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">2</span><span>Cintura</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">3</span><span>Quadril</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">4</span><span>Comprimento</span></div></div>
+  </div></div>
  </div>
 </div>
 <div id="productDetailModal" class="productDetailModal hide" role="dialog" aria-modal="true" aria-label="Detalhes do modelo">
@@ -1667,40 +1643,7 @@ async function sendWhatsApp(){
 }
 async function copyOrder(){if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let t=orderText();try{await navigator.clipboard.writeText(t);toast("Lista copiada. Agora é só colar no WhatsApp.")}catch(e){prompt("Copie a lista:",t)}}
 function downloadWord(){
- if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let s=orderSummary();let sections=groupedOrder().map(g=>`<h2>${esc(g.name)}</h2><table><tr><th>Cor</th><th>Tamanho</th><th>Qtd.</th><th>Unit.</th><th>Total</th></tr>${g.items.map(o=>`<tr><td>${esc(o.variant)}</td><td>${esc(o.size)}</td><td>${o.qty}</td><td>${money(o._price.unit)}</td><td>${money(o._price.total)}</td></tr>`).join('')}<tr><td colspan="4"><b>Subtotal</b></td><td><b>${money(g.subtotal)}</b></td></tr></table>`).join('');let doc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial;color:#222}h1,h2{color:#781f2b}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #bbb;padding:8px}th{background:#eee}.total{font-size:18px}</style></head><body><h1>Pedido</h1>${customerMeta.name?`<p><b>Cliente:</b> ${esc(customerMeta.name)}</p>`:''}${customerMeta.phone?`<p><b>Telefone:</b> ${esc(customerMeta.phone)}</p>`:''}${sections}<p>Peças: <b>${s.units}</b><br>Subtotal: <b>${money(s.subtotal)}</b>${s.discount>0?`<br>Descontos: <b>-${money(s.discount)}</b>`:''}</p><p class="total"><b>TOTAL: ${money(s.total)}</b></p>${customerMeta.notes?`<p><b>Observações:</b> ${esc(customerMeta.notes)}</p>`:''}
-<script>
-function guiaComoMedirMinimalista(){
- return `<div class="measureTitle">Como medir</div>
- <div class="measureVisual" aria-label="Como medir o corpo">
-  <div class="bodyDiagram" aria-hidden="true">
-   <span class="bodyLine bodyHead"></span><span class="bodyLine bodyTorso"></span>
-   <span class="bodyLine bodyLegL"></span><span class="bodyLine bodyLegR"></span>
-   <span class="measureMark m1"></span><span class="measureMark m2"></span><span class="measureMark m3"></span><span class="lengthMark"></span>
-  </div>
-  <div class="measureLegend">
-   <div><b>1</b><span>Peito</span></div><div><b>2</b><span>Cintura</span></div>
-   <div><b>3</b><span>Quadril</span></div><div><b>4</b><span>Comprimento</span></div>
-  </div>
- </div>`;
-}
-document.addEventListener('DOMContentLoaded',()=>{
- const mo=new MutationObserver(()=>{
-  document.querySelectorAll('.sizeGuideModal').forEach(modal=>{
-   const card=modal.querySelector('.sizeGuideCard')||modal.firstElementChild;
-   if(!card||card.dataset.minimalMeasure==='1')return;
-   const headings=[...card.querySelectorAll('h2,h3,h4')];
-   const h=headings.find(x=>/como medir/i.test(x.textContent||''));
-   if(h){
-    let n=h.nextElementSibling; while(n){const next=n.nextElementSibling;n.remove();n=next}
-    h.outerHTML=guiaComoMedirMinimalista();card.dataset.minimalMeasure='1';
-   }
-  });
- });
- mo.observe(document.body,{childList:true,subtree:true});
-});
-</script>
-
-</body></html>`;let blob=new Blob(['\ufeff',doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pedido.doc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Arquivo Word criado com sucesso.")
+ if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let s=orderSummary();let sections=groupedOrder().map(g=>`<h2>${esc(g.name)}</h2><table><tr><th>Cor</th><th>Tamanho</th><th>Qtd.</th><th>Unit.</th><th>Total</th></tr>${g.items.map(o=>`<tr><td>${esc(o.variant)}</td><td>${esc(o.size)}</td><td>${o.qty}</td><td>${money(o._price.unit)}</td><td>${money(o._price.total)}</td></tr>`).join('')}<tr><td colspan="4"><b>Subtotal</b></td><td><b>${money(g.subtotal)}</b></td></tr></table>`).join('');let doc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial;color:#222}h1,h2{color:#781f2b}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #bbb;padding:8px}th{background:#eee}.total{font-size:18px}</style></head><body><h1>Pedido</h1>${customerMeta.name?`<p><b>Cliente:</b> ${esc(customerMeta.name)}</p>`:''}${customerMeta.phone?`<p><b>Telefone:</b> ${esc(customerMeta.phone)}</p>`:''}${sections}<p>Peças: <b>${s.units}</b><br>Subtotal: <b>${money(s.subtotal)}</b>${s.discount>0?`<br>Descontos: <b>-${money(s.discount)}</b>`:''}</p><p class="total"><b>TOTAL: ${money(s.total)}</b></p>${customerMeta.notes?`<p><b>Observações:</b> ${esc(customerMeta.notes)}</p>`:''}</body></html>`;let blob=new Blob(['\ufeff',doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pedido.doc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Arquivo Word criado com sucesso.")
 }
 
 function openPrivateArea(){if(adminUnlocked){openSettings();return}document.getElementById("loginBox").classList.remove("hide");document.body.classList.add("modal-open")}
