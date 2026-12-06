@@ -1784,6 +1784,212 @@ body.catalog-dark-mode .adminAccordion[open]>summary{border-bottom-color:#4b4b4b
 body.catalog-dark-mode .adminAccordion>summary .adminAccordionArrow,
 body.catalog-dark-mode .stockGrid.stockSingleRow .stockHead{color:#d5d5d5!important}
 </style>
+
+<style id="v1212-dark-admin-polish">
+/* V12.12 · acabamento completo do modo escuro em administração */
+body.catalog-dark-mode{background:#000!important;color:#fff!important}
+body.catalog-dark-mode .adminWorkspace,
+body.catalog-dark-mode #admin,
+body.catalog-dark-mode #ordersAdmin,
+body.catalog-dark-mode #clientsAdmin,
+body.catalog-dark-mode #visualMediaAdmin,
+body.catalog-dark-mode #visualIdentityAdmin,
+body.catalog-dark-mode #privatePanel,
+body.catalog-dark-mode #loginBox,
+body.catalog-dark-mode #deleteAuthBox{background:#0c0c0c!important;color:#fff!important}
+
+/* Cabeçalhos administrativos: cinza carvão limpo */
+body.catalog-dark-mode #admin .adminWorkspaceHeader,
+body.catalog-dark-mode #ordersAdmin .adminWorkspaceHeader,
+body.catalog-dark-mode #clientsAdmin .adminWorkspaceHeader,
+body.catalog-dark-mode #visualMediaAdmin .adminWorkspaceHeader,
+body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader{
+ background:#171717!important;border-color:#3d3d3d!important;box-shadow:0 5px 18px rgba(0,0,0,.34)!important
+}
+body.catalog-dark-mode #admin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #ordersAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #clientsAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #visualMediaAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader h2{color:#fff!important}
+body.catalog-dark-mode #admin .adminBack,
+body.catalog-dark-mode #ordersAdmin .adminBack,
+body.catalog-dark-mode #clientsAdmin .adminBack,
+body.catalog-dark-mode #visualMediaAdmin .adminBack,
+body.catalog-dark-mode #visualIdentityAdmin .adminBack{
+ background:#2d2d2d!important;color:#fff!important;border:1px solid #686868!important
+}
+/* Estas duas cabeças permanecem brancas, como solicitado anteriormente. */
+body.catalog-dark-mode #privatePanel .adminWorkspaceHeader,
+body.catalog-dark-mode #loginBox .adminWorkspaceHeader,
+body.catalog-dark-mode #deleteAuthBox .adminWorkspaceHeader{background:#fff!important;border-color:#ddd!important}
+body.catalog-dark-mode #privatePanel .adminWorkspaceHeader h2,
+body.catalog-dark-mode #loginBox .adminWorkspaceHeader h2,
+body.catalog-dark-mode #deleteAuthBox .adminWorkspaceHeader h2{color:#111!important}
+body.catalog-dark-mode #privatePanel .adminBack,
+body.catalog-dark-mode #loginBox .adminBack,
+body.catalog-dark-mode #deleteAuthBox .adminBack{background:#fff!important;color:#111!important;border:1.5px solid #111!important}
+
+/* Painéis e cartões */
+body.catalog-dark-mode .settingsGroup,
+body.catalog-dark-mode .settingsItem,
+body.catalog-dark-mode .orderHistory,
+body.catalog-dark-mode .clientAdminCard,
+body.catalog-dark-mode .clientPriceDetails,
+body.catalog-dark-mode .visualProductCard,
+body.catalog-dark-mode .adminProductSection,
+body.catalog-dark-mode .adminAccordion,
+body.catalog-dark-mode .adminAccordionBody,
+body.catalog-dark-mode .variantEdit,
+body.catalog-dark-mode .sizeGuideAdminRow,
+body.catalog-dark-mode .stockWrap,
+body.catalog-dark-mode .stockGrid,
+body.catalog-dark-mode .mediaAdminBlock,
+body.catalog-dark-mode .mediaVariantCard,
+body.catalog-dark-mode .loginInner{
+ background:#1b1b1b!important;color:#fff!important;border-color:#444!important;box-shadow:none!important
+}
+body.catalog-dark-mode .settingsItem:active{background:#292929!important}
+body.catalog-dark-mode .settingsIcon{background:#343434!important;color:#fff!important}
+body.catalog-dark-mode .settingsArrow{color:#d7d7d7!important}
+body.catalog-dark-mode .settingsText b,
+body.catalog-dark-mode .settingsLabel,
+body.catalog-dark-mode .adminWorkspaceBody h3,
+body.catalog-dark-mode .adminWorkspaceBody h4,
+body.catalog-dark-mode .adminWorkspaceBody b,
+body.catalog-dark-mode .adminAccordion summary,
+body.catalog-dark-mode .adminAccordion summary b{color:#fff!important}
+body.catalog-dark-mode .settingsText small,
+body.catalog-dark-mode .help,
+body.catalog-dark-mode small.help,
+body.catalog-dark-mode .meta,
+body.catalog-dark-mode .adminWorkspaceBody p,
+body.catalog-dark-mode .adminWorkspaceBody small{color:#c7c7c7!important}
+
+/* Campos */
+body.catalog-dark-mode .adminWorkspace input:not([type=checkbox]):not([type=radio]):not([type=color]),
+body.catalog-dark-mode .adminWorkspace textarea,
+body.catalog-dark-mode .adminWorkspace select,
+body.catalog-dark-mode #ownerSecurityModal input,
+body.catalog-dark-mode #ownerSecurityModal select,
+body.catalog-dark-mode #ownerSecurityModal textarea{
+ background:#333!important;color:#fff!important;border:1px solid #666!important;box-shadow:none!important
+}
+body.catalog-dark-mode .adminWorkspace input::placeholder,
+body.catalog-dark-mode .adminWorkspace textarea::placeholder{color:#aaa!important}
+body.catalog-dark-mode .adminWorkspace input[type=file]::file-selector-button{background:#666!important;color:#fff!important;border:0!important;border-radius:8px!important;padding:8px 10px!important}
+
+/* Botões */
+body.catalog-dark-mode .adminWorkspace .primary,
+body.catalog-dark-mode .adminWorkspace .secondary,
+body.catalog-dark-mode .adminWorkspace .gold,
+body.catalog-dark-mode .adminWorkspace .danger,
+body.catalog-dark-mode #ownerSecurityModal .primary,
+body.catalog-dark-mode #ownerSecurityModal .secondary,
+body.catalog-dark-mode #ownerSecurityModal .gold,
+body.catalog-dark-mode #ownerSecurityModal .danger{
+ background:#5c5c5c!important;color:#fff!important;border:1px solid #777!important;box-shadow:none!important
+}
+body.catalog-dark-mode .adminWorkspace .primary:active,
+body.catalog-dark-mode .adminWorkspace .secondary:active{background:#737373!important}
+
+/* Pedidos/faturamento */
+body.catalog-dark-mode #ordersAdmin .stat{background:#292929!important;border:1px solid #4d4d4d!important;color:#d5d5d5!important}
+body.catalog-dark-mode #ordersAdmin .stat b{color:#fff!important;font-size:20px!important}
+body.catalog-dark-mode #ordersAdmin .orderHistory{background:#1d1d1d!important;border:1px solid #444!important}
+body.catalog-dark-mode #ordersAdmin .orderHistory[style*="opacity"]{background:#242424!important}
+body.catalog-dark-mode #ordersAdmin .adminPaymentBox{background:#292929!important;border-color:#555!important}
+body.catalog-dark-mode #ordersAdmin .adminPaymentBox label{color:#e8e8e8!important}
+body.catalog-dark-mode #ordersAdmin .empty{color:#d8d8d8!important}
+
+/* Owner/segurança: elimina painel creme e textos invisíveis */
+body.catalog-dark-mode #ownerSecurityModal .appModalBackdrop{background:rgba(0,0,0,.78)!important}
+body.catalog-dark-mode #ownerSecurityModal .appDialog{background:#181818!important;color:#fff!important;border:1px solid #555!important;box-shadow:0 26px 70px rgba(0,0,0,.65)!important}
+body.catalog-dark-mode #ownerSecurityModal .appModalBrand{color:#cfcfcf!important}
+body.catalog-dark-mode #ownerSecurityModal h3,
+body.catalog-dark-mode #ownerSecurityModal h4,
+body.catalog-dark-mode #ownerSecurityModal label{color:#fff!important}
+body.catalog-dark-mode #ownerSecurityModal .appModalMessage,
+body.catalog-dark-mode #ownerSecurityModal .help{color:#d0d0d0!important}
+body.catalog-dark-mode #ownerSecurityModal #staffPermissions{background:#232323!important;border-color:#555!important;color:#fff!important}
+
+/* Modais de aviso/confirmación */
+body.catalog-dark-mode .appModal .appDialog{background:#1b1b1b!important;color:#fff!important;border-color:#555!important}
+body.catalog-dark-mode .appModal .appModalBrand{color:#ccc!important}
+body.catalog-dark-mode .appModal .appModalMessage{color:#ddd!important}
+body.catalog-dark-mode .appModal h3{color:#fff!important}
+
+/* Editar produtos */
+body.catalog-dark-mode #adminCatalogMount #catalog details.card,
+body.catalog-dark-mode #adminCatalogMount #catalog details.card>summary{background:#202020!important;border-color:#444!important;color:#fff!important}
+body.catalog-dark-mode #adminCatalogMount .compactProductName,
+body.catalog-dark-mode #adminCatalogMount .wholesaleOnlyPrice,
+body.catalog-dark-mode #adminCatalogMount .wholesaleOnlyPrice strong,
+body.catalog-dark-mode #adminCatalogMount .wholesaleValue{color:#fff!important}
+body.catalog-dark-mode #adminCatalogMount .compactCardSizes em{background:#3a3a3a!important;color:#fff!important;border-color:#666!important}
+
+/* Acordeões */
+body.catalog-dark-mode .adminAccordion{border:1px solid #454545!important;border-radius:16px!important;overflow:hidden!important;margin-bottom:10px!important}
+body.catalog-dark-mode .adminAccordion>summary{background:#202020!important;color:#fff!important;border:0!important;padding:15px 18px!important}
+body.catalog-dark-mode .adminAccordion[open]>summary{background:#292929!important;border-bottom:1px solid #494949!important}
+body.catalog-dark-mode .adminAccordionBody{padding:16px!important}
+
+/* Guia de tamanhos no editor: responsiva, sem scroll horizontal */
+@media(max-width:620px){
+ body.catalog-dark-mode .sizeGuideAdminRows{gap:10px!important}
+ body.catalog-dark-mode .sizeGuideAdminRow{
+  display:grid!important;grid-template-columns:44px repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;padding:12px!important;overflow:visible!important;min-width:0!important
+ }
+ body.catalog-dark-mode .sizeGuideAdminRow>b{
+  grid-row:1 / span 3!important;align-self:stretch!important;display:grid!important;place-items:center!important;
+  background:#292929!important;border:1px solid #555!important;border-radius:11px!important;color:#fff!important
+ }
+ body.catalog-dark-mode .sizeGuideAdminRow .field{min-width:0!important}
+ body.catalog-dark-mode .sizeGuideAdminRow .field label{font-size:10px!important;color:#ddd!important}
+ body.catalog-dark-mode .sizeGuideAdminRow .field input{min-width:0!important;width:100%!important}
+}
+
+/* Estoque: contraste */
+body.catalog-dark-mode .stockAdminCell{background:#242424!important;border-color:#4b4b4b!important}
+body.catalog-dark-mode .stockToggle{background:#555!important;color:#fff!important;border:1px solid #737373!important}
+body.catalog-dark-mode .stockToggle.out{background:#333!important;color:#ddd!important}
+
+/* Conta do cliente continua com cabeçalho branco no dark, por decisão visual anterior */
+body.catalog-dark-mode #clientAuthPanel{background:#171717!important;color:#fff!important}
+body.catalog-dark-mode #clientAuthPanel>h2,
+body.catalog-dark-mode #clientAuthPanel .clientAuthTitle{color:#111!important;background:#fff!important}
+body.catalog-dark-mode #clientAuthPanel .productDetailClose{background:#fff!important;color:#111!important;border:1px solid #ddd!important}
+
+/* Oculta carrinho flutuante em áreas administrativas para não atrapalhar edição */
+body:has(#privatePanel:not(.hide)) .floatingCartBubble,
+body:has(#admin:not(.hide)) .floatingCartBubble,
+body:has(#ordersAdmin:not(.hide)) .floatingCartBubble,
+body:has(#clientsAdmin:not(.hide)) .floatingCartBubble,
+body:has(#visualMediaAdmin:not(.hide)) .floatingCartBubble,
+body:has(#visualIdentityAdmin:not(.hide)) .floatingCartBubble,
+body:has(#ownerSecurityModal:not(.hide)) .floatingCartBubble,
+body:has(#loginBox:not(.hide)) .floatingCartBubble{display:none!important}
+
+/* Barras de rolagem discretas */
+body.catalog-dark-mode *{scrollbar-color:#5c5c5c #181818}
+</style>
+
+
+<style id="v1212-dark-admin-polish-2">
+body.catalog-dark-mode .sizeGuideAdminRow>b{color:#fff!important}
+body.catalog-dark-mode #ordersAdmin #deleteOrdersStatus{background:#2b2b2b!important;color:#fff!important;border:1px solid #555!important}
+body.catalog-dark-mode #ordersAdmin .orderHistory span[style*="border-radius:999px"]{background:#4d4d4d!important;color:#fff!important;border:1px solid #6b6b6b!important}
+body.catalog-dark-mode .appModalIcon{background:#383838!important;color:#fff!important;border-color:#666!important}
+body.catalog-dark-mode .vipBadge,
+body.catalog-dark-mode .personalBadge,
+body.catalog-dark-mode .benefitBadge,
+body.catalog-dark-mode .badge{background:#4b4b4b!important;color:#fff!important;border-color:#686868!important}
+body.catalog-dark-mode .clientAdminMeta{color:#c8c8c8!important}
+body.catalog-dark-mode .permissionSwitch{color:#fff!important}
+body.catalog-dark-mode .clientPriceDetails>summary{color:#fff!important;background:#252525!important}
+body.catalog-dark-mode .clientPriceDetails[open]>summary{border-bottom:1px solid #4a4a4a!important}
+</style>
+
 </head>
 <body class="">
 <header class="elodyMainHeader compactFashionHeader">
@@ -3617,12 +3823,12 @@ function toggleClientsAdmin(){if(!adminUnlocked)return;openClientsSettings()}
 function adminClientPricesHtml(c){let prices=c?.custom_prices&&typeof c.custom_prices==='object'&&!Array.isArray(c.custom_prices)?c.custom_prices:{};return products.map(p=>{let stableId=productStableId(p);return `<div class="clientPriceModel"><div class="clientPriceModelTitle">${esc(p.name)}</div><div class="clientPriceBulk"><div><label>Preço em massa para todas as cores deste modelo (R$)</label><input class="clientModelBulkPrice" id="bulk_${esc(c.user_id)}_${esc(stableId)}" data-user-id="${esc(c.user_id)}" data-product-id="${esc(stableId)}" inputmode="decimal" placeholder="Ex.: 160,00"></div><button class="gold" onclick="applyModelBulkPrice('${c.user_id}','${stableId}')">Aplicar a todas</button><button class="secondary" onclick="clearModelBulkPrices('${c.user_id}','${stableId}')">Limpar modelo</button></div><div class="clientPriceGrid">${p.variants.map(v=>{let k=clientPriceKey(stableId,v.name),legacy=clientPriceKey(p.id,v.name),val=num(prices[k]??prices[legacy]);return `<div class="clientPriceRow"><label>${esc(v.name)} · preço exclusivo (R$)</label><input class="clientCustomPriceInput" data-user-id="${esc(c.user_id)}" data-product-id="${esc(stableId)}" data-price-key="${esc(k)}" inputmode="decimal" placeholder="Normal" value="${val>0?val:''}"></div>`}).join('')}</div></div>`}).join('')}
 function applyModelBulkPrice(userId,productId){let bulk=document.querySelector(`.clientModelBulkPrice[data-user-id="${userId}"][data-product-id="${productId}"]`),v=num(bulk?.value);if(v<=0)return appNotice('Digite um valor maior que zero para aplicar a todas as variantes deste modelo.','Preço em massa','warning');let value=(Math.round(v*100)/100).toFixed(2).replace('.',','),inputs=document.querySelectorAll(`.clientCustomPriceInput[data-user-id="${userId}"][data-product-id="${productId}"]`);inputs.forEach(el=>el.value=value);toast(`Preço aplicado a ${inputs.length} variante(s). Agora toque em “Salvar preços deste cliente”.`)}
 function clearModelBulkPrices(userId,productId){let inputs=document.querySelectorAll(`.clientCustomPriceInput[data-user-id="${userId}"][data-product-id="${productId}"]`);inputs.forEach(el=>el.value='');let bulk=document.querySelector(`.clientModelBulkPrice[data-user-id="${userId}"][data-product-id="${productId}"]`);if(bulk)bulk.value='';toast('Preços personalizados deste modelo limpos. Toque em “Salvar preços deste cliente”.')}
-async function loadAdminClients(){if(!adminUnlocked)return;let list=document.getElementById('adminClientsList');list.innerHTML='<div class="empty">Carregando…</div>';try{let r=await api('rpc/admin_list_clients',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession})}),clients=Array.isArray(r?.clients)?r.clients:[];list.innerHTML=clients.length?clients.map(c=>`<div class="clientAdminCard"><div class="clientAdminTop"><div><b>${esc(c.full_name||'Cliente sem nome')} ${c.is_vip?'<span class="vipBadge">VIP</span>':''}</b><div class="clientAdminMeta">${esc(c.email||'')} ${c.phone?`<br>${esc(c.phone)}`:''}<br>Cadastro: ${c.created_at?new Date(c.created_at).toLocaleDateString('pt-BR'):'—'} · ${int(c.orders_count)} pedido(s) · ${int(c.units_total)} peça(s) · ${money(c.spent_total||0)}</div></div><div class="clientPermissions"><label class="permissionSwitch"><input type="checkbox" ${c.is_vip?'checked':''} onchange="setClientVip('${c.user_id}',this.checked,this)"> VIP</label><label class="permissionSwitch"><input type="checkbox" ${c.wholesale_no_min?'checked':''} onchange="setClientWholesaleNoMin('${c.user_id}',this.checked,this)"> Atacado sem mínimo</label></div></div><details class="clientPriceDetails"><summary>Preços personalizados por modelo / cor <span style="margin-left:auto">›</span></summary>${adminClientPricesHtml(c)}<div class="row"><button class="gold" onclick="saveClientCustomPrices('${c.user_id}',this)">Salvar preços deste cliente</button><button class="secondary" onclick="clearClientCustomPrices('${c.user_id}',this)">Limpar preços</button></div><small class="help">Você pode aplicar um preço em massa a todas as cores do modelo e depois ajustar cores individuais. O valor só será gravado ao tocar em “Salvar preços deste cliente”. Campo vazio usa o preço normal.</small></details></div>`).join(''):'<div class="empty">Nenhuma conta registrada ainda.</div>'}catch(e){list.innerHTML=`<div class="empty">Não foi possível carregar os clientes. Execute a atualização V8 no Supabase.<br><br>${esc(e.message)}</div>`}}
-async function setClientWholesaleNoMin(userId,enabled,checkbox){if(!adminUnlocked)return;checkbox.disabled=true;try{await api('rpc/admin_set_client_wholesale_no_min',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_user_id:userId,p_enabled:!!enabled})});toast(enabled?'Atacado sem mínimo ativado para o cliente.':'Permissão de atacado especial removida.')}catch(e){checkbox.checked=!enabled;alert('Não foi possível alterar a permissão.\n\n'+e.message)}finally{checkbox.disabled=false}}
-async function setClientVip(userId,enabled,checkbox){if(!adminUnlocked)return;checkbox.disabled=true;try{await api('rpc/admin_set_client_vip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_user_id:userId,p_enabled:!!enabled})});toast(enabled?'Cliente marcado como VIP.':'Insígnia VIP removida.');loadAdminClients()}catch(e){checkbox.checked=!enabled;alert('Não foi possível alterar o VIP.\n\n'+e.message)}finally{checkbox.disabled=false}}
+async function loadAdminClients(){if(!adminUnlocked)return;let list=document.getElementById('adminClientsList');list.innerHTML='<div class="empty">Carregando…</div>';try{let r=await api('rpc/almamack_admin_list_clients',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),clients=Array.isArray(r?.clients)?r.clients:[];list.innerHTML=clients.length?clients.map(c=>`<div class="clientAdminCard"><div class="clientAdminTop"><div><b>${esc(c.full_name||'Cliente sem nome')} ${c.is_vip?'<span class="vipBadge">VIP</span>':''}</b><div class="clientAdminMeta">${esc(c.email||'')} ${c.phone?`<br>${esc(c.phone)}`:''}<br>Cadastro: ${c.created_at?new Date(c.created_at).toLocaleDateString('pt-BR'):'—'} · ${int(c.orders_count)} pedido(s) · ${int(c.units_total)} peça(s) · ${money(c.spent_total||0)}</div></div><div class="clientPermissions"><label class="permissionSwitch"><input type="checkbox" ${c.is_vip?'checked':''} onchange="setClientVip('${c.user_id}',this.checked,this)"> VIP</label><label class="permissionSwitch"><input type="checkbox" ${c.wholesale_no_min?'checked':''} onchange="setClientWholesaleNoMin('${c.user_id}',this.checked,this)"> Atacado sem mínimo</label></div></div><details class="clientPriceDetails"><summary>Preços personalizados por modelo / cor <span style="margin-left:auto">›</span></summary>${adminClientPricesHtml(c)}<div class="row"><button class="gold" onclick="saveClientCustomPrices('${c.user_id}',this)">Salvar preços deste cliente</button><button class="secondary" onclick="clearClientCustomPrices('${c.user_id}',this)">Limpar preços</button></div><small class="help">Você pode aplicar um preço em massa a todas as cores do modelo e depois ajustar cores individuais. O valor só será gravado ao tocar em “Salvar preços deste cliente”. Campo vazio usa o preço normal.</small></details></div>`).join(''):'<div class="empty">Nenhuma conta registrada ainda.</div>'}catch(e){list.innerHTML=`<div class="empty">Não foi possível carregar os clientes. Execute a atualização V8 no Supabase.<br><br>${esc(e.message)}</div>`}}
+async function setClientWholesaleNoMin(userId,enabled,checkbox){if(!adminUnlocked)return;checkbox.disabled=true;try{await api('rpc/almamack_admin_set_client_wholesale_no_min',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_user_id:userId,p_enabled:!!enabled})});toast(enabled?'Atacado sem mínimo ativado para o cliente.':'Permissão de atacado especial removida.')}catch(e){checkbox.checked=!enabled;alert('Não foi possível alterar a permissão.\n\n'+e.message)}finally{checkbox.disabled=false}}
+async function setClientVip(userId,enabled,checkbox){if(!adminUnlocked)return;checkbox.disabled=true;try{await api('rpc/almamack_admin_set_client_vip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_user_id:userId,p_enabled:!!enabled})});toast(enabled?'Cliente marcado como VIP.':'Insígnia VIP removida.');loadAdminClients()}catch(e){checkbox.checked=!enabled;alert('Não foi possível alterar o VIP.\n\n'+e.message)}finally{checkbox.disabled=false}}
 function collectClientCustomPrices(userId){let prices={};document.querySelectorAll(`.clientCustomPriceInput[data-user-id="${userId}"]`).forEach(el=>{let v=num(el.value);if(v>0)prices[el.dataset.priceKey]=Math.round(v*100)/100});return prices}
-async function saveClientCustomPrices(userId,button){if(!adminUnlocked)return;button.disabled=true;try{let prices=collectClientCustomPrices(userId);await api('rpc/admin_set_client_custom_prices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_user_id:userId,p_prices:prices})});toast('Preços personalizados salvos para este cliente.');loadAdminClients()}catch(e){alert('Não foi possível salvar os preços personalizados.\n\n'+e.message)}finally{button.disabled=false}}
-async function clearClientCustomPrices(userId,button){if(!adminUnlocked)return;let ok=await appConfirm('Remover todos os preços personalizados deste cliente?',{title:'Limpar preços personalizados',confirmText:'Sim, limpar',cancelText:'Cancelar',danger:true});if(!ok)return;button.disabled=true;try{await api('rpc/admin_set_client_custom_prices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_user_id:userId,p_prices:{}})});toast('Preços personalizados removidos.');loadAdminClients()}catch(e){alert('Não foi possível limpar os preços.\n\n'+e.message)}finally{button.disabled=false}}
+async function saveClientCustomPrices(userId,button){if(!adminUnlocked)return;button.disabled=true;try{let prices=collectClientCustomPrices(userId);await api('rpc/almamack_admin_set_client_custom_prices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_user_id:userId,p_prices:prices})});toast('Preços personalizados salvos para este cliente.');loadAdminClients()}catch(e){alert('Não foi possível salvar os preços personalizados.\n\n'+e.message)}finally{button.disabled=false}}
+async function clearClientCustomPrices(userId,button){if(!adminUnlocked)return;let ok=await appConfirm('Remover todos os preços personalizados deste cliente?',{title:'Limpar preços personalizados',confirmText:'Sim, limpar',cancelText:'Cancelar',danger:true});if(!ok)return;button.disabled=true;try{await api('rpc/almamack_admin_set_client_custom_prices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_user_id:userId,p_prices:{}})});toast('Preços personalizados removidos.');loadAdminClients()}catch(e){alert('Não foi possível limpar os preços.\n\n'+e.message)}finally{button.disabled=false}}
 function adminOrderIdentity(o){
  const uid=String(o?.customer_user_id||'').trim();
  if(uid)return 'u:'+uid;
@@ -3652,7 +3858,7 @@ function centralItemsFromAdminOrder(o){
 async function loadAdminOrders(){
  if(!adminUnlocked)return;let list=document.getElementById('adminOrdersList');list.innerHTML='<div class="empty">Carregando…</div>';
  try{
-  let r=await api('rpc/admin_list_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession})});
+  let r=await api('rpc/almamack_admin_list_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   let summary=r?.summary||{},orders=Array.isArray(r?.orders)?r.orders:[];
   document.getElementById('orderStats').innerHTML=`<div class="stat"><b>${summary.orders||0}</b>Pedidos ativos</div><div class="stat"><b>${summary.units||0}</b>Peças ativas</div><div class="stat"><b>${money(summary.total||0)}</b>Total ativo</div>`;
   list.innerHTML=orders.length?orders.map((o,idx)=>{
@@ -3684,7 +3890,7 @@ async function cancelAdminOrder(orderId,button){
  const oldText=button?.textContent;if(button){button.disabled=true;button.textContent='Devolvendo ao estoque…'}
  try{
   const restored=await centralFetch('/rest/v1/rpc/cancelar_venta_catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:orderId,p_items:items})});
-  await api('rpc/admin_mark_order_cancelled',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:null,p_order_id:orderId})});
+  await api('rpc/almamack_admin_mark_order_cancelled',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:orderId})});
   await loadCatalogFromCloud(false);
   await loadAdminOrders();
   toast(restored?.duplicate?'Pedido marcado como cancelado. O estoque já havia sido devolvido.':'Pedido cancelado e estoque devolvido com sucesso.');
@@ -3703,11 +3909,11 @@ async function deleteSelectedAdminOrders(){
  const active=(window.__adminOrdersCache||[]).filter(o=>ids.includes(String(o.id))&&o.status==='confirmed');
  if(active.length){show('Há pedido(s) confirmado(s) selecionado(s). Para não perder o estoque, cancele e devolva ao estoque antes de eliminar.');return;}
  let btn=document.getElementById('deleteSelectedOrdersBtn');if(btn){btn.disabled=true;btn.textContent='Eliminando...';}show('Eliminando '+ids.length+' pedido(s) cancelado(s)...');
- try{await api('rpc/admin_delete_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_password:adminPasswordSession,p_permission_code:null,p_order_ids:ids})});show(ids.length+' pedido(s) eliminado(s) com sucesso.',true);await loadAdminOrders();}
+ try{await api('rpc/almamack_admin_delete_orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_ids:ids})});show(ids.length+' pedido(s) eliminado(s) com sucesso.',true);await loadAdminOrders();}
  catch(e){show('ERRO AO ELIMINAR: '+(e?.message||String(e)));}
  finally{if(btn){btn.disabled=false;btn.textContent='Eliminar selecionados';}}
 }
-async function commitAdminChange(msg){cacheProducts();render();try{await saveCatalogCloud();toast(msg)}catch(e){alert('A alteração ficou salva neste aparelho, mas não foi sincronizada.\n\n'+e.message);setSyncStatus('Falha ao sincronizar',false)}}
+async function commitAdminChange(msg){cacheProducts();render();try{await saveCatalogCloud();toast(msg)}catch(e){const raw=String(e?.message||e||'');const denied=/permission denied|42501|row-level security/i.test(raw);appNotice((denied?'A conta está autorizada, mas faltam permissões de banco no ALMAMACK. Execute o SQL V12.12 de permissões e tente novamente.\n\n':'A alteração ficou salva neste aparelho, mas não foi sincronizada.\n\n')+raw,denied?'Permissão do Supabase pendente':'Falha ao sincronizar','warning');setSyncStatus('Falha ao sincronizar',false)}}
 async function saveProductSizes(id){if(!adminUnlocked)return;let p=products.find(x=>x.id===id),a=document.getElementById("es"+id).value.split(",").map(x=>x.trim()).filter(Boolean);if(!a.length)return alert("Informe pelo menos um tamanho.");let oldStock=p.stock||{};p.sizes=a;p.stock={};p.variants.forEach(v=>a.forEach(s=>{let k=stockKey(v.name,s);if(oldStock[k]!==undefined)p.stock[k]=oldStock[k]}));await commitAdminChange("Tamanhos deste modelo atualizados.")}
 async function saveGlobalWholesaleMin(){if(!adminUnlocked)return;let el=document.getElementById('globalWholesaleMin'),min=int(el?.value);products.forEach(p=>p.wholesaleMinQty=min);await commitAdminChange(min>0?`Atacado configurado a partir de ${min} peças no pedido total.`:'Atacado automático desativado.')}
 async function addProduct(){if(!adminUnlocked)return;let n=document.getElementById("newName").value.trim(),names=document.getElementById("newVars").value.split(",").map(x=>x.trim()).filter(Boolean);if(!n||!names.length)return alert("Informe o nome e pelo menos uma variante.");let img=await readImg(document.getElementById("newImg").files[0]);products.push(normalizeProduct({id:Date.now(),name:n,image:img,gallery:[],video:'',variants:names.map(name=>({name,image:"",gallery:[],video:'',color:inferColorHex(name),price:0,wholesalePrice:0})),sizes:[...defaultSizes],out:false,retailPrice:num(document.getElementById('newRetail').value),wholesalePrice:num(document.getElementById('newWholesale').value),wholesaleMinQty:getGlobalWholesaleMinQty(),discountPct:pct(document.getElementById('newDiscount').value),stock:{},createdAt:new Date().toISOString(),totalSales:0}));await commitAdminChange("Produto adicionado e sincronizado.")}
