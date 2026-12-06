@@ -566,11 +566,20 @@ body.products-edit-mode #adminCatalogMount #catalog .cardFlag{font-size:6px!impo
 .modelGuideCard{position:relative;z-index:1;width:min(680px,100%);background:#fffdfa;border:1px solid #eadfd5;border-radius:24px;padding:22px;box-shadow:0 22px 70px rgba(60,30,25,.16);margin:auto}
 .modelGuideTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #eee5dd;padding-bottom:15px}.modelGuideTop small{font-size:10px;letter-spacing:.22em;color:#9a8578}.modelGuideTop h2{margin:4px 0 0;color:#65141a;font-family:Georgia,serif;font-size:24px}.modelGuideIntro{font-size:13px;color:#7c716b;padding:15px 0}
 .modelGuideTableWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #eee6df;border-radius:14px;background:#fff}.modelGuideTable{width:100%;min-width:590px;border-collapse:collapse;font-size:13px}.modelGuideTable th,.modelGuideTable td{padding:13px 12px;text-align:center;border-bottom:1px solid #f0e9e3;white-space:nowrap}.modelGuideTable th{font-size:11px;font-weight:700;color:#655a54;background:#fbf8f4}.modelGuideTable td:first-child,.modelGuideTable th:first-child{position:sticky;left:0;background:#fffdfa;color:#65141a}.modelGuideTable th:first-child{background:#f8f3ee}.modelGuideTable tr:last-child td{border-bottom:0}
-.modelMeasureHow{padding-top:24px}.modelMeasureHow h3{display:flex;align-items:center;gap:14px;margin:0 0 18px;color:#302a27;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}.modelMeasureHow h3:before,.modelMeasureHow h3:after{content:"";height:1px;background:#eee3da;flex:1}.modelMeasureVisual{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:28px;align-items:center;max-width:500px;margin:0 auto}.measureSilhouette{display:block;width:100%;max-width:190px;height:auto;margin:auto}.measureSilhouette .bodyLine{fill:none;stroke:#c7b8ad;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.measureSilhouette .measureLine{fill:none;stroke:#65141a;stroke-width:2;stroke-linecap:round}.measureSilhouette .measureDash{stroke-dasharray:4 4}.measureSilhouette text{font:700 10px Arial,sans-serif;fill:#65141a}.modelMeasureLegend{display:grid;gap:12px}.modelMeasureItem{display:flex;align-items:center;gap:10px;color:#3d3430;font-size:13px;font-weight:600}.modelMeasureNum{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #d9c8bd;border-radius:50%;color:#65141a;background:#fffdfa;font-family:Georgia,serif;font-size:12px}.modelMeasureItem:not(:last-child){padding-bottom:10px;border-bottom:1px solid #f0e8e1}
+.modelMeasureHow{padding-top:22px}.modelMeasureHow h3{font-size:16px;margin:0 0 13px;color:#302a27}.modelMeasureGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.modelMeasureGrid div{border-top:1px solid #eee6df;padding-top:10px}.modelMeasureGrid b{display:block;font-size:13px;color:#3d3430}.modelMeasureGrid small{display:block;margin-top:3px;color:#8a7e77;line-height:1.45}
 .modelGuideOpenBtn{width:100%;margin-top:14px;border:1px solid #e9dfd7;background:#fffdfa;color:#65141a;border-radius:13px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.modelGuideOpenBtn span{font-size:20px;font-weight:400}.sizeGuideAdminRows{display:grid;gap:10px;margin:12px 0}.sizeGuideAdminRow{display:grid;grid-template-columns:55px repeat(5,minmax(100px,1fr));gap:8px;align-items:end;padding:10px;border:1px solid #eee4dc;border-radius:12px;overflow-x:auto}.sizeGuideAdminRow>b{align-self:center;color:#65141a}.sizeGuideAdminRow .field label{font-size:10px}.sizeGuideAdminRow input{min-width:90px}
-@media(max-width:600px){.modelGuideCard{padding:18px 14px;border-radius:20px}.modelGuideTop h2{font-size:21px}.modelGuideTable{font-size:12px}.modelGuideTable th,.modelGuideTable td{padding:12px 10px}.modelMeasureVisual{grid-template-columns:135px 1fr;gap:16px}.measureSilhouette{max-width:135px}.modelMeasureLegend{gap:8px}.modelMeasureItem{font-size:12px;gap:8px}.modelMeasureItem:not(:last-child){padding-bottom:7px}.modelMeasureNum{width:23px;height:23px;flex-basis:23px}.sizeGuideAdminRow{grid-template-columns:48px repeat(5,112px)}}
-@media(max-width:380px){.modelMeasureVisual{grid-template-columns:118px 1fr;gap:10px}.measureSilhouette{max-width:118px}.modelMeasureItem{font-size:11px}}
+@media(max-width:600px){.modelGuideCard{padding:18px 14px;border-radius:20px}.modelGuideTop h2{font-size:21px}.modelMeasureGrid{grid-template-columns:1fr}.modelGuideTable{font-size:12px}.modelGuideTable th,.modelGuideTable td{padding:12px 10px}.sizeGuideAdminRow{grid-template-columns:48px repeat(5,112px)}}
 
+
+/* V12.4 */
+#modelSizeGuideModal .modelGuideTable{width:100%;min-width:0!important;table-layout:fixed}
+#modelSizeGuideModal .modelGuideTableWrap{overflow:hidden!important}
+#modelSizeGuideModal .modelGuideTable th,#modelSizeGuideModal .modelGuideTable td{padding:11px 3px!important;white-space:normal!important;font-size:11px}
+#modelSizeGuideModal .modelGuideSizeCell{padding:0!important}
+#modelSizeGuideModal .modelGuideSizeCell b,#modelSizeGuideModal .modelGuideSizeCell span{display:flex;align-items:center;justify-content:center;min-height:34px}
+#modelSizeGuideModal .modelGuideSizeCell b{color:#65141a;font-size:15px;border-bottom:1px solid #eee6df}
+#modelSizeGuideModal .modelGuideSizeCell span{font-size:12px;color:#3e3936}
+@media(max-width:520px){#modelSizeGuideModal .modelGuideCard{padding:18px 12px!important}#modelSizeGuideModal .modelGuideTable th,#modelSizeGuideModal .modelGuideTable td{font-size:9.5px!important;padding:9px 1px!important}}
 </style>
 
 <style id="elody-home-luxury-v1">
@@ -708,23 +717,938 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
 @keyframes luxEnter{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
+<script id="catalogVisualIdentitySeed" type="application/json">{"brandName":"ELODY ESSÊNCIA","brandSubtitle":"Vestidos de Festa","primary":"#8f0f25","secondary":"#b31b38","gold":"#c6a15b"}</script>
+
+<style id="v126-redesign-fixed">
+/* ===== V12.6 · redesign compacto funcional ===== */
+:root{--catalog-primary:#8f0f25;--catalog-secondary:#b31b38;--catalog-gold:#c6a15b;--catalog-bg:#fbf8f5;--catalog-line:#eadfd7;--catalog-ink:#2a2220}
+body{background:radial-gradient(circle at top,#fff 0,#fbf8f5 55%,#f6f0ea 100%)!important;color:var(--catalog-ink)!important}
+.compactFashionHeader{position:sticky!important;top:0!important;z-index:100!important;background:rgba(251,248,245,.94)!important;color:var(--catalog-ink)!important;padding:8px 0!important;border-bottom:1px solid rgba(232,223,213,.85)!important;box-shadow:0 3px 14px rgba(65,36,24,.05)!important;backdrop-filter:blur(14px)}
+.compactHeaderInner{max-width:1180px;margin:auto;padding:0 12px;display:grid;grid-template-columns:44px minmax(0,1fr) 94px;align-items:center;gap:8px;min-height:56px}
+.compactHeaderBtn,.compactActionBtn{border:0!important;background:transparent!important;color:var(--catalog-primary)!important;padding:0!important;display:grid;place-items:center}
+.compactHeaderBtn{width:42px!important;height:42px!important;border:1px solid var(--catalog-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:0 5px 15px rgba(79,41,26,.05)!important}
+.compactHeaderBtn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.compactBrand{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.compactBrandName{font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,5vw,30px);line-height:1.03;color:var(--catalog-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.compactBrandSubRow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:3px}.compactBrandSubRow span{width:32px;max-width:10vw;height:1px;background:var(--catalog-gold)}.compactBrandSubRow small{font-family:Georgia,'Times New Roman',serif;font-size:9.5px;letter-spacing:.12em;color:#5a3d36;white-space:nowrap}
+.compactHeaderActions{display:flex;justify-content:flex-end;align-items:center;gap:2px}.compactActionBtn{position:relative;width:44px!important;height:44px!important}.compactActionBtn svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.compactActionBtn.active svg{fill:var(--catalog-primary)}.compactCountBadge{position:absolute;right:1px;top:2px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--catalog-primary);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:900}
+main{max-width:1180px!important;padding:10px 12px 112px!important}
+.compactHomeTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:5px 0 9px!important}.compactSearch{height:45px;border:1px solid var(--catalog-line);border-radius:15px;background:#fff;display:flex;align-items:center;gap:9px;padding:0 13px;box-shadow:0 5px 14px rgba(79,41,26,.04)}.compactSearch svg{width:21px;height:21px;stroke:#71665f;fill:none;stroke-width:2}.compactSearch input{min-width:0;width:100%;border:0!important;outline:0!important;background:transparent!important;padding:0!important;font-size:12px!important;color:#413631}.compactSearch input::placeholder{color:#8c817b}.compactFilterBtn{height:45px!important;min-width:102px;border:0!important;border-radius:15px!important;background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary))!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px!important;font-size:12px!important;font-weight:900!important;box-shadow:0 7px 16px color-mix(in srgb,var(--catalog-primary) 22%,transparent)!important}.compactFilterBtn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2}.filterCount{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#fff;color:var(--catalog-primary);font-size:9px}.compactQuickFilters{gap:7px!important;padding:0 0 10px!important;overflow-x:auto!important;display:flex!important;scrollbar-width:none}.compactQuickFilters button{min-height:36px!important;padding:7px 11px!important;border-radius:13px!important;background:#fff!important;border:1px solid var(--catalog-line)!important;color:#28211f!important;font-size:10.5px!important;font-weight:850!important;box-shadow:0 4px 12px rgba(79,41,26,.04)!important}.compactQuickFilters button.active{background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary))!important;color:#fff!important;border-color:transparent!important}.catalogResultsMeta{font-size:11px;color:#7d716b;margin:0 2px 9px}
+#catalog{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#catalog details.card{border-radius:18px!important;border:1px solid rgba(232,223,213,.95)!important;background:#fff!important;box-shadow:0 7px 20px rgba(71,38,24,.07)!important;overflow:hidden!important}#catalog details.card>summary.compactProductSummary{display:block!important;padding:0!important;background:#fff!important;position:relative!important}.compactCardImage{position:relative!important;aspect-ratio:3/4!important;overflow:hidden!important;background:#eee4db!important;margin:8px 8px 0!important;border-radius:14px!important}.compactCardImage .thumb{width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:0!important}.compactCardBadge{position:absolute;left:8px;top:8px;z-index:3;padding:5px 8px;border-radius:999px;font-size:7.5px;font-weight:900;color:#fff;box-shadow:0 3px 9px rgba(0,0,0,.1)}.compactCardBadge.new{background:#2e9b57}.compactCardBadge.best{background:#c08d26}.compactFavoriteBtn{position:absolute;right:8px;top:8px;z-index:4;width:32px!important;height:32px!important;padding:0!important;border:1.5px solid color-mix(in srgb,var(--catalog-primary) 75%,#fff)!important;border-radius:50%!important;background:rgba(255,255,255,.93)!important;color:var(--catalog-primary)!important;display:grid!important;place-items:center!important}.compactFavoriteBtn svg{width:17px;height:17px;stroke:currentColor;fill:transparent;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.compactFavoriteBtn.active svg{fill:var(--catalog-primary)}#catalog details.card>summary .compactCardBody{padding:7px 9px 11px!important;min-height:0!important}.compactColorPreview{display:flex;align-items:center;gap:5px;height:16px;margin-bottom:4px}.compactColorPreview i{display:block;width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}.compactColorPreview span{font-size:9px;font-weight:800;color:#3e3632}.compactProductName{display:block!important;padding:0!important;font-family:Georgia,'Times New Roman',serif!important;font-size:14px!important;color:var(--catalog-primary)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;letter-spacing:.01em}.compactCardBody .priceTag{font-size:8.8px!important;line-height:1.28!important;margin:5px 0 0!important;color:var(--catalog-primary)!important}.compactCardBody .modelPriceLine{display:flex!important;flex-direction:column!important;gap:1px!important}.compactCardBody .priceSep{display:none!important}.compactCardSizes{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:7px;font-size:8px}.compactCardSizes>span{font-weight:800}.compactCardSizes em{font-style:normal;border:1px solid #e4dad4;border-radius:999px;padding:3px 5px;background:#fff;color:#3b3330}#catalog details.card>summary>b:last-child{display:none!important}
+.catalogFilterModal{position:fixed;inset:0;z-index:10080;display:flex;align-items:flex-start;justify-content:center;padding:14px 10px 22px;overflow-y:auto}.catalogFilterModal.hide{display:none!important}.catalogFilterBackdrop{position:fixed;inset:0;background:rgba(48,34,28,.30);backdrop-filter:blur(6px)}.catalogFilterCard{position:relative;z-index:1;width:min(680px,100%);background:#fff;border:1px solid #ebe1da;border-radius:22px;padding:18px;box-shadow:0 20px 54px rgba(54,31,22,.18);margin:auto}.catalogFilterTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.catalogFilterTitle{display:flex;align-items:center;gap:10px;color:var(--catalog-primary)}.catalogFilterTitle svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:2}.catalogFilterTitle b{font-size:25px}.catalogFilterClose{width:42px;height:42px;border:0;border-radius:50%;background:#fbf2f1;color:var(--catalog-primary);font-size:29px;line-height:1;padding:0}.catalogFilterDivider{height:1px;background:#e9dfd9;margin:14px 0}.catalogFilterSection h3{display:flex;align-items:center;gap:8px;margin:0 0 11px;font-size:18px;color:#2d2623}.catalogFilterSection h3 span{color:var(--catalog-primary)}.catalogFilterSizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.catalogSizeChoice{min-height:70px;border:1px solid #e3d7d0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#fff}.catalogSizeChoice b{font-size:19px}.catalogSizeChoice input{width:18px;height:18px;accent-color:var(--catalog-primary)}.catalogSizeChoice.active{background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary));color:#fff;border-color:transparent}.catalogFilterColors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.catalogColorChoice{min-height:58px;border:1px solid #e3d7d0;border-radius:14px;display:grid;grid-template-columns:22px minmax(0,1fr) 18px;align-items:center;gap:7px;padding:9px;background:#fff}.catalogColorChoice b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.catalogColorChoice input{width:17px;height:17px;accent-color:var(--catalog-primary)}.catalogColorChoice.active{border-color:color-mix(in srgb,var(--catalog-primary) 35%,#ddd);background:#fff9fa}.catalogColorDot{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}.catalogFilterActions{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}.catalogClearFilters,.catalogApplyFilters{min-height:48px;border-radius:14px;font-weight:900;font-size:12px}.catalogClearFilters{border:1px solid #ddcec6;background:#fff;color:var(--catalog-primary)}.catalogApplyFilters{border:0;background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary));color:#fff}
+#visualIdentityAdmin input[type=color]{height:50px;padding:4px;border-radius:12px}
+.bottom{background:rgba(255,251,247,.96)!important;border-top:1px solid var(--catalog-line)!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;box-shadow:0 -7px 22px rgba(68,35,24,.08)!important}.bottom button{min-height:48px!important;border-radius:16px!important;background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary))!important;color:#fff!important;font-size:13px!important}
+@media(min-width:700px){main{padding-left:18px!important;padding-right:18px!important}.compactHeaderInner{padding:0 18px;grid-template-columns:50px 1fr 110px}.compactHeaderBtn{width:46px!important;height:46px!important}.compactHeaderActions{gap:4px}.compactActionBtn{width:48px!important;height:48px!important}.compactBrandName{font-size:29px}.compactBrandSubRow small{font-size:11px}.compactHomeTools{grid-template-columns:minmax(0,1fr) 135px;gap:10px}.compactSearch,.compactFilterBtn{height:50px}.compactSearch input{font-size:13px!important}.compactFilterBtn{font-size:13px!important}.compactQuickFilters button{font-size:11px!important;padding:8px 14px!important}.catalogResultsMeta{font-size:12px}.compactProductName{font-size:16px!important}.compactCardBody .priceTag{font-size:10px!important}.compactCardSizes{font-size:9px}.compactCardBadge{font-size:8px}.compactFavoriteBtn{width:35px!important;height:35px!important}.catalogColorChoice b{font-size:12px}}
+@media(min-width:980px){#catalog{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}.compactProductName{font-size:18px!important}.compactCardBody .priceTag{font-size:11px!important}.compactCardSizes{font-size:10px}.compactCardImage{margin:10px 10px 0!important}.compactCardBody{padding:9px 11px 13px!important}}
+@media(max-width:420px){.compactHeaderInner{grid-template-columns:40px minmax(0,1fr) 82px;padding:0 8px}.compactHeaderBtn{width:38px!important;height:38px!important}.compactBrandName{font-size:18px}.compactBrandSubRow small{font-size:8.5px}.compactHeaderActions{gap:0}.compactActionBtn{width:40px!important;height:40px!important}.compactHomeTools{grid-template-columns:minmax(0,1fr) 94px}.compactSearch{padding:0 10px}.compactSearch input{font-size:11px!important}.compactFilterBtn{min-width:94px;padding:0 8px!important;font-size:11px!important}.compactQuickFilters button{min-height:33px!important;padding:6px 9px!important;font-size:9.3px!important}.catalogFilterCard{padding:15px;border-radius:20px}.catalogFilterTitle b{font-size:22px}.catalogFilterSizes{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.catalogSizeChoice{min-height:61px;border-radius:12px}.catalogSizeChoice b{font-size:16px}.catalogSizeChoice input{width:16px;height:16px}.catalogFilterColors{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.catalogColorChoice{min-height:54px;border-radius:12px;padding:8px}.catalogFilterActions{grid-template-columns:1fr 1fr}.catalogClearFilters,.catalogApplyFilters{font-size:11px}}
+</style>
+
+<style id="v126-mobile-fine-tune">
+@media(max-width:520px){
+ .compactFashionHeader{padding:5px 0!important}
+ .compactHeaderInner{min-height:48px!important;grid-template-columns:38px minmax(0,1fr) 78px!important;padding:0 8px!important}
+ .compactHeaderBtn{width:36px!important;height:36px!important;border-radius:11px!important}
+ .compactHeaderBtn svg{width:21px!important;height:21px!important}
+ .compactBrandName{font-size:17px!important;line-height:1!important}
+ .compactBrandSubRow{margin-top:2px!important;gap:6px!important}
+ .compactBrandSubRow span{width:22px!important}
+ .compactBrandSubRow small{font-size:8px!important;letter-spacing:.09em!important}
+ .compactHeaderActions{gap:0!important}
+ .compactActionBtn{width:38px!important;height:38px!important}
+ .compactActionBtn svg{width:22px!important;height:22px!important}
+ .compactCountBadge{min-width:15px!important;height:15px!important;font-size:8px!important}
+ main{padding:8px 10px 96px!important}
+ .compactHomeTools{margin:3px 0 7px!important;grid-template-columns:minmax(0,1fr) 86px!important;gap:6px!important}
+ .compactSearch,.compactFilterBtn{height:39px!important;border-radius:12px!important}
+ .compactSearch{padding:0 9px!important;gap:7px!important}
+ .compactSearch svg{width:18px!important;height:18px!important}
+ .compactSearch input{font-size:10.5px!important}
+ .compactFilterBtn{min-width:86px!important;padding:0 7px!important;gap:5px!important;font-size:10px!important}
+ .compactFilterBtn svg{width:16px!important;height:16px!important}
+ .compactQuickFilters{gap:5px!important;padding-bottom:8px!important}
+ .compactQuickFilters button{min-height:30px!important;padding:5px 8px!important;border-radius:11px!important;font-size:8.7px!important}
+ .catalogResultsMeta{font-size:10px!important;margin-bottom:7px!important}
+ #catalog{gap:8px!important}
+ .compactCardImage{margin:6px 6px 0!important;border-radius:12px!important}
+ #catalog details.card{border-radius:15px!important}
+ .compactFavoriteBtn{width:29px!important;height:29px!important;right:6px!important;top:6px!important}
+ .compactFavoriteBtn svg{width:15px!important;height:15px!important}
+ .compactCardBadge{left:6px!important;top:6px!important;padding:4px 6px!important;font-size:6.5px!important}
+ #catalog details.card>summary .compactCardBody{padding:6px 7px 9px!important}
+ .compactProductName{font-size:13px!important}
+ .compactCardBody .priceTag{font-size:8px!important}
+ .compactCardSizes{font-size:7.5px!important;gap:3px!important;margin-top:5px!important}
+ .compactCardSizes em{padding:2px 4px!important}
+ .catalogFilterModal{padding:10px 7px 16px!important}
+ .catalogFilterCard{padding:13px!important;border-radius:18px!important}
+ .catalogFilterTitle b{font-size:20px!important}
+ .catalogFilterTitle svg{width:23px!important;height:23px!important}
+ .catalogFilterClose{width:36px!important;height:36px!important;font-size:25px!important}
+ .catalogFilterDivider{margin:10px 0!important}
+ .catalogFilterSection h3{font-size:15px!important;margin-bottom:8px!important}
+ .catalogFilterSizes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .catalogSizeChoice{min-height:54px!important;border-radius:10px!important;gap:3px!important}
+ .catalogSizeChoice b{font-size:15px!important}
+ .catalogSizeChoice input{width:14px!important;height:14px!important}
+ .catalogFilterColors{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .catalogColorChoice{min-height:48px!important;border-radius:10px!important;padding:6px!important;grid-template-columns:18px minmax(0,1fr) 15px!important;gap:5px!important}
+ .catalogColorDot{width:17px!important;height:17px!important}
+ .catalogColorChoice b{font-size:9px!important}
+ .catalogColorChoice input{width:14px!important;height:14px!important}
+ .catalogClearFilters,.catalogApplyFilters{min-height:42px!important;border-radius:11px!important;font-size:10px!important}
+}
+</style>
+
+<style id="v127-account-drawer">
+/* ===== V12.7 · conta lateral + carrinho no cabeçalho ===== */
+.bottom{display:none!important}
+main{padding-bottom:28px!important}
+.accountDrawer{position:fixed;inset:0;z-index:12050;display:flex;justify-content:flex-end;align-items:stretch}.accountDrawer.hide{display:none!important}.accountDrawerBackdrop{position:absolute;inset:0;background:rgba(34,24,20,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.accountDrawerPanel{position:relative;z-index:1;width:min(390px,88vw);height:100%;background:#fffdfa;border-left:1px solid #eadfd7;box-shadow:-18px 0 48px rgba(43,25,18,.18);overflow-y:auto;padding:0 0 calc(18px + env(safe-area-inset-bottom));animation:drawerIn .22s ease both}@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}.accountDrawerView{min-height:100%;padding:16px 15px}.accountDrawerTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.accountDrawerTop>div{display:flex;flex-direction:column}.accountDrawerTop small,.accountSubTop small{font-size:8px;letter-spacing:.18em;color:#8b7e77}.accountDrawerTop b{font-family:Georgia,'Times New Roman',serif;color:var(--catalog-primary);font-size:24px}.accountDrawerClose{width:38px;height:38px;border:0;border-radius:50%;background:#fbf0f1;color:var(--catalog-primary);font-size:27px;line-height:1;padding:0}.accountProfileCard{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) 18px;align-items:center;gap:11px;padding:12px;border:1px solid #eadfd7;border-radius:17px;background:#fff;box-shadow:0 6px 18px rgba(69,36,24,.05);text-align:left;color:#2c2421}.accountAvatarWrap{position:relative;width:60px;height:60px;border-radius:50%;overflow:visible;display:grid;place-items:center}.accountAvatarFallback,.accountAvatarImg{width:60px;height:60px;border-radius:50%;border:2px solid color-mix(in srgb,var(--catalog-primary) 35%,#fff);background:#f7efeb;object-fit:cover;display:grid;place-items:center;color:var(--catalog-primary);font-size:24px}.accountAvatarCamera{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:var(--catalog-primary);color:#fff;border:2px solid #fff;display:grid;place-items:center;font-size:11px}.accountProfileInfo{min-width:0;display:flex;flex-direction:column;align-items:flex-start}.accountProfileInfo>b{font-size:14px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.accountProfileInfo small{margin-top:5px;font-size:9px;color:#7e716a;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.accountRank{display:inline-flex;margin-top:5px;padding:3px 7px;border-radius:999px;background:#f6eadc;color:#76501d;font-size:8px;font-weight:900;letter-spacing:.04em}.accountProfileArrow{font-size:22px;color:var(--catalog-primary)}.accountMenuList{margin-top:13px;border:1px solid #eadfd7;border-radius:17px;overflow:hidden;background:#fff}.accountMenuItem{width:100%;min-height:58px;padding:9px 11px;border:0;border-bottom:1px solid #eee5df;background:#fff;color:#2b2421;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:9px;text-align:left}.accountMenuItem:last-child{border-bottom:0}.accountMenuIcon{width:30px;height:30px;border-radius:10px;background:#f8f0ea;color:var(--catalog-primary);display:grid;place-items:center;font-size:15px;font-weight:900}.accountMenuItem>span:nth-child(2){min-width:0;display:flex;flex-direction:column}.accountMenuItem b{font-size:11.5px}.accountMenuItem small{font-size:8.5px;color:#81746d;margin-top:2px;line-height:1.25}.accountMenuItem i{font-style:normal;font-size:20px;color:#a09189}.accountLogoutItem{color:#8f2233}.accountThemeRow{cursor:default}.accountSwitch{width:42px;height:24px;position:relative;display:block}.accountSwitch input{display:none}.accountSwitch span{position:absolute;inset:0;border-radius:999px;background:#ddd2cc;transition:.2s}.accountSwitch span:after{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0002;transition:.2s}.accountSwitch input:checked+span{background:var(--catalog-primary)}.accountSwitch input:checked+span:after{transform:translateX(18px)}.accountSubTop{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:9px;padding-bottom:12px;border-bottom:1px solid #eadfd7}.accountSubTop button{width:36px;height:36px;border:1px solid #eadfd7;border-radius:50%;background:#fff;color:var(--catalog-primary);font-size:25px;padding:0}.accountSubTop>div{display:flex;flex-direction:column}.accountSubTop b{font-size:15px;color:#2b2421}.drawerContentList{display:grid;gap:9px;padding-top:12px}.drawerEmpty{padding:20px 12px;text-align:center;border:1px dashed #dfd2ca;border-radius:14px;color:#7c6e67;font-size:10px;background:#fff}.drawerHistoryCard,.drawerReceiptCard{border:1px solid #eadfd7;border-radius:14px;padding:11px;background:#fff}.drawerHistoryCardTop,.drawerReceiptCardTop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.drawerHistoryCard b,.drawerReceiptCard b{font-size:11px;color:#3a2f2b}.drawerHistoryCard small,.drawerReceiptCard small{font-size:8.5px;color:#7d7069}.drawerHistoryMeta{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.drawerHistoryMeta span{font-size:9px;padding:6px;border-radius:9px;background:#f8f2ee}.drawerHistoryItems{font-size:8.5px;color:#6f635d;margin-top:8px;line-height:1.4}.receiptUploadBox{margin-top:12px;padding:12px;border:1px solid #eadfd7;border-radius:14px;background:#fff}.receiptUploadBox label{display:block;font-size:9px;font-weight:800;margin-bottom:5px;color:#6f625b}.receiptUploadBox select{width:100%;height:38px;border:1px solid #ded2cb;border-radius:10px;background:#fff;padding:0 9px;font-size:10px}.accountReceiptUpload{width:100%;min-height:40px;margin-top:9px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary));color:#fff;font-size:10px;font-weight:900}.receiptUploadBox>small{display:block;margin-top:7px;font-size:8px;color:#877a72;line-height:1.35}.receiptActions{display:flex;gap:6px;margin-top:8px}.receiptActions button{min-height:32px;padding:6px 9px;border-radius:9px;border:1px solid #e1d5ce;background:#fff;font-size:8.5px;font-weight:800}.receiptActions button.danger{color:#9c2636;background:#fff4f5}.receiptType{display:inline-flex;padding:3px 6px;border-radius:999px;background:#f5ece7;color:#705f57;font-size:7px;font-weight:900}
+body.catalog-dark-mode{background:#121212!important;color:#f3efec!important;--catalog-ink:#f1ece8;--catalog-line:#3a3431}body.catalog-dark-mode .compactFashionHeader{background:rgba(18,18,18,.94)!important;border-color:#34302e!important}body.catalog-dark-mode .compactHeaderBtn,body.catalog-dark-mode .compactSearch,body.catalog-dark-mode .compactQuickFilters button,body.catalog-dark-mode #catalog details.card,body.catalog-dark-mode #catalog details.card>summary.compactProductSummary,body.catalog-dark-mode .accountDrawerPanel,body.catalog-dark-mode .accountProfileCard,body.catalog-dark-mode .accountMenuList,body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .drawerHistoryCard,body.catalog-dark-mode .drawerReceiptCard,body.catalog-dark-mode .receiptUploadBox,body.catalog-dark-mode .catalogFilterCard{background:#1d1b1a!important;border-color:#3c3531!important;color:#f2edea!important}body.catalog-dark-mode .compactBrandSubRow small,body.catalog-dark-mode .compactSearch input,body.catalog-dark-mode .compactCardBody,body.catalog-dark-mode .compactColorPreview span,body.catalog-dark-mode .compactCardSizes em,body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .accountSubTop b{color:#eee8e4!important}body.catalog-dark-mode .compactCardSizes em{background:#292522!important;border-color:#423b37!important}body.catalog-dark-mode .compactCardImage{background:#302b28!important}body.catalog-dark-mode .catalogResultsMeta,body.catalog-dark-mode .accountMenuItem small,body.catalog-dark-mode .accountProfileInfo small,body.catalog-dark-mode .drawerHistoryCard small,body.catalog-dark-mode .drawerReceiptCard small{color:#b9aea8!important}body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .accountSubTop{border-color:#37312e!important}body.catalog-dark-mode .accountMenuIcon{background:#2c2724!important}body.catalog-dark-mode .receiptUploadBox select{background:#24211f;color:#f1ece8;border-color:#423a36}body.catalog-dark-mode #pedido,body.catalog-dark-mode .orderShell{background:#171514!important;color:#f2ece9!important}
+@media(max-width:430px){.compactHeaderInner{grid-template-columns:42px minmax(0,1fr) 92px!important}.accountDrawerPanel{width:86vw}.accountDrawerView{padding:13px 12px}.accountProfileCard{grid-template-columns:56px minmax(0,1fr) 14px;padding:10px}.accountAvatarWrap,.accountAvatarFallback,.accountAvatarImg{width:54px;height:54px}.accountMenuItem{min-height:54px;padding:8px 9px}.accountMenuItem b{font-size:10.5px}.accountMenuItem small{font-size:7.8px}}
+</style>
+
+<style id="v128-menu-left-invoices-dark">
+/* V12.8 · menu desde a esquerda, perfil somente leitura, faturas pagas, dark mode suave */
+.accountDrawer{justify-content:flex-start!important}
+.accountDrawerPanel{border-left:0!important;border-right:1px solid #eadfd7!important;box-shadow:18px 0 48px rgba(43,25,18,.18)!important;animation:drawerInLeft .24s ease both!important}
+@keyframes drawerInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.accountProfileCard{grid-template-columns:62px minmax(0,1fr)!important;cursor:default!important}
+.accountProfileArrow,.accountAvatarCamera{display:none!important}
+.accountThemeRow{cursor:pointer!important}
+.accountSwitchStatic{width:42px;height:24px;position:relative;display:block;border-radius:999px;background:#d8cec8;transition:.2s;justify-self:end}
+.accountSwitchStatic>span{position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0002;transition:.2s}
+.accountSwitchStatic.on{background:var(--catalog-primary)}.accountSwitchStatic.on>span{transform:translateX(18px)}
+.invoiceIntro{margin-top:12px;padding:11px 12px;border:1px solid #eadfd7;border-radius:13px;background:#fbf6f2;color:#776961;font-size:9px;line-height:1.45}
+.drawerInvoiceCard{width:100%;border:1px solid #eadfd7;border-radius:14px;padding:11px;background:#fff;text-align:left;color:#2f2724;display:block}
+.drawerInvoiceCardTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.drawerInvoiceCardTop b{font-size:11px}.drawerInvoiceCardTop small{font-size:8px;color:#7d7069}.paidBadge{display:inline-flex;padding:3px 7px;border-radius:999px;background:#e9f5ec;color:#287142;font-size:7px;font-weight:900}
+.invoiceFacts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.invoiceFact{padding:7px;border-radius:9px;background:#f8f2ee}.invoiceFact small{display:block;font-size:7.5px;color:#82746d}.invoiceFact b{display:block;margin-top:2px;font-size:9.5px;color:#3a302c}
+.invoiceItems{margin-top:9px;border-top:1px solid #eee5df;padding-top:7px}.invoiceItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid #f1e9e4;font-size:8.5px}.invoiceItem:last-child{border-bottom:0}.invoiceItem b{font-size:8.5px}.invoiceTotal{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 11px;border-radius:11px;background:#f8eeee;color:var(--catalog-primary);font-weight:900}
+.accountEditAvatarRow{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:12px;padding:11px 12px;margin:0 0 13px;border:1px solid #eadfd7;border-radius:15px;background:#fff}.accountEditAvatarWrap,#accountEditAvatarFallback,#accountEditAvatarImg{width:62px;height:62px;border-radius:50%}.accountEditAvatarWrap{position:relative;display:grid;place-items:center}.accountEditAvatarWrap #accountEditAvatarFallback,.accountEditAvatarWrap img{border:2px solid #e0c1c8;background:#f7efeb;object-fit:cover;display:grid;place-items:center;color:var(--catalog-primary);font-size:23px}.accountEditAvatarRow>div{min-width:0}.accountEditAvatarRow b{display:block;color:#3d302c}.accountEditAvatarRow small{display:block;color:#85776f;font-size:9px;margin:3px 0 7px}.accountEditAvatarRow button{padding:7px 10px;font-size:9px}
+.adminPaymentBox{margin-top:10px;padding:9px;border:1px solid #e6d9d1;border-radius:11px;background:#fffaf7;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end}.adminPaymentBox label{display:block;font-size:9px;font-weight:800;color:#725f56;margin-bottom:4px}.adminPaymentBox select{width:100%;height:36px;border:1px solid #ded2cb;border-radius:9px;background:#fff;padding:0 8px;font-size:10px}.adminPaymentBox button{min-height:36px;padding:7px 10px;font-size:9px}.adminPaidMeta{grid-column:1/-1;font-size:8px;color:#51735d}
+/* Topo: botão esquerdo na quina e favoritos/carrinho na direita, marca centralizada */
+.compactHeaderInner{position:relative!important;display:block!important;min-height:54px!important;max-width:1180px!important;padding:0!important}
+.compactMenuBtn{position:absolute!important;left:12px!important;top:50%!important;transform:translateY(-50%)!important;z-index:2}
+.compactBrand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(58vw,420px)!important;z-index:1}
+.compactHeaderActions{position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;z-index:2}
+@media(max-width:520px){.compactHeaderInner{min-height:50px!important}.compactMenuBtn{left:9px!important}.compactHeaderActions{right:7px!important}.compactBrand{width:50vw!important}.compactBrandName{font-size:17px!important}.accountDrawerPanel{width:86vw!important}.accountProfileCard{grid-template-columns:56px minmax(0,1fr)!important}}
+/* Dark mode cálido, com contraste sem preto absoluto */
+body.catalog-dark-mode{background:radial-gradient(circle at top,#34302c 0,#2a2623 55%,#24211f 100%)!important;color:#f4eee9!important;--catalog-ink:#f4eee9;--catalog-line:#554b45;--elody-off:#2a2623;--elody-ink:#f4eee9;--elody-line:#554b45}
+body.catalog-dark-mode main{background:transparent!important}
+body.catalog-dark-mode .compactFashionHeader{background:rgba(45,40,36,.96)!important;border-color:#554b45!important;box-shadow:0 3px 14px rgba(0,0,0,.14)!important}
+body.catalog-dark-mode .compactHeaderBtn,body.catalog-dark-mode .compactSearch,body.catalog-dark-mode .compactQuickFilters button,body.catalog-dark-mode #catalog details.card,body.catalog-dark-mode #catalog details.card>summary.compactProductSummary,body.catalog-dark-mode .accountDrawerPanel,body.catalog-dark-mode .accountProfileCard,body.catalog-dark-mode .accountMenuList,body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .drawerHistoryCard,body.catalog-dark-mode .drawerReceiptCard,body.catalog-dark-mode .drawerInvoiceCard,body.catalog-dark-mode .catalogFilterCard,body.catalog-dark-mode .productDetailCard,body.catalog-dark-mode .productDetailTop,body.catalog-dark-mode .productDetailOptions,body.catalog-dark-mode .productDetailActions,body.catalog-dark-mode .accountEditAvatarRow{background:#342f2b!important;border-color:#574d47!important;color:#f5efea!important}
+body.catalog-dark-mode #catalog details.card{box-shadow:0 8px 22px rgba(0,0,0,.16)!important}
+body.catalog-dark-mode .compactCardImage,body.catalog-dark-mode .productDetailMedia{background:#e7ddd3!important}
+body.catalog-dark-mode .compactProductName,body.catalog-dark-mode #catalog .priceTag,body.catalog-dark-mode #catalog .modelPriceLine,body.catalog-dark-mode .productDetailTop h2{color:#f1b6c1!important}
+body.catalog-dark-mode .compactCardSizes em,body.catalog-dark-mode .invoiceFact,body.catalog-dark-mode .invoiceIntro{background:#423b36!important;border-color:#5e544d!important;color:#f1e9e4!important}
+body.catalog-dark-mode .compactBrandSubRow small,body.catalog-dark-mode .compactSearch input,body.catalog-dark-mode .compactColorPreview span,body.catalog-dark-mode .compactCardSizes,body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .accountSubTop b,body.catalog-dark-mode .drawerInvoiceCard,body.catalog-dark-mode .invoiceFact b{color:#f2ece7!important}
+body.catalog-dark-mode .catalogResultsMeta,body.catalog-dark-mode .accountMenuItem small,body.catalog-dark-mode .accountProfileInfo small,body.catalog-dark-mode .drawerHistoryCard small,body.catalog-dark-mode .drawerReceiptCard small,body.catalog-dark-mode .drawerInvoiceCard small,body.catalog-dark-mode .invoiceIntro,body.catalog-dark-mode .accountEditAvatarRow small{color:#c9bdb6!important}
+body.catalog-dark-mode .accountMenuIcon{background:#463f3a!important}.catalog-dark-mode .accountSwitchStatic{background:#625850}
+body.catalog-dark-mode .accountSubTop,body.catalog-dark-mode .accountMenuItem,body.catalog-dark-mode .productDetailTop,body.catalog-dark-mode .productDetailActions{border-color:#554b45!important}
+body.catalog-dark-mode .catalogFilterSection h3{color:#f1ebe6!important}
+body.catalog-dark-mode .catalogSizeChoice,body.catalog-dark-mode .catalogColorChoice,body.catalog-dark-mode .catalogClearFilters{background:#3b3531!important;color:#f4eee9!important;border-color:#5a504a!important}
+body.catalog-dark-mode .catalogSizeChoice.active{background:linear-gradient(135deg,var(--catalog-primary),var(--catalog-secondary))!important}
+body.catalog-dark-mode .catalogColorChoice.active{background:#4a373b!important;border-color:#8c5b66!important}
+body.catalog-dark-mode #pedido,body.catalog-dark-mode .orderShell{background:#2d2926!important;color:#f4eee9!important}
+body.catalog-dark-mode .pedido-item,body.catalog-dark-mode .totalBox,body.catalog-dark-mode .modelGroup{background:#37312e!important;border-color:#554b45!important;color:#f4eee9!important}
+body.catalog-dark-mode #clientAuthPanel .clientAuthGuest,body.catalog-dark-mode #clientAuthPanel .clientAuthLogged,body.catalog-dark-mode #clientAuthPanel #clientAuthGuest,body.catalog-dark-mode #clientAuthPanel #clientAuthLogged{background:#332e2a!important;border-color:#584e48!important;color:#f4eee9!important}
+body.catalog-dark-mode #clientAuthPanel input{background:#423b36!important;color:#f4eee9!important;border-color:#625750!important}
+</style>
+
+
+<style id="v1282-real-header-dark-fix">
+/* V12.8.2 — FIX REAL: cabeçalho em 3 zonas + dark mode preto/cinza/branco */
+
+/* HEADER: menu esquerda | marca centro | favoritos+carrito direita */
+.compactFashionHeader{
+  position:sticky!important;
+  top:0!important;
+  z-index:100!important;
+  padding:6px 0!important;
+  min-height:64px!important;
+}
+.compactHeaderInner{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:46px minmax(0,1fr) 92px!important;
+  align-items:center!important;
+  gap:6px!important;
+  width:100%!important;
+  max-width:1180px!important;
+  min-height:52px!important;
+  margin:0 auto!important;
+  padding:0 10px!important;
+}
+.compactMenuBtn{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  grid-column:1!important;
+  justify-self:start!important;
+  align-self:center!important;
+  width:42px!important;
+  height:42px!important;
+  margin:0!important;
+  z-index:2!important;
+}
+.compactBrand{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  grid-column:2!important;
+  justify-self:stretch!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.compactHeaderActions{
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  grid-column:3!important;
+  justify-self:end!important;
+  align-self:center!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:2px!important;
+  width:92px!important;
+  margin:0!important;
+  z-index:2!important;
+}
+.compactActionBtn{
+  position:relative!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  margin:0!important;
+  padding:0!important;
+}
+.compactBrandName{
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  text-overflow:ellipsis!important;
+  text-align:center!important;
+}
+.compactBrandSubRow{justify-content:center!important;min-width:0!important}
+@media(max-width:520px){
+  .compactFashionHeader{min-height:60px!important;padding:4px 0!important}
+  .compactHeaderInner{grid-template-columns:42px minmax(0,1fr) 82px!important;gap:4px!important;min-height:50px!important;padding:0 8px!important}
+  .compactMenuBtn{width:38px!important;height:38px!important}
+  .compactHeaderActions{width:82px!important;gap:0!important}
+  .compactActionBtn{width:40px!important;height:40px!important;min-width:40px!important}
+  .compactBrandName{font-size:17px!important;line-height:1!important}
+  .compactBrandSubRow{gap:5px!important;margin-top:2px!important}
+  .compactBrandSubRow span{width:18px!important}
+  .compactBrandSubRow small{font-size:7.4px!important;letter-spacing:.07em!important}
+}
+@media(max-width:370px){
+  .compactHeaderInner{grid-template-columns:40px minmax(0,1fr) 76px!important;padding:0 6px!important}
+  .compactMenuBtn{width:36px!important;height:36px!important}
+  .compactHeaderActions{width:76px!important}
+  .compactActionBtn{width:37px!important;height:37px!important;min-width:37px!important}
+  .compactBrandName{font-size:15px!important}
+  .compactBrandSubRow small{font-size:6.6px!important}
+}
+
+/* DARK MODE — somente preto, cinza e branco na interface */
+body.catalog-dark-mode{
+  background:#000!important;
+  color:#fff!important;
+  --catalog-primary:#fff!important;
+  --catalog-secondary:#777!important;
+  --catalog-gold:#aaa!important;
+  --catalog-ink:#fff!important;
+  --catalog-line:#444!important;
+  --vinho:#fff!important;
+  --vinho2:#fff!important;
+  --creme:#000!important;
+  --ouro:#aaa!important;
+  --txt:#fff!important;
+  --muted:#bdbdbd!important;
+  --line:#444!important;
+  --elody-off:#000!important;
+  --elody-wine:#fff!important;
+  --elody-gold:#aaa!important;
+  --elody-ink:#fff!important;
+  --elody-line:#444!important;
+}
+body.catalog-dark-mode,
+body.catalog-dark-mode main,
+body.catalog-dark-mode #catalogHomeMount,
+body.catalog-dark-mode .elodyHomeTools{
+  background:#000!important;
+  color:#fff!important;
+}
+body.catalog-dark-mode .compactFashionHeader{
+  background:#080808!important;
+  border-color:#333!important;
+  box-shadow:0 3px 14px rgba(0,0,0,.55)!important;
+}
+body.catalog-dark-mode .compactBrandName,
+body.catalog-dark-mode .compactBrandSubRow small,
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactActionBtn,
+body.catalog-dark-mode .compactProductName,
+body.catalog-dark-mode #catalog .priceTag,
+body.catalog-dark-mode #catalog .modelPriceLine,
+body.catalog-dark-mode .catalogResultsMeta,
+body.catalog-dark-mode .catalogFilterTitle,
+body.catalog-dark-mode .catalogFilterSection h3,
+body.catalog-dark-mode .accountDrawerTop b,
+body.catalog-dark-mode .accountProfileInfo>b,
+body.catalog-dark-mode .accountMenuItem,
+body.catalog-dark-mode .accountSubTop b,
+body.catalog-dark-mode .drawerInvoiceCard,
+body.catalog-dark-mode .drawerInvoiceCardTop b,
+body.catalog-dark-mode .invoiceFact b,
+body.catalog-dark-mode .productDetailTop h2,
+body.catalog-dark-mode .pedido,
+body.catalog-dark-mode .orderShell,
+body.catalog-dark-mode .totalLine,
+body.catalog-dark-mode .field label,
+body.catalog-dark-mode #clientAuthPanel,
+body.catalog-dark-mode #clientAuthPanel b,
+body.catalog-dark-mode #clientAuthPanel label,
+body.catalog-dark-mode .settingsText b,
+body.catalog-dark-mode .settingsLabel,
+body.catalog-dark-mode h1,
+body.catalog-dark-mode h2,
+body.catalog-dark-mode h3,
+body.catalog-dark-mode h4{
+  color:#fff!important;
+}
+body.catalog-dark-mode .compactBrandSubRow span{background:#aaa!important}
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactSearch,
+body.catalog-dark-mode .compactQuickFilters button,
+body.catalog-dark-mode #catalog details.card,
+body.catalog-dark-mode #catalog details.card>summary.compactProductSummary,
+body.catalog-dark-mode .accountDrawerPanel,
+body.catalog-dark-mode .accountProfileCard,
+body.catalog-dark-mode .accountMenuList,
+body.catalog-dark-mode .accountMenuItem,
+body.catalog-dark-mode .drawerHistoryCard,
+body.catalog-dark-mode .drawerReceiptCard,
+body.catalog-dark-mode .drawerInvoiceCard,
+body.catalog-dark-mode .catalogFilterCard,
+body.catalog-dark-mode .productDetailCard,
+body.catalog-dark-mode .productDetailTop,
+body.catalog-dark-mode .productDetailOptions,
+body.catalog-dark-mode .productDetailActions,
+body.catalog-dark-mode .accountEditAvatarRow,
+body.catalog-dark-mode .pedido,
+body.catalog-dark-mode .customerBox,
+body.catalog-dark-mode .ordersBox,
+body.catalog-dark-mode .accountBox,
+body.catalog-dark-mode .orderShell,
+body.catalog-dark-mode .pedido-item,
+body.catalog-dark-mode .totalBox,
+body.catalog-dark-mode .modelGroup,
+body.catalog-dark-mode .admin,
+body.catalog-dark-mode .toolbar,
+body.catalog-dark-mode #clientAuthPanel,
+body.catalog-dark-mode #clientAuthPanel #clientAuthGuest,
+body.catalog-dark-mode #clientAuthPanel #clientAuthLogged,
+body.catalog-dark-mode .settingsGroup,
+body.catalog-dark-mode .settingsItem,
+body.catalog-dark-mode .adminWorkspace,
+body.catalog-dark-mode .loginInner{
+  background:#1c1c1c!important;
+  border-color:#444!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+body.catalog-dark-mode .compactSearch input,
+body.catalog-dark-mode input,
+body.catalog-dark-mode textarea,
+body.catalog-dark-mode select,
+body.catalog-dark-mode .field input,
+body.catalog-dark-mode .field textarea,
+body.catalog-dark-mode .field select{
+  background:#292929!important;
+  border-color:#555!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+body.catalog-dark-mode input::placeholder,
+body.catalog-dark-mode textarea::placeholder{color:#aaa!important;opacity:1!important}
+body.catalog-dark-mode .compactFilterBtn,
+body.catalog-dark-mode .compactQuickFilters button.active,
+body.catalog-dark-mode .catalogApplyFilters,
+body.catalog-dark-mode .primary,
+body.catalog-dark-mode .adminPaymentBox button.primary,
+body.catalog-dark-mode .accountReceiptUpload{
+  background:#666!important;
+  color:#fff!important;
+  border-color:#777!important;
+  box-shadow:none!important;
+}
+body.catalog-dark-mode .secondary,
+body.catalog-dark-mode .gold,
+body.catalog-dark-mode .danger,
+body.catalog-dark-mode .catalogClearFilters,
+body.catalog-dark-mode .catalogSizeChoice,
+body.catalog-dark-mode .catalogColorChoice,
+body.catalog-dark-mode .choice-chip,
+body.catalog-dark-mode .sizeBtn,
+body.catalog-dark-mode .compactCardSizes em,
+body.catalog-dark-mode .invoiceFact,
+body.catalog-dark-mode .invoiceIntro,
+body.catalog-dark-mode .accountMenuIcon,
+body.catalog-dark-mode .drawerHistoryMeta span,
+body.catalog-dark-mode .receiptType,
+body.catalog-dark-mode .settingsIcon{
+  background:#343434!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.catalog-dark-mode .compactQuickFilters button:not(.active){background:#242424!important;color:#fff!important;border-color:#444!important}
+body.catalog-dark-mode .catalogSizeChoice.active,
+body.catalog-dark-mode .catalogColorChoice.active,
+body.catalog-dark-mode .sizeBtn.active,
+body.catalog-dark-mode .choice-chip.active{
+  background:#5d5d5d!important;
+  color:#fff!important;
+  border-color:#777!important;
+}
+body.catalog-dark-mode .compactCountBadge,
+body.catalog-dark-mode .accountRank,
+body.catalog-dark-mode .paidBadge,
+body.catalog-dark-mode .badge,
+body.catalog-dark-mode .personalBadge,
+body.catalog-dark-mode .vipBadge,
+body.catalog-dark-mode .benefitBadge,
+body.catalog-dark-mode .priceDiscount{
+  background:#666!important;
+  color:#fff!important;
+  border-color:#777!important;
+}
+body.catalog-dark-mode .compactCardImage,
+body.catalog-dark-mode .productDetailMedia,
+body.catalog-dark-mode .colorOption,
+body.catalog-dark-mode .variantEdit,
+body.catalog-dark-mode .measureQuickItem,
+body.catalog-dark-mode .measureMini{
+  background:#292929!important;
+  border-color:#4a4a4a!important;
+}
+body.catalog-dark-mode .compactCardBody,
+body.catalog-dark-mode .accountProfileInfo small,
+body.catalog-dark-mode .accountMenuItem small,
+body.catalog-dark-mode .drawerHistoryCard small,
+body.catalog-dark-mode .drawerInvoiceCard small,
+body.catalog-dark-mode .invoiceFact small,
+body.catalog-dark-mode .invoiceIntro,
+body.catalog-dark-mode .help,
+body.catalog-dark-mode small.help,
+body.catalog-dark-mode .settingsText small,
+body.catalog-dark-mode .empty{
+  color:#bdbdbd!important;
+}
+body.catalog-dark-mode .compactFavoriteBtn,
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactActionBtn,
+body.catalog-dark-mode .compactFavoriteBtn svg,
+body.catalog-dark-mode .compactHeaderBtn svg,
+body.catalog-dark-mode .compactActionBtn svg{
+  color:#fff!important;
+  stroke:#fff!important;
+}
+body.catalog-dark-mode .compactFavoriteBtn,
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactActionBtn{
+  background:#242424!important;
+  border-color:#555!important;
+}
+body.catalog-dark-mode .compactFavoriteBtn.active svg,
+body.catalog-dark-mode .compactActionBtn.active svg{fill:#fff!important}
+body.catalog-dark-mode .compactColorPreview i,
+body.catalog-dark-mode .catalogColorDot,
+body.catalog-dark-mode .colorSwatch{
+  filter:grayscale(1)!important;
+  border-color:#777!important;
+}
+body.catalog-dark-mode .accountSwitchStatic{background:#4b4b4b!important;border-color:#777!important}
+body.catalog-dark-mode .accountSwitchStatic.on{background:#777!important}
+body.catalog-dark-mode .accountSwitchStatic>span{background:#fff!important}
+body.catalog-dark-mode .accountDrawerBackdrop{background:rgba(0,0,0,.62)!important}
+body.catalog-dark-mode .accountDrawerPanel{box-shadow:12px 0 40px rgba(0,0,0,.65)!important}
+body.catalog-dark-mode .accountDrawerClose,
+body.catalog-dark-mode .accountSubTop button{
+  background:#333!important;
+  color:#fff!important;
+  border-color:#555!important;
+}
+body.catalog-dark-mode .adminPaymentBox{background:#262626!important;border-color:#555!important}
+body.catalog-dark-mode .adminPaymentBox label,
+body.catalog-dark-mode .adminPaidMeta{color:#d2d2d2!important}
+body.catalog-dark-mode .adminPaymentBox select{background:#333!important;color:#fff!important;border-color:#555!important}
+body.catalog-dark-mode .invoiceTotal{background:#383838!important;color:#fff!important}
+body.catalog-dark-mode hr,
+body.catalog-dark-mode .soft,
+body.catalog-dark-mode .divider{border-color:#555!important;background:#555!important}
+</style>
+
+
+<style id="v1284-repaired-final-ui">
+/* ===== V12.8.4 REPARADO ===== */
+/* Header simétrico: menu esquerda | marca centro | favoritos direita */
+.compactFashionHeader{padding:8px 0!important}
+.compactHeaderInner{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:46px minmax(0,1fr) 46px!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:1180px!important;
+  min-height:56px!important;
+  margin:0 auto!important;
+  padding:0 12px!important;
+}
+.compactMenuBtn{
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-column:1!important;justify-self:start!important;align-self:center!important;
+}
+.compactBrand{
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-column:2!important;justify-self:stretch!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;text-align:center!important;padding:0 8px!important;
+}
+.compactHeaderActions{
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-column:3!important;justify-self:end!important;align-self:center!important;
+  width:46px!important;display:flex!important;justify-content:flex-end!important;gap:0!important;margin:0!important;
+}
+#headerCartBtn{display:none!important}
+#favoritesHeaderBtn{display:grid!important;width:42px!important;height:42px!important;min-width:42px!important}
+.compactBrandName{font-size:clamp(18px,4.8vw,22px)!important;line-height:1.05!important;text-align:center!important}
+.compactBrandSubRow{justify-content:center!important}
+.compactBrandSubRow small{font-size:clamp(9px,2.35vw,11px)!important}
+@media(max-width:380px){
+ .compactHeaderInner{grid-template-columns:42px minmax(0,1fr) 42px!important;padding:0 8px!important;gap:5px!important}
+ #favoritesHeaderBtn{width:38px!important;height:38px!important;min-width:38px!important}
+ .compactBrandName{font-size:17px!important}
+ .compactBrandSubRow small{font-size:8.5px!important}
+}
+
+/* Tarjeta: título + ATACADO más grandes y legibles */
+.compactProductName{
+  font-size:clamp(16px,4.2vw,19px)!important;
+  line-height:1.08!important;
+  margin-top:2px!important;
+  letter-spacing:.015em!important;
+}
+.compactCardBody .priceTag{margin-top:6px!important;line-height:1.05!important;overflow:visible!important}
+.compactCardBody .wholesaleOnlyPrice{display:block!important}
+.compactCardBody .wholesaleOnlyPrice span{
+  display:flex!important;align-items:baseline!important;gap:5px!important;flex-wrap:wrap!important;
+}
+.compactCardBody .wholesaleOnlyPrice strong{
+  font-size:clamp(12px,3.35vw,14px)!important;font-weight:950!important;text-transform:uppercase!important;letter-spacing:.025em!important;
+}
+.compactCardBody .wholesaleOnlyPrice .wholesaleValue{
+  font-size:clamp(12px,3.55vw,14.5px)!important;font-weight:950!important;
+}
+.productDetailOptions .wholesaleDetailPrice{font-size:10px!important;line-height:1.25!important;font-weight:900!important}
+.productDetailOptions .wholesaleDetailPrice b{font-weight:950!important}
+
+/* Oculta o antigo botão fixo inferior: carrinho passa a ser bolha flutuante */
+.bottom{display:none!important}
+
+/* Carrinho flutuante e arrastável */
+.floatingCartBubble{
+  position:fixed;right:16px;bottom:86px;width:60px;height:60px;border-radius:50%;
+  border:1px solid #d8d8d8;background:#fff;color:#111;box-shadow:0 10px 28px rgba(0,0,0,.28);
+  display:grid;place-items:center;z-index:12000;padding:0!important;cursor:grab;touch-action:none;user-select:none;
+}
+.floatingCartBubble:active{cursor:grabbing}
+.floatingCartBubble svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.floatingCartCount{
+  position:absolute;right:-2px;top:-2px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;
+  display:grid;place-items:center;background:#111;color:#fff;border:2px solid #fff;font-size:10px;font-weight:950;
+}
+
+/* DARK: preto no fundo, cinza em superfícies, branco em texto. Somente as amostras mantêm cor real. */
+body.catalog-dark-mode{background:#000!important;color:#fff!important}
+body.catalog-dark-mode main,
+body.catalog-dark-mode #catalogHomeMount,
+body.catalog-dark-mode .elodyHomeTools{background:transparent!important}
+body.catalog-dark-mode .compactFashionHeader{background:#090909!important;border-color:#333!important;box-shadow:0 3px 14px rgba(0,0,0,.55)!important}
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactSearch,
+body.catalog-dark-mode .compactQuickFilters button,
+body.catalog-dark-mode #catalog details.card,
+body.catalog-dark-mode #catalog details.card>summary.compactProductSummary,
+body.catalog-dark-mode .accountDrawerPanel,
+body.catalog-dark-mode .accountProfileCard,
+body.catalog-dark-mode .accountMenuList,
+body.catalog-dark-mode .accountMenuItem,
+body.catalog-dark-mode .drawerHistoryCard,
+body.catalog-dark-mode .drawerReceiptCard,
+body.catalog-dark-mode .drawerInvoiceCard,
+body.catalog-dark-mode .catalogFilterCard,
+body.catalog-dark-mode .productDetailCard,
+body.catalog-dark-mode .productDetailTop,
+body.catalog-dark-mode .productDetailOptions,
+body.catalog-dark-mode .productDetailActions,
+body.catalog-dark-mode .accountEditAvatarRow,
+body.catalog-dark-mode #pedido,
+body.catalog-dark-mode .orderShell,
+body.catalog-dark-mode .pedido-item,
+body.catalog-dark-mode .totalBox,
+body.catalog-dark-mode .modelGroup,
+body.catalog-dark-mode .customerBox,
+body.catalog-dark-mode .ordersBox,
+body.catalog-dark-mode .toolbar,
+body.catalog-dark-mode .admin,
+body.catalog-dark-mode .settingsGroup,
+body.catalog-dark-mode .settingsItem,
+body.catalog-dark-mode .loginInner,
+body.catalog-dark-mode #clientAuthPanel,
+body.catalog-dark-mode #clientAuthPanel #clientAuthGuest,
+body.catalog-dark-mode #clientAuthPanel #clientAuthLogged{
+  background:#1f1f1f!important;color:#fff!important;border-color:#4b4b4b!important;box-shadow:none!important;
+}
+body.catalog-dark-mode .compactCardImage,
+body.catalog-dark-mode .productDetailMedia,
+body.catalog-dark-mode .productDetailStage,
+body.catalog-dark-mode .productDetailOptions .colorOption,
+body.catalog-dark-mode .variantEdit,
+body.catalog-dark-mode .measureQuickItem,
+body.catalog-dark-mode .measureMini{background:#2c2c2c!important;border-color:#555!important}
+body.catalog-dark-mode .compactBrandName,
+body.catalog-dark-mode .compactBrandSubRow small,
+body.catalog-dark-mode .compactHeaderBtn,
+body.catalog-dark-mode .compactActionBtn,
+body.catalog-dark-mode .compactProductName,
+body.catalog-dark-mode #catalog .priceTag,
+body.catalog-dark-mode #catalog .modelPriceLine,
+body.catalog-dark-mode .productDetailTop h2,
+body.catalog-dark-mode .catalogFilterTitle,
+body.catalog-dark-mode .catalogFilterSection h3,
+body.catalog-dark-mode .accountDrawerTop b,
+body.catalog-dark-mode .accountProfileInfo>b,
+body.catalog-dark-mode .accountMenuItem,
+body.catalog-dark-mode .accountSubTop b,
+body.catalog-dark-mode .drawerInvoiceCard,
+body.catalog-dark-mode .invoiceFact b,
+body.catalog-dark-mode .pedido,
+body.catalog-dark-mode .orderShell,
+body.catalog-dark-mode .totalLine,
+body.catalog-dark-mode .field label,
+body.catalog-dark-mode h1,
+body.catalog-dark-mode h2,
+body.catalog-dark-mode h3,
+body.catalog-dark-mode h4{color:#fff!important}
+body.catalog-dark-mode .catalogResultsMeta,
+body.catalog-dark-mode .accountMenuItem small,
+body.catalog-dark-mode .accountProfileInfo small,
+body.catalog-dark-mode .drawerHistoryCard small,
+body.catalog-dark-mode .drawerInvoiceCard small,
+body.catalog-dark-mode .invoiceIntro,
+body.catalog-dark-mode .help,
+body.catalog-dark-mode small.help,
+body.catalog-dark-mode .settingsText small,
+body.catalog-dark-mode .empty{color:#d0d0d0!important}
+body.catalog-dark-mode .compactSearch input,
+body.catalog-dark-mode input,
+body.catalog-dark-mode textarea,
+body.catalog-dark-mode select,
+body.catalog-dark-mode .field input,
+body.catalog-dark-mode .field textarea,
+body.catalog-dark-mode .field select{background:#3a3a3a!important;color:#fff!important;border-color:#666!important}
+body.catalog-dark-mode input::placeholder,
+body.catalog-dark-mode textarea::placeholder{color:#c7c7c7!important;opacity:1!important}
+body.catalog-dark-mode .compactFilterBtn,
+body.catalog-dark-mode .compactQuickFilters button.active,
+body.catalog-dark-mode .catalogApplyFilters,
+body.catalog-dark-mode .primary,
+body.catalog-dark-mode .secondary,
+body.catalog-dark-mode .gold,
+body.catalog-dark-mode .danger,
+body.catalog-dark-mode .catalogClearFilters,
+body.catalog-dark-mode .catalogSizeChoice,
+body.catalog-dark-mode .catalogColorChoice,
+body.catalog-dark-mode .choice-chip,
+body.catalog-dark-mode .sizeBtn,
+body.catalog-dark-mode .compactCardSizes em,
+body.catalog-dark-mode .invoiceFact,
+body.catalog-dark-mode .invoiceIntro,
+body.catalog-dark-mode .accountMenuIcon,
+body.catalog-dark-mode .settingsIcon,
+body.catalog-dark-mode .modelGuideOpenBtn,
+body.catalog-dark-mode .continueBtn,
+body.catalog-dark-mode .miniQty button,
+body.catalog-dark-mode .miniQty .qtyValue,
+body.catalog-dark-mode .productDetailThumbs,
+body.catalog-dark-mode .productDetailThumbs button,
+body.catalog-dark-mode .productDetailNav,
+body.catalog-dark-mode .productDetailClose{
+  background:#575757!important;color:#fff!important;border-color:#777!important;box-shadow:none!important;
+}
+body.catalog-dark-mode .compactQuickFilters button:not(.active){background:#242424!important;color:#fff!important;border-color:#444!important}
+body.catalog-dark-mode .catalogSizeChoice.active,
+body.catalog-dark-mode .catalogColorChoice.active,
+body.catalog-dark-mode .sizeBtn.active,
+body.catalog-dark-mode .choice-chip.active{background:#777!important;color:#fff!important;border-color:#999!important}
+/* Finalizar: bolha branca / texto preto em qualquer tema */
+.productDetailActions .finishBtn{
+  background:#fff!important;color:#000!important;border:1px solid #dedede!important;box-shadow:none!important;
+}
+.productDetailActions .finishBtn:active{background:#e9e9e9!important}
+body.catalog-dark-mode .productDetailActions .finishBtn{
+  background:#fff!important;color:#000!important;border:1px solid #dedede!important;box-shadow:none!important;
+}
+body.catalog-dark-mode .productDetailActions .finishBtn:active{background:#e9e9e9!important}
+/* Guia de tamanhos e demais blocos claros passam a cinza */
+body.catalog-dark-mode .modelGuideOpenBtn{background:#575757!important;color:#fff!important;border-color:#777!important}
+/* IMPORTANTÍSSIMO: cores reais das amostras não recebem grayscale */
+body.catalog-dark-mode .compactColorPreview i,
+body.catalog-dark-mode .catalogColorDot,
+body.catalog-dark-mode .colorSwatch{
+  filter:none!important;-webkit-filter:none!important;opacity:1!important;mix-blend-mode:normal!important;
+  border-color:rgba(255,255,255,.28)!important;
+}
+body.catalog-dark-mode .floatingCartBubble{background:#fff!important;color:#000!important;border-color:#cfcfcf!important}
+body.catalog-dark-mode .floatingCartCount{background:#111!important;color:#fff!important;border-color:#fff!important}
+</style>
+
+<style id="v1285-guide-dark-fix">
+/* V12.8.5 · guia de tamanhos em modo escuro */
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideBackdrop{
+  background:rgba(0,0,0,.72)!important;
+  backdrop-filter:blur(8px)!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideCard{
+  background:#202020!important;
+  border-color:#4b4b4b!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.58)!important;
+  color:#fff!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTop{
+  border-bottom-color:#454545!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTop small{
+  color:#bdbdbd!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal #modelGuideTitle{
+  color:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideIntro{
+  color:#d2d2d2!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTableWrap{
+  background:#242424!important;
+  border-color:#4b4b4b!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTable{
+  background:#242424!important;
+  color:#fff!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTable th{
+  background:#323232!important;
+  color:#fff!important;
+  border-bottom-color:#4b4b4b!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTable td{
+  background:#242424!important;
+  color:#f3f3f3!important;
+  border-bottom-color:#454545!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTable th:first-child{
+  background:#323232!important;
+  color:#fff!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideTable td:first-child{
+  background:#282828!important;
+  color:#fff!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideSizeCell b{
+  color:#fff!important;
+  border-bottom-color:#4a4a4a!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .modelGuideSizeCell span{
+  color:#dcdcdc!important;
+}
+body.catalog-dark-mode #modelSizeGuideModal .productDetailClose{
+  background:#5a5a5a!important;
+  color:#fff!important;
+  border:1px solid #777!important;
+  box-shadow:none!important;
+}
+</style>
+
+
+<style id="v1286-estetica-final">
+/* V12.8.6 · retoques estéticos solicitados */
+
+/* 1) Fechar / X: centragem geométrica e óptica em todas as janelas */
+.productDetailClose,
+.galleryClose,
+.catalogFilterClose,
+.accountDrawerClose{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  text-align:center!important;
+  line-height:1!important;
+  font-size:0!important;
+  overflow:hidden!important;
+}
+.productDetailClose::before,
+.galleryClose::before,
+.catalogFilterClose::before,
+.accountDrawerClose::before{
+  content:'×';
+  display:block;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:26px;
+  line-height:1;
+  font-weight:800;
+  transform:translateY(-1px);
+}
+.galleryClose::before{font-size:23px}
+.catalogFilterClose::before{font-size:27px}
+.accountDrawerClose::before{font-size:26px}
+
+/* 2) Nomes das cores: discretamente maiores, sem alterar o tamanho dos cards */
+.productDetailOptions .colorName{
+  font-size:clamp(9.5px,2.45vw,11px)!important;
+  line-height:1.18!important;
+  min-height:25px!important;
+  font-weight:850!important;
+}
+@media(min-width:700px){
+  .productDetailOptions .colorName{font-size:11.5px!important;min-height:27px!important}
+}
+
+/* 3) Em modo escuro, cabeçalhos especiais ficam brancos com tipografia preta */
+body.catalog-dark-mode .adminWorkspaceHeader{
+  background:#fff!important;
+  color:#000!important;
+  border-bottom:1px solid #d8d8d8!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.18)!important;
+  backdrop-filter:none!important;
+}
+body.catalog-dark-mode .adminWorkspaceHeader h2{
+  color:#000!important;
+}
+body.catalog-dark-mode .adminWorkspaceHeader .adminBack{
+  background:#fff!important;
+  color:#000!important;
+  border:1.5px solid #222!important;
+  box-shadow:none!important;
+}
+
+/* Cabeçalho branco da Conta do cliente no dark mode */
+body.catalog-dark-mode #clientAuthPanel>div:first-of-type{
+  background:#fff!important;
+  color:#000!important;
+  border-radius:22px 22px 0 0!important;
+  padding:18px 66px 17px 22px!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.20)!important;
+}
+body.catalog-dark-mode #clientAuthPanel>div:first-of-type #clientAuthTitle{
+  color:#000!important;
+}
+body.catalog-dark-mode #clientAuthPanel>.productDetailClose{
+  background:#fff!important;
+  color:#000!important;
+  border:1.5px solid #d0d0d0!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.08)!important;
+}
+body.catalog-dark-mode #clientAuthPanel>.productDetailClose::before{
+  color:#000!important;
+}
+
+/* Evita que regras globais do dark mode voltem a pintar estes títulos de branco */
+body.catalog-dark-mode #loginBox .adminWorkspaceHeader h2,
+body.catalog-dark-mode #privatePanel .adminWorkspaceHeader h2,
+body.catalog-dark-mode #deleteAuthBox .adminWorkspaceHeader h2,
+body.catalog-dark-mode #ordersAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #clientsAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #admin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #visualMediaAdmin .adminWorkspaceHeader h2,
+body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader h2{
+  color:#000!important;
+}
+</style>
+
 </head>
 <body class="">
-<header class="elodyMainHeader">
-<button class="headerIconBtn headerSettingsBtn" style="left:14px!important;right:auto!important" onclick="openPrivateArea()" aria-label="Ajustes" title="Ajustes">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Zm8.1 4.9v-2.4l-2-.7a7 7 0 0 0-.7-1.7l.9-1.9-1.7-1.7-1.9.9a7 7 0 0 0-1.7-.7l-.7-2H9.9l-.7 2a7 7 0 0 0-1.7.7l-1.9-.9-1.7 1.7.9 1.9a7 7 0 0 0-.7 1.7l-2 .7v2.4l2 .7c.2.6.4 1.2.7 1.7l-.9 1.9 1.7 1.7 1.9-.9c.5.3 1.1.5 1.7.7l.7 2h2.4l.7-2c.6-.2 1.2-.4 1.7-.7l1.9.9 1.7-1.7-.9-1.9c.3-.5.5-1.1.7-1.7l2-.7Z"></path></svg>
-</button>
-<div class="elodyMainBrand" aria-label="Elody Essência">
-  <div class="brandCrown">♛</div>
-  <div class="brandRule"><span></span><b>ELODY ESSÊNCIA</b><span></span></div>
-  <small>MODA QUE REALÇA VOCÊ</small>
-</div>
-<button class="headerIconBtn headerUserBtn" style="right:14px!important;left:auto!important" onclick="openClientAccount()" aria-label="Minha conta" title="Minha conta">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c.5-4 3-6 7-6s6.5 2 7 6"></path></svg>
-</button>
-<small id="syncStatus" style="display: none !important; opacity: 1;">Sem conexão central — usando cópia salva</small>
+<header class="elodyMainHeader compactFashionHeader">
+ <div class="compactHeaderInner">
+  <button class="compactHeaderBtn compactMenuBtn" onclick="openAccountDrawer()" aria-label="Menu da conta" title="Menu da conta">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+  </button>
+  <div class="compactBrand" aria-label="Marca do catálogo">
+   <div id="catalogBrandName" class="compactBrandName">ELODY ESSÊNCIA</div>
+   <div class="compactBrandSubRow"><span></span><small id="catalogBrandSubtitle">Vestidos de Festa</small><span></span></div>
+  </div>
+  <div class="compactHeaderActions">
+   <button id="favoritesHeaderBtn" class="compactActionBtn" onclick="toggleFavoritesView()" aria-label="Meus favoritos" title="Meus favoritos">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4S4.2 16 2.5 10.7C1.3 7 3.7 4 7 4c2.1 0 3.8 1.1 5 2.7C13.2 5.1 14.9 4 17 4c3.3 0 5.7 3 4.5 6.7C19.8 16 12 20.4 12 20.4Z"></path></svg>
+    <span id="favoritesCount" class="compactCountBadge">0</span>
+   </button>
+   <button id="headerCartBtn" class="compactActionBtn" onclick="showOrder()" aria-label="Carrinho" title="Carrinho">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 8H7"></path><circle cx="10" cy="19" r="1.25"></circle><circle cx="18" cy="19" r="1.25"></circle></svg>
+    <span id="headerCartCount" class="compactCountBadge">0</span>
+   </button>
+  </div>
+ </div>
+ <small id="syncStatus" style="display:none!important"></small>
 </header>
+<button id="floatingCartBubble" class="floatingCartBubble" type="button" aria-label="Carrinho" title="Carrinho">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 8H7"></path><circle cx="10" cy="19" r="1.25"></circle><circle cx="18" cy="19" r="1.25"></circle></svg>
+ <span id="floatingCartCount" class="floatingCartCount">0</span>
+</button>
+
 <div id="toast" class="toast"></div>
+<div id="accountDrawer" class="accountDrawer hide" aria-hidden="true">
+ <div class="accountDrawerBackdrop" onclick="closeAccountDrawer()"></div>
+ <aside class="accountDrawerPanel" role="dialog" aria-modal="true" aria-label="Menu da conta">
+  <div id="accountDrawerMain" class="accountDrawerView">
+   <div class="accountDrawerTop"><div><small>MINHA CONTA</small><b>Menu</b></div><button class="accountDrawerClose" onclick="closeAccountDrawer()" aria-label="Fechar">×</button></div>
+   <div class="accountProfileCard" aria-label="Resumo da conta">
+    <span class="accountAvatarWrap"><span id="accountAvatarFallback" class="accountAvatarFallback">♡</span><img id="accountAvatarImg" class="accountAvatarImg hide" alt="Foto do cliente"></span>
+    <span class="accountProfileInfo"><b id="drawerClientName">Visitante</b><span id="drawerClientRank" class="accountRank">Sem sessão</span><small id="drawerClientDocument">Documento: —</small></span>
+   </div>
+   <input id="accountAvatarInput" class="hide" type="file" accept="image/*" onchange="saveAccountAvatar(this)">
+   <div class="accountMenuList">
+    <button id="drawerAccountItem" class="accountMenuItem hide" onclick="openAccountFromDrawer()"><span class="accountMenuIcon">◎</span><span><b>Conta</b><small>Alterar dados pessoais e benefícios</small></span><i>›</i></button>
+    <button class="accountMenuItem" onclick="openAccountDrawerView('history')"><span class="accountMenuIcon">◷</span><span><b>Histórico de compras</b><small>Pedidos confirmados</small></span><i>›</i></button>
+    <button class="accountMenuItem" onclick="openAccountDrawerView('receipts')"><span class="accountMenuIcon">▣</span><span><b>Comprovantes de pagamento</b><small>Faturas de pedidos pagos</small></span><i>›</i></button>
+    <button id="darkModeRow" class="accountMenuItem accountThemeRow" onclick="toggleCatalogTheme()" role="switch" aria-checked="false"><span class="accountMenuIcon">◐</span><span><b>Modo escuro</b><small id="themeModeText">Tema claro ativo</small></span><span id="darkModeSwitch" class="accountSwitchStatic"><span></span></span></button>
+    <button class="accountMenuItem" onclick="openAdminFromDrawer()"><span class="accountMenuIcon">⚙</span><span><b>Acesso administrativo</b><small>Owner, Administrador Total ou funcionário autorizado</small></span><i>›</i></button>
+    <button id="drawerSessionButton" class="accountMenuItem accountLogoutItem" onclick="drawerSessionAction()"><span class="accountMenuIcon">↪</span><span><b id="drawerSessionLabel">Entrar / criar conta</b><small id="drawerSessionHint">Acesse sua conta para ver seus benefícios</small></span><i>›</i></button>
+   </div>
+  </div>
+  <div id="accountDrawerHistory" class="accountDrawerView hide">
+   <div class="accountSubTop"><button onclick="openAccountDrawerView('main')">‹</button><div><small>MINHA CONTA</small><b>Histórico de compras</b></div></div>
+   <div id="drawerPurchaseHistory" class="drawerContentList"></div>
+  </div>
+  <div id="accountDrawerReceipts" class="accountDrawerView hide">
+   <div class="accountSubTop"><button onclick="openAccountDrawerView('main')">‹</button><div><small>MINHA CONTA</small><b>Comprovantes de pagamento</b></div></div>
+   <div class="invoiceIntro">Aqui aparecem somente pedidos finalizados e marcados como pagos. Toque em uma fatura para ver o resumo.</div>
+   <div id="drawerReceiptsList" class="drawerContentList"></div>
+  </div>
+  <div id="accountDrawerInvoice" class="accountDrawerView hide">
+   <div class="accountSubTop"><button onclick="openAccountDrawerView('receipts')">‹</button><div><small>COMPROVANTE</small><b>Detalhes da fatura</b></div></div>
+   <div id="drawerInvoiceDetail" class="drawerContentList"></div>
+  </div>
+ </aside>
+</div>
+
 <div id="orderProcessing" class="orderProcessing hide" role="status" aria-live="polite" aria-busy="true">
  <div class="orderProcessingCard">
   <div class="orderSpinner"></div>
@@ -750,20 +1674,8 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
  <div class="modelGuideCard">
   <div class="modelGuideTop"><div><small>GUIA DE TAMANHOS</small><h2 id="modelGuideTitle">Modelo</h2></div><button class="productDetailClose" onclick="closeModelSizeGuide()" aria-label="Fechar">×</button></div>
   <div class="modelGuideIntro">Medidas em centímetros. Use como referência para escolher seu tamanho.</div>
-  <div class="modelGuideTableWrap"><table class="modelGuideTable"><thead><tr><th>Tamanho</th><th>Equivalência</th><th>Peito</th><th>Cintura</th><th>Quadril</th><th>Comprimento</th></tr></thead><tbody id="modelGuideRows"></tbody></table></div>
-  <div class="modelMeasureHow"><h3>Como medir</h3><div class="modelMeasureVisual">
-   <svg class="measureSilhouette" viewBox="0 0 180 300" role="img" aria-label="Referência visual para peito, cintura, quadril e comprimento">
-    <circle class="bodyLine" cx="90" cy="29" r="18"/>
-    <path class="bodyLine" d="M74 48 C68 60 62 70 55 83 C48 99 48 121 55 140 C60 153 62 164 59 181 C56 202 51 226 48 253 M106 48 C112 60 118 70 125 83 C132 99 132 121 125 140 C120 153 118 164 121 181 C124 202 129 226 132 253 M74 49 C79 55 82 61 82 70 M106 49 C101 55 98 61 98 70 M82 70 C79 91 74 111 70 132 C67 150 69 167 75 182 L71 270 M98 70 C101 91 106 111 110 132 C113 150 111 167 105 182 L109 270 M71 270 L64 291 M109 270 L116 291 M75 182 C83 187 97 187 105 182"/>
-    <path class="measureLine" d="M59 91 C75 84 105 84 121 91 M61 132 C77 127 103 127 119 132 M60 166 C77 174 103 174 120 166"/>
-    <path class="measureLine measureDash" d="M137 61 L137 270"/><path class="measureLine" d="M132 66 L137 61 L142 66 M132 265 L137 270 L142 265"/>
-    <circle cx="52" cy="91" r="10" fill="#fffdfa" stroke="#65141a"/><text x="52" y="95" text-anchor="middle">1</text>
-    <circle cx="54" cy="132" r="10" fill="#fffdfa" stroke="#65141a"/><text x="54" y="136" text-anchor="middle">2</text>
-    <circle cx="53" cy="169" r="10" fill="#fffdfa" stroke="#65141a"/><text x="53" y="173" text-anchor="middle">3</text>
-    <circle cx="148" cy="165" r="10" fill="#fffdfa" stroke="#65141a"/><text x="148" y="169" text-anchor="middle">4</text>
-   </svg>
-   <div class="modelMeasureLegend"><div class="modelMeasureItem"><span class="modelMeasureNum">1</span><span>Peito</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">2</span><span>Cintura</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">3</span><span>Quadril</span></div><div class="modelMeasureItem"><span class="modelMeasureNum">4</span><span>Comprimento</span></div></div>
-  </div></div>
+  <div class="modelGuideTableWrap"><table class="modelGuideTable"><thead><tr><th>Tamanho</th><th>Peito</th><th>Cintura</th><th>Quadril</th><th>Comprimento</th></tr></thead><tbody id="modelGuideRows"></tbody></table></div>
+  
  </div>
 </div>
 <div id="productDetailModal" class="productDetailModal hide" role="dialog" aria-modal="true" aria-label="Detalhes do modelo">
@@ -869,6 +1781,7 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
    <button class="settingsItem" onclick="openOrdersSettings()"><span class="settingsIcon">⌑</span><span class="settingsText"><b>Pedidos / faturamento</b><small>Histórico, peças e valores registrados</small></span><span class="settingsArrow">›</span></button>
    <button class="settingsItem" onclick="openClientsSettings()"><span class="settingsIcon">♙</span><span class="settingsText"><b>Clientes / permissões</b><small>VIP, atacado e preços personalizados</small></span><span class="settingsArrow">›</span></button>
    <button class="settingsItem" onclick="openOwnerSecurity()"><span class="settingsIcon">♛</span><span class="settingsText"><b>Owner / segurança</b><small>Proprietário, chave mestra, funções e permissões</small></span><span class="settingsArrow">›</span></button>
+   <button id="visualIdentitySettingsItem" class="settingsItem hide" onclick="openVisualIdentitySettings()"><span class="settingsIcon">✦</span><span class="settingsText"><b>Identidade visual</b><small>Nome da empresa e cores principais · Owner / Administrador Total</small></span><span class="settingsArrow">›</span></button>
    <button class="settingsItem" onclick="openVisualMediaSettings()"><span class="settingsIcon">▣</span><span class="settingsText"><b>Catálogo Visual</b><small>Fotos, portada e vídeo exclusivos de cada modelo</small></span><span class="settingsArrow">›</span></button>
   </div>
   <div class="settingsLabel">Sincronização</div><div class="settingsGroup">
@@ -881,6 +1794,23 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
    <button class="settingsItem" onclick="downloadUpdatedHTML()"><span class="settingsIcon">⇩</span><span class="settingsText"><b>Baixar catálogo atualizado</b><small>Gerar o arquivo HTML mais recente</small></span><span class="settingsArrow">›</span></button>
   </div>
   <div class="settingsGroup settingsDanger"><button class="settingsItem" onclick="logoutAdmin()"><span class="settingsIcon">↪</span><span class="settingsText"><b>Sair dos ajustes</b><small>Bloquear novamente a administração</small></span><span class="settingsArrow">›</span></button></div>
+ </div>
+</section>
+
+<section id="visualIdentityAdmin" class="admin adminWorkspace hide">
+ <div class="adminWorkspaceHeader"><button class="adminBack" onclick="closeAdminSubpage('visualIdentityAdmin')">‹</button><h2>Identidade visual</h2></div>
+ <div class="adminWorkspaceBody">
+  <div class="settingsGroup" style="padding:16px">
+   <div class="field"><label>Nome da empresa</label><input id="visualBrandName" maxlength="45" placeholder="Ex.: Jhulia All_Dress"></div>
+   <div class="field" style="margin-top:12px"><label>Subtítulo</label><input id="visualBrandSubtitle" maxlength="45" placeholder="Ex.: Vestidos de Festa"></div>
+   <div class="grid3" style="margin-top:12px">
+    <div class="field"><label>Cor principal</label><input id="visualPrimaryColor" type="color"></div>
+    <div class="field"><label>Cor secundária</label><input id="visualSecondaryColor" type="color"></div>
+    <div class="field"><label>Dourado / detalhe</label><input id="visualGoldColor" type="color"></div>
+   </div>
+   <small class="help">Apenas Owner e Administrador Total podem editar estes dados. Ao baixar o HTML atualizado, a identidade escolhida fica gravada no arquivo.</small>
+   <div class="row"><button class="primary" onclick="saveVisualIdentity()">Salvar identidade</button><button class="secondary" onclick="resetVisualIdentity()">Restaurar padrão</button></div>
+  </div>
  </div>
 </section>
 
@@ -923,6 +1853,7 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
   <small class="help">O CPF/CNPJ identifica sua conta, mas não autentica sozinho. O acesso é confirmado pelo link enviado ao e-mail verificado.</small>
  </div>
  <div id="clientAuthLogged" class="">
+  <div class="accountEditAvatarRow"><span class="accountEditAvatarWrap"><span id="accountEditAvatarFallback">♡</span><img id="accountEditAvatarImg" class="hide" alt="Foto do cliente"></span><div><b>Foto de perfil</b><small>Escolha uma foto para aparecer no menu.</small><button class="secondary" type="button" onclick="chooseAccountAvatar()">Alterar foto</button></div></div>
   <div class="accountGrid" style="margin-top:9px">
    <div class="field"><label>Nome</label><input id="clientProfileName" autocomplete="name"></div>
    <div class="field"><label>Telefone</label><input id="clientProfilePhone" autocomplete="tel" inputmode="tel"></div>
@@ -934,16 +1865,34 @@ button,.filebtn{border-radius:14px;transition:transform .18s ease,box-shadow .18
  </div>
 </section>
 
-<div class="elodyHomeTools" id="elodyHomeTools">
- <label class="elodySearch elodySearchReal" aria-label="Buscar no catálogo">
-  <span>⌕</span><input id="catalogSearch" type="search" placeholder="Buscar modelo, cor ou tamanho..." autocomplete="off" oninput="setCatalogSearch(this.value)">
+<div class="compactHomeTools" id="elodyHomeTools">
+ <label class="compactSearch" aria-label="Buscar no catálogo">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.8"></circle><path d="M16.2 16.2 21 21"></path></svg>
+  <input id="catalogSearch" type="search" placeholder="Buscar modelo, cor ou tamanho..." autocomplete="off" oninput="setCatalogSearch(this.value)">
  </label>
+ <button id="advancedFilterButton" class="compactFilterBtn" onclick="openCatalogFilters()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v5l-4 2v-7z"></path></svg>
+  <span>Filtros</span><b id="advancedFilterCount" class="filterCount hide">0</b>
+ </button>
 </div>
-<div class="catalogQuickFilters" id="catalogQuickFilters">
+<div class="catalogQuickFilters compactQuickFilters" id="catalogQuickFilters">
  <button class="active" data-filter="all" onclick="setCatalogFilter('all',this)">Todos</button>
- <button data-filter="new" onclick="setCatalogFilter('new',this)">✦ Novos</button>
  <button data-filter="best" onclick="setCatalogFilter('best',this)">🔥 Mais vendidos</button>
+ <button data-filter="new" onclick="setCatalogFilter('new',this)">✨ Novos</button>
  <button data-filter="promo" onclick="setCatalogFilter('promo',this)">◇ Promoções</button>
+</div>
+<div id="catalogResultsMeta" class="catalogResultsMeta"></div>
+<div id="catalogFilterModal" class="catalogFilterModal hide" role="dialog" aria-modal="true" aria-label="Filtros do catálogo">
+ <div class="catalogFilterBackdrop" onclick="closeCatalogFilters()"></div>
+ <div class="catalogFilterCard">
+  <div class="catalogFilterTop"><div class="catalogFilterTitle"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v5l-4 2v-7z"></path></svg><b>Filtros</b></div><button class="catalogFilterClose" onclick="closeCatalogFilters()" aria-label="Fechar">×</button></div>
+  <div class="catalogFilterDivider"></div>
+  <section class="catalogFilterSection"><h3><span>≡</span>Tamanho</h3><div id="catalogFilterSizes" class="catalogFilterSizes"></div></section>
+  <div class="catalogFilterDivider"></div>
+  <section class="catalogFilterSection"><h3><span>◉</span>Cor</h3><div id="catalogFilterColors" class="catalogFilterColors"></div></section>
+  <div class="catalogFilterDivider"></div>
+  <div class="catalogFilterActions"><button class="catalogClearFilters" onclick="clearAdvancedFilters()">Limpar filtros</button><button class="catalogApplyFilters" onclick="applyAdvancedFilters()">✓ Aplicar filtros</button></div>
+ </div>
 </div>
 <div id="catalog"><details class="card" data-product-id="1"><summary onclick="if(!editingAdmin){event.preventDefault();openProductDetail(1)}"><div class="productImageWrap"><img class="thumb thumbClickable" src="https://egziyhueylwxwogbtxyz.supabase.co/storage/v1/object/public/catalogo-productos/55424ff7-2b76-4caa-9c85-8f3487cf3c7c/portada-1790731213189-0.webp" title="Ver modelo"><span class="cardFlag cardStock ">DISPONÍVEL</span></div><div class="sumtext"><b>ÁMBAR 🔥✨</b><div class="priceTag"><div class="modelPriceLine"><span><strong>Varejo:</strong> R$&nbsp;230,00</span><span class="priceSep">|</span><span><strong>Atacado:</strong> R$&nbsp;160,00</span></div></div></div><b>›</b></summary>
   <div class="inside">
@@ -1364,27 +2313,39 @@ function productPriceRange(p,type='retail'){
 }
 function productCustomPriceRange(p){let vals=p.variants.map(v=>clientCustomPriceFor(p,v)).filter(v=>v>0);if(!vals.length)return '';let min=Math.min(...vals),max=Math.max(...vals);return min===max?money(min):`${money(min)} – ${money(max)}`}
 function displayProductPrice(p){
- let custom=productCustomPriceRange(p);if(custom)return `<div class="modelPriceLine"><span><strong>Seu preço:</strong> ${esc(custom)}</span><span class="personalBadge">PERSONALIZADO</span></div>`;
- let varejo=productPriceRange(p,'retail'),atacado=productPriceRange(p,'wholesale');
- let discount=p.discountPct>0?` <span class="priceDiscount">-${p.discountPct}%</span>`:'';
- return `<div class="modelPriceLine"><span><strong>Varejo:</strong> ${esc(varejo)}</span><span class="priceSep">|</span><span><strong>Atacado:</strong> ${esc(atacado)}</span>${discount}</div>`
+ let atacado=productPriceRange(p,'wholesale');
+ return `<div class="modelPriceLine wholesaleOnlyPrice"><span><strong>ATACADO:</strong><b class="wholesaleValue">${esc(atacado)}</b></span></div>`
 }
 function orderQtyFor(id,variant,size){let o=order.find(x=>String(x.id)===String(id)&&x.variant===variant&&x.size===size);return o?int(o.qty):0}
 
 
 let catalogSearchText='';
 let catalogFilter='all';
+let advancedSizeFilters=[];
+let advancedColorFilters=[];
+let favoritesOnly=false;
+let catalogFavorites=(()=>{try{return new Set(JSON.parse(localStorage.getItem('catalog_favorites_v1')||'[]').map(String))}catch{return new Set}})();
 function normalizeSearchText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function isNewProduct(p){
  const d=p?.createdAt?new Date(p.createdAt):null;
  return !!(d&&!Number.isNaN(d.getTime())&&(Date.now()-d.getTime())<=30*24*60*60*1000);
 }
 function productSearchHaystack(p){
- return normalizeSearchText([p.name,...(p.variants||[]).map(v=>v.name),...(p.sizes||[])].join(' '));
+ return normalizeSearchText([p.name,...(p.variants||[]).map(v=>v.name),...(p.sizes||[]),...(p.sizes||[]).map(sizeNumLabel)].join(' '));
 }
+function catalogSizeNumber(s){return String(sizeNumLabel(s)||String(s||'').match(/\d+/)?.[0]||shortSize(s)||'').trim()}
+function productHasAvailableCombination(p,sizeNums,colorNames){
+ if(p?.out)return false;
+ const sizes=(p.sizes||[]).filter(s=>!sizeNums.length||sizeNums.includes(catalogSizeNumber(s)));
+ const variants=(p.variants||[]).filter(v=>!colorNames.length||colorNames.some(c=>normalizeSearchText(c)===normalizeSearchText(v.name)));
+ if(!sizes.length||!variants.length)return false;
+ return variants.some(v=>sizes.some(s=>{const stock=currentStock(p,v.name,s);return stock===null||stock>0}));
+}
+function productMatchesAdvancedFilters(p){if(!advancedSizeFilters.length&&!advancedColorFilters.length)return true;return productHasAvailableCombination(p,advancedSizeFilters,advancedColorFilters)}
 function visibleCatalogProducts(){
  let q=normalizeSearchText(catalogSearchText);
- let list=products.filter(p=>!q||productSearchHaystack(p).includes(q));
+ let list=products.filter(p=>(!q||productSearchHaystack(p).includes(q))&&productMatchesAdvancedFilters(p));
+ if(favoritesOnly)list=list.filter(p=>catalogFavorites.has(String(p.id)));
  if(catalogFilter==='new') list=list.filter(isNewProduct);
  else if(catalogFilter==='promo') list=list.filter(p=>num(p.discountPct)>0);
  else if(catalogFilter==='best') list=[...list].sort((a,b)=>int(b.totalSales)-int(a.totalSales));
@@ -1392,10 +2353,29 @@ function visibleCatalogProducts(){
 }
 function setCatalogSearch(v){catalogSearchText=v||'';render()}
 function setCatalogFilter(filter,btn){
- catalogFilter=filter||'all';
+ catalogFilter=filter||'all';favoritesOnly=false;
  document.querySelectorAll('#catalogQuickFilters button').forEach(b=>b.classList.toggle('active',b.dataset.filter===catalogFilter));
+ document.getElementById('favoritesHeaderBtn')?.classList.remove('active');
  render();
 }
+function saveCatalogFavorites(){localStorage.setItem('catalog_favorites_v1',JSON.stringify([...catalogFavorites]));updateFavoritesHeader()}
+function updateFavoritesHeader(){const c=document.getElementById('favoritesCount');if(c)c.textContent=catalogFavorites.size;document.getElementById('favoritesHeaderBtn')?.classList.toggle('active',favoritesOnly)}
+function toggleFavorite(id,ev){if(ev){ev.preventDefault();ev.stopPropagation()}const k=String(id);catalogFavorites.has(k)?catalogFavorites.delete(k):catalogFavorites.add(k);saveCatalogFavorites();render()}
+function toggleFavoritesView(){favoritesOnly=!favoritesOnly;if(favoritesOnly){catalogFilter='all';document.querySelectorAll('#catalogQuickFilters button').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'))}updateFavoritesHeader();render()}
+function allCatalogSizeNumbers(){const set=new Set;products.forEach(p=>(p.sizes||[]).forEach(s=>{const n=catalogSizeNumber(s);if(n)set.add(n)}));return [...set].sort((a,b)=>(Number(a)||999)-(Number(b)||999)||String(a).localeCompare(String(b)))}
+function allCatalogColors(){const m=new Map;products.forEach(p=>(p.variants||[]).forEach(v=>{const k=normalizeSearchText(v.name);if(!m.has(k))m.set(k,{name:v.name,hex:normalizeColorHex(v.color)||inferColorHex(v.name)})}));return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
+function openCatalogFilters(){renderCatalogFilterOptions();document.getElementById('catalogFilterModal')?.classList.remove('hide');document.body.classList.add('modal-open')}
+function closeCatalogFilters(){document.getElementById('catalogFilterModal')?.classList.add('hide');document.body.classList.remove('modal-open')}
+function renderCatalogFilterOptions(){
+ const sizes=document.getElementById('catalogFilterSizes');if(sizes)sizes.innerHTML=allCatalogSizeNumbers().map(n=>`<label class="catalogSizeChoice ${advancedSizeFilters.includes(n)?'active':''}"><b>${esc(n)}</b><input type="checkbox" ${advancedSizeFilters.includes(n)?'checked':''} onchange="toggleAdvancedSize('${String(n).replace(/'/g,"\\'")}',this.checked)"></label>`).join('');
+ const colors=document.getElementById('catalogFilterColors');if(colors)colors.innerHTML=allCatalogColors().map(c=>`<label class="catalogColorChoice ${advancedColorFilters.some(x=>normalizeSearchText(x)===normalizeSearchText(c.name))?'active':''}"><span class="catalogColorDot" style="background:${c.hex}"></span><b>${esc(c.name)}</b><input type="checkbox" ${advancedColorFilters.some(x=>normalizeSearchText(x)===normalizeSearchText(c.name))?'checked':''} onchange="toggleAdvancedColor('${String(c.name).replace(/'/g,"\\'")}',this.checked)"></label>`).join('');
+ updateAdvancedFilterCount();
+}
+function toggleAdvancedSize(n,on){advancedSizeFilters=on?[...new Set([...advancedSizeFilters,n])]:advancedSizeFilters.filter(x=>x!==n);renderCatalogFilterOptions()}
+function toggleAdvancedColor(n,on){advancedColorFilters=on?[...advancedColorFilters.filter(x=>normalizeSearchText(x)!==normalizeSearchText(n)),n]:advancedColorFilters.filter(x=>normalizeSearchText(x)!==normalizeSearchText(n));renderCatalogFilterOptions()}
+function clearAdvancedFilters(){advancedSizeFilters=[];advancedColorFilters=[];renderCatalogFilterOptions()}
+function applyAdvancedFilters(){closeCatalogFilters();updateAdvancedFilterCount();render()}
+function updateAdvancedFilterCount(){const n=advancedSizeFilters.length+advancedColorFilters.length;const badge=document.getElementById('advancedFilterCount');if(badge){badge.textContent=n;badge.classList.toggle('hide',!n)}}
 
 
 function guideRowsForProduct(p){
@@ -1403,7 +2383,7 @@ function guideRowsForProduct(p){
  return (p?.sizes||[]).map(sz=>{const key=shortSize(sz),num=sizeNumLabel(sz),old=saved.find(r=>String(r.tamanho||'').toLowerCase()===String(key).toLowerCase())||{};return {tamanho:key,equivalencia:old.equivalencia||num||'',peito:old.peito||'',cintura:old.cintura||'',quadril:old.quadril||'',comprimento:old.comprimento||''}})
 }
 function sizeGuideAdminHtml(p){return guideRowsForProduct(p).map((r,i)=>`<div class="sizeGuideAdminRow"><b>${esc(r.tamanho)}</b><div class="field"><label>Equivalência</label><input id="sge${p.id}_${i}" value="${esc(r.equivalencia)}" placeholder="36"></div><div class="field"><label>Peito</label><input id="sgp${p.id}_${i}" value="${esc(r.peito)}" placeholder="88–92"></div><div class="field"><label>Cintura</label><input id="sgc${p.id}_${i}" value="${esc(r.cintura)}" placeholder="72–74"></div><div class="field"><label>Quadril</label><input id="sgq${p.id}_${i}" value="${esc(r.quadril)}" placeholder="96–100"></div><div class="field"><label>Comprimento</label><input id="sgl${p.id}_${i}" value="${esc(r.comprimento)}" placeholder="145"></div></div>`).join('')}
-function openModelSizeGuide(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const rows=guideRowsForProduct(p),body=document.getElementById('modelGuideRows');document.getElementById('modelGuideTitle').textContent=p.name;body.innerHTML=rows.map(r=>`<tr><td><b>${esc(r.tamanho)}</b></td><td>${esc(r.equivalencia)||'—'}</td><td>${esc(r.peito)||'—'}</td><td>${esc(r.cintura)||'—'}</td><td>${esc(r.quadril)||'—'}</td><td>${esc(r.comprimento)||'—'}</td></tr>`).join('');document.getElementById('modelSizeGuideModal').classList.remove('hide');document.body.classList.add('modal-open')}
+function openModelSizeGuide(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;const rows=guideRowsForProduct(p),body=document.getElementById('modelGuideRows');document.getElementById('modelGuideTitle').textContent=p.name;body.innerHTML=rows.map(r=>`<tr><td class="modelGuideSizeCell"><b>${esc(r.tamanho)}</b><span>${esc(r.equivalencia)||'—'}</span></td><td>${esc(r.peito)||'—'}</td><td>${esc(r.cintura)||'—'}</td><td>${esc(r.quadril)||'—'}</td><td>${esc(r.comprimento)||'—'}</td></tr>`).join('');document.getElementById('modelSizeGuideModal').classList.remove('hide');document.body.classList.add('modal-open')}
 function closeModelSizeGuide(){document.getElementById('modelSizeGuideModal')?.classList.add('hide');if(document.getElementById('productDetailModal')?.classList.contains('hide'))document.body.classList.remove('modal-open')}
 async function saveModelSizeGuide(id){if(!adminUnlocked)return;const p=products.find(x=>String(x.id)===String(id));if(!p)return;const rows=guideRowsForProduct(p).map((r,i)=>({tamanho:r.tamanho,equivalencia:document.getElementById(`sge${p.id}_${i}`)?.value.trim()||'',peito:document.getElementById(`sgp${p.id}_${i}`)?.value.trim()||'',cintura:document.getElementById(`sgc${p.id}_${i}`)?.value.trim()||'',quadril:document.getElementById(`sgq${p.id}_${i}`)?.value.trim()||'',comprimento:document.getElementById(`sgl${p.id}_${i}`)?.value.trim()||''}));p.sizeGuide=rows;cacheProducts();try{const pid=p.centralId||p.central_id;if(!pid)throw new Error('Produto ainda não sincronizado com ALMAMACK.');await almamackRpc('admin_salvar_guia_tamanhos',{p_producto_id:pid,p_guia:rows});toast('Guia de tamanhos salva no ALMAMACK.');render()}catch(e){appNotice(String(e.message||e),'Não foi possível salvar a guia','warning')}}
 
@@ -1411,11 +2391,14 @@ function render(){
  let c=document.getElementById("catalog");
  const openProductIds=new Set([...c.querySelectorAll('details.card[open]')].map(el=>String(el.dataset.productId||'')));
  c.innerHTML="";
- visibleCatalogProducts().forEach(p=>{
+ const visibleProductsNow=visibleCatalogProducts();
+ const meta=document.getElementById('catalogResultsMeta');if(meta)meta.textContent=favoritesOnly?`${visibleProductsNow.length} favorito${visibleProductsNow.length===1?'':'s'}`:`${visibleProductsNow.length} modelo${visibleProductsNow.length===1?'':'s'} encontrado${visibleProductsNow.length===1?'':'s'}`;
+ updateFavoritesHeader();updateAdvancedFilterCount();
+ visibleProductsNow.forEach(p=>{
   const activeSize=Math.max(0,Math.min(p.sizes.length-1,selectedSizeIndex[p.id]??0));
   selectedSizeIndex[p.id]=activeSize;
   let d=document.createElement("details");d.className="card";d.dataset.productId=String(p.id);d.open=openProductIds.has(String(p.id));
-  d.innerHTML=`<summary onclick="if(!editingAdmin){event.preventDefault();openProductDetail(${p.id})}"><div class="productImageWrap"><img class="thumb thumbClickable" src="${p.image||blank}" title="Ver modelo">${isNewProduct(p)?`<span class="cardFlag cardNew">NOVO ✦</span>`:""}<span class="cardFlag cardStock ${p.out?"out":""}">${p.out?"ESGOTADO":"DISPONÍVEL"}</span></div><div class="sumtext"><b>${esc(p.name)}</b><div class="priceTag">${displayProductPrice(p)}</div></div><b>›</b></summary>
+  d.innerHTML=`<summary class="compactProductSummary" onclick="if(!editingAdmin){event.preventDefault();openProductDetail(${p.id})}"><div class="productImageWrap compactCardImage"><img class="thumb thumbClickable" src="${p.image||blank}" title="Ver modelo">${isNewProduct(p)?`<span class="compactCardBadge new">NOVO</span>`:int(p.totalSales)>0?`<span class="compactCardBadge best">MAIS VENDIDO</span>`:""}<button class="compactFavoriteBtn ${catalogFavorites.has(String(p.id))?'active':''}" type="button" aria-label="Favoritar ${esc(p.name)}" onclick="toggleFavorite(${p.id},event)"><svg viewBox="0 0 24 24"><path d="M12 20.4S4.2 16 2.5 10.7C1.3 7 3.7 4 7 4c2.1 0 3.8 1.1 5 2.7C13.2 5.1 14.9 4 17 4c3.3 0 5.7 3 4.5 6.7C19.8 16 12 20.4 12 20.4Z"></path></svg></button></div><div class="sumtext compactCardBody"><div class="compactColorPreview">${(p.variants||[]).slice(0,3).map(v=>`<i style="background:${normalizeColorHex(v.color)||inferColorHex(v.name)}"></i>`).join('')}${(p.variants||[]).length>3?`<span>+${(p.variants||[]).length-3}</span>`:''}</div><b class="compactProductName">${esc(p.name)}</b><div class="priceTag">${displayProductPrice(p)}</div><div class="compactCardSizes"><span>Tallas:</span>${(p.sizes||[]).slice(0,4).map(s=>`<em>${esc(shortSize(s))}${sizeNumLabel(s)?`(${esc(sizeNumLabel(s))})`:''}</em>`).join('')}</div></div><b>›</b></summary>
   <div class="inside">
    <div><b>1. Escolha o tamanho</b></div>
    <div class="sizeTabs" id="sizes${p.id}">${p.sizes.map((sz,i)=>sizeButtonHtml(sz,i===activeSize,p.id,i,p.out)).join('')}</div>
@@ -1521,7 +2504,7 @@ function selectedPriceHtmlFallback(p){let v=p.variants[0],pi=priceInfo(p,v,1);if
 function stockText(p,variant,size){let s=currentStock(p,variant,size);return s===null?'Disponível':s>0?`${s} disponíveis`:'ESGOTADO'}
 let selectedSizeIndex={};
 function selectSize(id,si,refresh=true){let p=products.find(x=>x.id===id);if(!p)return;si=Math.max(0,Math.min(p.sizes.length-1,int(si)));selectedSizeIndex[id]=si;document.querySelectorAll(`#sizes${id} .sizeBtn`).forEach((b,i)=>b.classList.toggle('active',i===si));if(refresh)renderColorGrid(id);else renderColorGrid(id)}
-function renderColorGrid(id){let p=products.find(x=>x.id===id),box=document.getElementById('colors'+id);if(!p||!box)return;let si=selectedSizeIndex[id]??0,size=p.sizes[si]||p.sizes[0];box.innerHTML=p.variants.map((v,vi)=>{let st=currentStock(p,v.name,size),q=orderQtyFor(id,v.name,size),out=p.out||st===0,hex=normalizeColorHex(v.color)||inferColorHex(v.name),pi=priceInfo(p,v,Math.max(1,q||1));return `<div class="colorOption ${out?'out':''}"><div class="colorSwatch" style="background:${hex}" title="${esc(v.name)}"></div><div class="colorInfo"><div class="colorName">${esc(v.name)}</div><div class="stockMini ${out?'out':''}">${p.out?'MODELO ESGOTADO':stockText(p,v.name,size)}</div>${pi.unit>0?`<div class="stockMini">${money(pi.unit)} / un.</div>`:''}${pi.custom?'<span class="personalPriceTag">SEU PREÇO</span>':''}</div><div class="miniQty"><button onclick="changeColorQty(${p.id},${vi},-1)" ${q<=0?'disabled':''}>−</button><input class="qtyValue" id="cq${p.id}_${vi}" type="number" min="0" inputmode="numeric" value="${q}" aria-label="Quantidade de ${esc(v.name)}" onfocus="this.select()" onkeydown="if(event.key==='Enter')this.blur()" onchange="setColorQty(${p.id},${vi},this.value)"><button class="plus" onclick="changeColorQty(${p.id},${vi},1)" ${out?'disabled':''}>+</button></div></div>`}).join('')}
+function renderColorGrid(id){let p=products.find(x=>x.id===id),box=document.getElementById('colors'+id);if(!p||!box)return;let si=selectedSizeIndex[id]??0,size=p.sizes[si]||p.sizes[0];box.innerHTML=p.variants.map((v,vi)=>{let st=currentStock(p,v.name,size),q=orderQtyFor(id,v.name,size),out=p.out||st===0,hex=normalizeColorHex(v.color)||inferColorHex(v.name),wholesaleUnit=num(v.wholesalePrice)>0?num(v.wholesalePrice):num(p.wholesalePrice);return `<div class="colorOption ${out?'out':''}"><div class="colorSwatch" style="background:${hex}" title="${esc(v.name)}"></div><div class="colorInfo"><div class="colorName">${esc(v.name)}</div><div class="stockMini ${out?'out':''}">${p.out?'MODELO ESGOTADO':stockText(p,v.name,size)}</div>${wholesaleUnit>0?`<div class="stockMini wholesaleDetailPrice"><b>Atacado:</b> ${money(wholesaleUnit)} / un.</div>`:''}</div><div class="miniQty"><button onclick="changeColorQty(${p.id},${vi},-1)" ${q<=0?'disabled':''}>−</button><input class="qtyValue" id="cq${p.id}_${vi}" type="number" min="0" inputmode="numeric" value="${q}" aria-label="Quantidade de ${esc(v.name)}" onfocus="this.select()" onkeydown="if(event.key==='Enter')this.blur()" onchange="setColorQty(${p.id},${vi},this.value)"><button class="plus" onclick="changeColorQty(${p.id},${vi},1)" ${out?'disabled':''}>+</button></div></div>`}).join('')}
 function changeColorQty(id,vi,delta){let p=products.find(x=>x.id===id);if(!p||p.out)return;let si=selectedSizeIndex[id]??0,size=p.sizes[si],v=p.variants[vi];if(!v||!size)return;let existingIndex=order.findIndex(x=>String(x.id)===String(id)&&x.variant===v.name&&x.size===size),current=existingIndex>=0?int(order[existingIndex].qty):0,next=Math.max(0,current+delta),st=currentStock(p,v.name,size);if(delta>0&&st===0)return;if(st!==null&&next>st)return alert(`Estoque disponível para ${v.name} / ${shortSize(size)}: ${st} unidade(s).`);if(next===0&&existingIndex>=0)order.splice(existingIndex,1);else if(existingIndex>=0)order[existingIndex].qty=next;else if(next>0)order.push({id:p.id,name:p.name,variant:v.name,size,qty:next,image:v.image||p.image||''});saveOrder();renderColorGrid(id);updateProductDetailActions()}
 function setColorQty(id,vi,value){let p=products.find(x=>x.id===id);if(!p)return;let si=selectedSizeIndex[id]??0,size=p.sizes[si],v=p.variants[vi];if(!v||!size)return;let idx=order.findIndex(x=>String(x.id)===String(id)&&x.variant===v.name&&x.size===size),next=Math.max(0,int(value)),st=currentStock(p,v.name,size);if(p.out||st===0)next=0;if(st!==null&&next>st){alert(`Estoque disponível para ${v.name} / ${shortSize(size)}: ${st} unidade(s).`);next=st}if(next===0&&idx>=0)order.splice(idx,1);else if(idx>=0)order[idx].qty=next;else if(next>0)order.push({id:p.id,name:p.name,variant:v.name,size,qty:next,image:v.image||p.image||''});saveOrder();renderColorGrid(id);updateProductDetailActions()}
 function stockGridHtml(p){let h='<div class="stockGrid"><div></div>';p.sizes.forEach((s,si)=>h+=`<div class="stockHead">${esc(shortSize(s))}</div>`);p.variants.forEach((v,vi)=>{h+=`<div class="stockCell"><b>${esc(v.name)}</b></div>`;p.sizes.forEach((s,si)=>{let raw=p.stock?.[stockKey(v.name,s)],val=(raw===undefined||raw===null||String(raw).trim()==='')?0:Math.max(0,int(raw)),isOut=val===0;h+=`<div class="stockCell stockAdminCell"><input id="st${p.id}_${vi}_${si}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" value="${val}" data-prev="${isOut?'1':val}" oninput="syncStockToggle(${p.id},${vi},${si})"><button id="sto${p.id}_${vi}_${si}" class="stockToggle ${isOut?'out':''}" onclick="toggleStockCell(${p.id},${vi},${si})">${isOut?'ESGOTADO':'Disponível'}</button></div>`})});return h+'</div>'}
@@ -1534,7 +2517,7 @@ function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.c
 function lineInfo(o){let p=products.find(x=>String(x.id)===String(o.id));if(!p)return {unit:num(o.unitPrice),gross:num(o.unitPrice)*o.qty,discount:0,discountValue:0,total:num(o.unitPrice)*o.qty,mode:'Varejo'};let v=p.variants.find(x=>x.name===o.variant)||p.variants[0];return priceInfo(p,v,o.qty)}
 function orderSummary(){let subtotal=0,discount=0,total=0,units=0;order.forEach(o=>{let pi=lineInfo(o);subtotal+=pi.gross;discount+=pi.discountValue;total+=pi.total;units+=o.qty});return {subtotal,discount,total,units}}
 function groupedOrder(){let map=new Map();order.forEach((o,i)=>{let key=String(o.id);if(!map.has(key))map.set(key,{id:o.id,name:o.name,items:[],subtotal:0});let g=map.get(key),pi=lineInfo(o);g.items.push({...o,_index:i,_price:pi});g.subtotal+=pi.total});return [...map.values()]}
-function updateCount(){let s=orderSummary();document.getElementById("count").textContent=s.units;document.getElementById('bottomTotal').textContent=money(s.total)}
+function updateCount(){let s=orderSummary(),c=document.getElementById("count"),b=document.getElementById("bottomTotal"),h=document.getElementById("headerCartCount"),f=document.getElementById("floatingCartCount");if(c)c.textContent=s.units;if(b)b.textContent=money(s.total);if(h)h.textContent=s.units;if(f)f.textContent=s.units}
 function showOrder(scroll=true){
  const panel=document.getElementById("pedido");panel.classList.remove("hide");document.body.classList.add('order-open');fillCustomerMeta();let x=document.getElementById("pedidoItens");
  if(!order.length)x.innerHTML=`<div class="empty">Nenhum produto selecionado ainda.<button class="secondary orderEmptyBack" onclick="closeOrder()">Voltar ao catálogo</button></div>`;
@@ -1611,6 +2594,7 @@ async function submitOrderCloud(){
  await api('rpc/confirm_catalog_order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_order_id:orderDraftId})});
  localStorage.setItem('br_last_submitted_order_id',orderDraftId);
  localStorage.setItem('br_last_submitted_order_fingerprint',orderDraftFingerprint());
+ recordLocalPurchase(r);
  return r
 }
 function orderImageLayout(){let groups=groupedOrder(),rows=0;groups.forEach(g=>rows+=g.items.length+2);let meta=(customerMeta.name?1:0)+(customerMeta.phone?1:0)+(customerMeta.notes?1:0),modeRow=(getGlobalWholesaleMinQty()>0||clientHasWholesaleNoMin()||orderHasPersonalizedPrice())?42:0;return {groups,width:1080,height:Math.max(650,250+meta*42+rows*58+180+modeRow)}}
@@ -1643,12 +2627,54 @@ async function sendWhatsApp(){
 }
 async function copyOrder(){if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let t=orderText();try{await navigator.clipboard.writeText(t);toast("Lista copiada. Agora é só colar no WhatsApp.")}catch(e){prompt("Copie a lista:",t)}}
 function downloadWord(){
- if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let s=orderSummary();let sections=groupedOrder().map(g=>`<h2>${esc(g.name)}</h2><table><tr><th>Cor</th><th>Tamanho</th><th>Qtd.</th><th>Unit.</th><th>Total</th></tr>${g.items.map(o=>`<tr><td>${esc(o.variant)}</td><td>${esc(o.size)}</td><td>${o.qty}</td><td>${money(o._price.unit)}</td><td>${money(o._price.total)}</td></tr>`).join('')}<tr><td colspan="4"><b>Subtotal</b></td><td><b>${money(g.subtotal)}</b></td></tr></table>`).join('');let doc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial;color:#222}h1,h2{color:#781f2b}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #bbb;padding:8px}th{background:#eee}.total{font-size:18px}</style></head><body><h1>Pedido</h1>${customerMeta.name?`<p><b>Cliente:</b> ${esc(customerMeta.name)}</p>`:''}${customerMeta.phone?`<p><b>Telefone:</b> ${esc(customerMeta.phone)}</p>`:''}${sections}<p>Peças: <b>${s.units}</b><br>Subtotal: <b>${money(s.subtotal)}</b>${s.discount>0?`<br>Descontos: <b>-${money(s.discount)}</b>`:''}</p><p class="total"><b>TOTAL: ${money(s.total)}</b></p>${customerMeta.notes?`<p><b>Observações:</b> ${esc(customerMeta.notes)}</p>`:''}</body></html>`;let blob=new Blob(['\ufeff',doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pedido.doc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Arquivo Word criado com sucesso.")
+ if(!order.length)return alert("O pedido está vazio.");saveCustomerMeta();let s=orderSummary();let sections=groupedOrder().map(g=>`<h2>${esc(g.name)}</h2><table><tr><th>Cor</th><th>Tamanho</th><th>Qtd.</th><th>Unit.</th><th>Total</th></tr>${g.items.map(o=>`<tr><td>${esc(o.variant)}</td><td>${esc(o.size)}</td><td>${o.qty}</td><td>${money(o._price.unit)}</td><td>${money(o._price.total)}</td></tr>`).join('')}<tr><td colspan="4"><b>Subtotal</b></td><td><b>${money(g.subtotal)}</b></td></tr></table>`).join('');let doc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial;color:#222}h1,h2{color:#781f2b}table{border-collapse:collapse;width:100%;margin-bottom:18px}th,td{border:1px solid #bbb;padding:8px}th{background:#eee}.total{font-size:18px}
+
+
+</style>
+
+
+<style id="v1283-wholesale-colors-gray-finish">
+/* V12.8.3 · preço de atacado em destaque; cores reais no dark; finalizar cinza */
+.compactCardBody .priceTag{margin-top:6px!important}
+.compactCardBody .wholesaleOnlyPrice{display:block!important;color:var(--catalog-primary)!important;line-height:1.08!important}
+.compactCardBody .wholesaleOnlyPrice span{display:flex!important;align-items:baseline!important;gap:5px!important;flex-wrap:wrap!important}
+.compactCardBody .wholesaleOnlyPrice strong{font-size:10.5px!important;text-transform:uppercase!important;letter-spacing:.035em!important}
+.compactCardBody .wholesaleOnlyPrice .wholesaleValue{font-size:13.5px!important;font-weight:950!important;letter-spacing:.01em!important}
+.productDetailOptions .wholesaleDetailPrice{font-size:8px!important;font-weight:800!important;line-height:1.25!important}
+.productDetailOptions .wholesaleDetailPrice b{font-weight:950!important}
+@media(min-width:700px){
+ .compactCardBody .wholesaleOnlyPrice strong{font-size:12px!important}
+ .compactCardBody .wholesaleOnlyPrice .wholesaleValue{font-size:16px!important}
+ .productDetailOptions .wholesaleDetailPrice{font-size:10px!important}
+}
+/* Em modo escuro, amostras de cor continuam mostrando a cor REAL do vestido. */
+body.catalog-dark-mode .compactColorPreview i,
+body.catalog-dark-mode .catalogColorDot,
+body.catalog-dark-mode .colorSwatch{
+ filter:none!important;
+ opacity:1!important;
+ border-color:#777!important;
+}
+/* Somente a interface é P/B/cinza; o botão de finalizar acompanha os outros botões cinza. */
+body.catalog-dark-mode .productDetailActions .finishBtn{
+ background:#5d5d5d!important;
+ border-color:#777!important;
+ color:#fff!important;
+ box-shadow:none!important;
+}
+body.catalog-dark-mode .productDetailActions .finishBtn:active{background:#707070!important}
+body.catalog-dark-mode .compactCardBody .wholesaleOnlyPrice,
+body.catalog-dark-mode .compactCardBody .wholesaleOnlyPrice strong,
+body.catalog-dark-mode .compactCardBody .wholesaleOnlyPrice .wholesaleValue,
+body.catalog-dark-mode .productDetailOptions .wholesaleDetailPrice,
+body.catalog-dark-mode .productDetailOptions .wholesaleDetailPrice b{color:#fff!important}
+</style>
+</head><body><h1>Pedido</h1>${customerMeta.name?`<p><b>Cliente:</b> ${esc(customerMeta.name)}</p>`:''}${customerMeta.phone?`<p><b>Telefone:</b> ${esc(customerMeta.phone)}</p>`:''}${sections}<p>Peças: <b>${s.units}</b><br>Subtotal: <b>${money(s.subtotal)}</b>${s.discount>0?`<br>Descontos: <b>-${money(s.discount)}</b>`:''}</p><p class="total"><b>TOTAL: ${money(s.total)}</b></p>${customerMeta.notes?`<p><b>Observações:</b> ${esc(customerMeta.notes)}</p>`:''}</body></html>`;let blob=new Blob(['\ufeff',doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pedido.doc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Arquivo Word criado com sucesso.")
 }
 
 function openPrivateArea(){if(adminUnlocked){openSettings();return}document.getElementById("loginBox").classList.remove("hide");document.body.classList.add("modal-open")}
 function closeLogin(){document.getElementById("loginBox").classList.add("hide");let p=document.getElementById("adminPassword");if(p)p.value="";document.body.classList.remove("modal-open")}
-function openSettings(){document.getElementById("privatePanel").classList.remove("hide");fillGlobalWholesaleMin();document.body.classList.add("modal-open");checkSupabaseSettingsConnection()}
+function openSettings(){document.getElementById("privatePanel").classList.remove("hide");fillGlobalWholesaleMin();updateVisualIdentityAccess();document.body.classList.add("modal-open");checkSupabaseSettingsConnection()}
 function closeSettings(){document.getElementById("privatePanel").classList.add("hide");document.body.classList.remove("modal-open")}
 let catalogHomeParent=null,catalogHomeNext=null;
 function openProductsSettings(){editingAdmin=true;document.body.classList.add("products-edit-mode");let cat=document.getElementById("catalog"),mount=document.getElementById("adminCatalogMount");if(cat&&mount){catalogHomeParent=cat.parentNode;catalogHomeNext=cat.nextSibling;mount.appendChild(cat)}document.getElementById("admin").classList.remove("hide");render()}
@@ -2111,6 +3137,16 @@ async function deleteVisualMedia(id){
  await loadVisualMedia();toast('Mídia excluída.')}catch(e){appNotice(e.message,'Catálogo Visual','error')}
 }
 
+const CATALOG_VISUAL_IDENTITY_KEY='catalog_visual_identity_v1';
+function visualIdentitySeed(){try{return JSON.parse(document.getElementById('catalogVisualIdentitySeed')?.textContent||'{}')}catch{return {}}}
+function currentVisualIdentity(){let saved={};try{saved=JSON.parse(localStorage.getItem(CATALOG_VISUAL_IDENTITY_KEY)||'{}')}catch{}return Object.assign({brandName:'ELODY ESSÊNCIA',brandSubtitle:'Vestidos de Festa',primary:'#8f0f25',secondary:'#b31b38',gold:'#c6a15b'},visualIdentitySeed(),saved)}
+function applyVisualIdentity(v=currentVisualIdentity()){document.documentElement.style.setProperty('--catalog-primary',v.primary);document.documentElement.style.setProperty('--catalog-secondary',v.secondary);document.documentElement.style.setProperty('--catalog-gold',v.gold);const n=document.getElementById('catalogBrandName'),s=document.getElementById('catalogBrandSubtitle');if(n)n.textContent=v.brandName;if(s)s.textContent=v.brandSubtitle;document.title=`${v.brandName} • Catálogo`}
+function canEditVisualIdentity(){const a=window.almamackAccess||{};return !!(a.is_owner||a.role==='admin_total'||a.role==='owner')}
+function updateVisualIdentityAccess(){document.getElementById('visualIdentitySettingsItem')?.classList.toggle('hide',!canEditVisualIdentity())}
+function openVisualIdentitySettings(){if(!canEditVisualIdentity())return appNotice('Somente Owner e Administrador Total podem editar a identidade visual.','Acesso restrito','warning');const v=currentVisualIdentity();document.getElementById('visualBrandName').value=v.brandName;document.getElementById('visualBrandSubtitle').value=v.brandSubtitle;document.getElementById('visualPrimaryColor').value=v.primary;document.getElementById('visualSecondaryColor').value=v.secondary;document.getElementById('visualGoldColor').value=v.gold;document.getElementById('visualIdentityAdmin')?.classList.remove('hide');document.body.classList.add('modal-open')}
+function saveVisualIdentity(){if(!canEditVisualIdentity())return appNotice('Somente Owner e Administrador Total podem editar a identidade visual.','Acesso restrito','warning');const v={brandName:(document.getElementById('visualBrandName')?.value||'').trim()||'ELODY ESSÊNCIA',brandSubtitle:(document.getElementById('visualBrandSubtitle')?.value||'').trim()||'Vestidos de Festa',primary:document.getElementById('visualPrimaryColor')?.value||'#8f0f25',secondary:document.getElementById('visualSecondaryColor')?.value||'#b31b38',gold:document.getElementById('visualGoldColor')?.value||'#c6a15b'};localStorage.setItem(CATALOG_VISUAL_IDENTITY_KEY,JSON.stringify(v));const seed=document.getElementById('catalogVisualIdentitySeed');if(seed)seed.textContent=JSON.stringify(v);applyVisualIdentity(v);toast('Identidade visual atualizada.');closeAdminSubpage('visualIdentityAdmin')}
+function resetVisualIdentity(){if(!canEditVisualIdentity())return;const v={brandName:'ELODY ESSÊNCIA',brandSubtitle:'Vestidos de Festa',primary:'#8f0f25',secondary:'#b31b38',gold:'#c6a15b'};localStorage.setItem(CATALOG_VISUAL_IDENTITY_KEY,JSON.stringify(v));const seed=document.getElementById('catalogVisualIdentitySeed');if(seed)seed.textContent=JSON.stringify(v);applyVisualIdentity(v);openVisualIdentitySettings()}
+
 function almamackAdminToken(){return centralAdminSession?.access_token||clientSession?.access_token||''}
 async function almamackRpc(name,payload={}){
  const token=almamackAdminToken();
@@ -2223,15 +3259,15 @@ async function loadAdminOrders(){
   let summary=r?.summary||{},orders=Array.isArray(r?.orders)?r.orders:[];
   document.getElementById('orderStats').innerHTML=`<div class="stat"><b>${summary.orders||0}</b>Pedidos ativos</div><div class="stat"><b>${summary.units||0}</b>Peças ativas</div><div class="stat"><b>${money(summary.total||0)}</b>Total ativo</div>`;
   list.innerHTML=orders.length?orders.map((o,idx)=>{
-   const cancelled=o.status==='cancelled',pending=o.status==='pending',confirmed=!cancelled&&!pending,dup=adminOrderDuplicateInfo(orders,idx);
+   const cancelled=o.status==='cancelled',pending=o.status==='pending',confirmed=!cancelled&&!pending,dup=adminOrderDuplicateInfo(orders,idx),paid=paidInvoiceForOrder(o.id);
    return `<div class="orderHistory" style="${cancelled?'opacity:.72;background:#f7f7f7;':''}">
     <label style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><input class="adminOrderSelect" type="checkbox" value="${esc(String(o.id||''))}"><b>Selecionar pedido</b></label>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(o.customer_name||'Cliente sem nome')}</b><span style="padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:${cancelled?'#ececec':pending?'#fff4d8':'#eaf7ee'};color:${cancelled?'#666':pending?'#8a6400':'#216b35'}">${cancelled?'CANCELADO':pending?'PENDENTE':'CONFIRMADO'}</span></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(o.customer_name||'Cliente sem nome')}</b><span style="padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:${cancelled?'#ececec':pending?'#fff4d8':'#eaf7ee'};color:${cancelled?'#666':pending?'#8a6400':'#216b35'}">${cancelled?'CANCELADO':pending?'PENDENTE':'CONFIRMADO'}</span>${paid?'<span style="padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#eaf7ee;color:#216b35">PAGO</span>':''}</div>
     <div class="meta">${new Date(o.created_at).toLocaleString('pt-BR')} · ${o.units} peças · <b>${money(o.total)}</b></div>${o.customer_phone?`<div class="meta">${esc(o.customer_phone)}</div>`:''}
     ${dup?`<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:#fff7df;color:#765500;font-weight:700">⚠ Possível pedido repetido: este cliente fez outro pedido ${dup.minutes===0?'há menos de 1 minuto':`há ${dup.minutes} min`}.</div>`:''}
     ${cancelled&&o.cancelled_at?`<div class="meta" style="margin-top:6px">Cancelado em ${new Date(o.cancelled_at).toLocaleString('pt-BR')} · estoque devolvido</div>`:''}
     <details><summary style="padding:8px 0"><span>Ver itens</span><span style="margin-left:auto">›</span></summary>${(o.items||[]).map(i=>`<div style="padding:4px 0">${esc(i.product_name||i.name||'Produto')} — ${esc(i.variant)} — ${esc(i.size)} — ${i.qty} un. — <b>${money(i.line_total)}</b></div>`).join('')}${o.notes?`<div class="meta" style="margin-top:8px">Obs.: ${esc(o.notes)}</div>`:''}</details>
-    ${confirmed?`<button type="button" class="secondary" style="margin-top:10px;width:100%" onclick="cancelAdminOrder('${esc(String(o.id||''))}',this)">Cancelar e devolver ao estoque</button>`:pending?`<div class="meta" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff7df;color:#765500;font-weight:700">Pedido pendente: estoque ainda não confirmado como descontado.</div>`:''}
+    ${confirmed?adminPaymentControlHtml(o):''}${confirmed?`<button type="button" class="secondary" style="margin-top:10px;width:100%" onclick="cancelAdminOrder('${esc(String(o.id||''))}',this)">Cancelar e devolver ao estoque</button>`:pending?`<div class="meta" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff7df;color:#765500;font-weight:700">Pedido pendente: estoque ainda não confirmado como descontado.</div>`:''}
    </div>`
   }).join(''):'<div class="empty">Nenhum pedido registrado ainda.</div>';
   window.__adminOrdersCache=orders;
@@ -2298,7 +3334,7 @@ async function removeProduct(id){if(await appConfirm("Excluir este produto?",{ti
 function cleanHTMLForDownload(){
  const clone=document.documentElement.cloneNode(true);
  clone.querySelector('body')?.classList.remove('modal-open','products-edit-mode');
- ['loginBox','deleteAuthBox','privatePanel','ordersAdmin','clientsAdmin','visualMediaAdmin','admin','galleryModal','centralMigrationModal'].forEach(id=>clone.querySelector('#'+id)?.classList.add('hide'));
+ ['accountDrawer','loginBox','deleteAuthBox','privatePanel','ordersAdmin','clientsAdmin','visualMediaAdmin','visualIdentityAdmin','admin','galleryModal','catalogFilterModal','centralMigrationModal'].forEach(id=>clone.querySelector('#'+id)?.classList.add('hide'));
  const cat=clone.querySelector('#catalog'),home=clone.querySelector('#catalogHomeMount');
  if(cat&&home&&!home.contains(cat))home.appendChild(cat);
  clone.querySelectorAll('input[type="password"]').forEach(el=>el.setAttribute('value',''));
@@ -2307,6 +3343,47 @@ function cleanHTMLForDownload(){
 function downloadUpdatedHTML(){if(!adminUnlocked)return alert("Entre na área pessoal.");let out=cleanHTMLForDownload();let blob=new Blob([out],{type:"text/html;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="index.html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Catálogo atualizado criado.")}
 function exportData(){let b=new Blob([JSON.stringify(products,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="catalogo_produtos.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;products=x.map(normalizeProduct);await commitAdminChange("Catálogo carregado e sincronizado.")}catch(e){alert("Arquivo inválido ou falha ao sincronizar.")}};r.readAsText(f)}
+
+
+/* ===== V12.7 · menu lateral da conta ===== */
+const ACCOUNT_DARK_KEY='catalog_dark_mode_v1';
+const ACCOUNT_HISTORY_KEY='catalog_client_purchase_history_v1';
+const ACCOUNT_AVATAR_PREFIX='catalog_profile_avatar_v1_';
+const ACCOUNT_PAID_INVOICES_KEY='catalog_paid_invoices_v1';
+function accountIdentityKey(){return String(clientProfile?.user_id||clientProfile?.email||clientProfile?.document_number||'guest').replace(/[^a-z0-9._-]/gi,'_').slice(0,120)}
+function accountRankLabel(){const a=window.almamackAccess||{};if(adminUnlocked&&a.is_owner)return 'Owner';if(adminUnlocked&&a.role==='admin_total')return 'Administrador Total';if(clientProfile?.is_vip)return 'VIP';if(clientProfile?.wholesale_no_min)return 'Atacado';if(clientProfile)return 'Cliente';return 'Sem sessão'}
+function accountDisplayName(){if(clientProfile)return clientProfile.full_name||clientProfile.email||'Cliente';const a=window.almamackAccess||{};if(adminUnlocked)return a.email||a.full_name||'Administrador';return 'Visitante'}
+function accountDocumentLabel(){const d=clientProfile?.document_number||'';return d?(typeof formatDocumentValue==='function'?formatDocumentValue(d):d):'—'}
+function currentAccountAvatar(){try{return localStorage.getItem(ACCOUNT_AVATAR_PREFIX+accountIdentityKey())||''}catch{return ''}}
+function updateAccountDrawerProfile(){
+ const logged=!!(clientSession?.access_token&&clientProfile),name=document.getElementById('drawerClientName'),rank=document.getElementById('drawerClientRank'),doc=document.getElementById('drawerClientDocument'),img=document.getElementById('accountAvatarImg'),fb=document.getElementById('accountAvatarFallback'),editImg=document.getElementById('accountEditAvatarImg'),editFb=document.getElementById('accountEditAvatarFallback'),sessionLabel=document.getElementById('drawerSessionLabel'),sessionHint=document.getElementById('drawerSessionHint'),accountItem=document.getElementById('drawerAccountItem'),av=currentAccountAvatar();
+ if(name)name.textContent=accountDisplayName();if(rank)rank.textContent=accountRankLabel();if(doc)doc.textContent='Documento: '+accountDocumentLabel();if(accountItem)accountItem.classList.toggle('hide',!logged);
+ const syncAvatar=(im,fall)=>{if(!im||!fall)return;if(av){im.src=av;im.classList.remove('hide');fall.classList.add('hide')}else{im.removeAttribute('src');im.classList.add('hide');fall.classList.remove('hide');fall.textContent=logged?(accountDisplayName().trim().charAt(0).toUpperCase()||'♡'):'♡'}};syncAvatar(img,fb);syncAvatar(editImg,editFb);
+ if(sessionLabel)sessionLabel.textContent=(logged||adminUnlocked)?'Cerrar sesión':'Entrar / criar conta';if(sessionHint)sessionHint.textContent=(logged||adminUnlocked)?'Finalizar o acesso neste dispositivo':'Acesse sua conta para ver seus benefícios'
+}
+function openAccountDrawer(){updateAccountDrawerProfile();openAccountDrawerView('main');const box=document.getElementById('accountDrawer');box?.classList.remove('hide');box?.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');if(typeof pushInternalHistory==='function')pushInternalHistory('drawer')}
+function closeAccountDrawer(){const box=document.getElementById('accountDrawer');box?.classList.add('hide');box?.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+function openAccountDrawerView(view='main'){document.getElementById('accountDrawerMain')?.classList.toggle('hide',view!=='main');document.getElementById('accountDrawerHistory')?.classList.toggle('hide',view!=='history');document.getElementById('accountDrawerReceipts')?.classList.toggle('hide',view!=='receipts');document.getElementById('accountDrawerInvoice')?.classList.toggle('hide',view!=='invoice');if(view==='history')renderDrawerPurchaseHistory();if(view==='receipts')renderPaymentReceipts()}
+function openAccountFromDrawer(){closeAccountDrawer();setTimeout(()=>openClientAccount(),40)}
+function openAdminFromDrawer(){closeAccountDrawer();setTimeout(()=>openPrivateArea(),40)}
+async function drawerSessionAction(){const logged=!!clientSession?.access_token;if(!logged&&!adminUnlocked)return openAccountFromDrawer();closeAccountDrawer();if(logged)await logoutClient();if(adminUnlocked)logoutAdmin();updateAccountDrawerProfile()}
+function chooseAccountAvatar(){if(!clientSession?.access_token)return openAccountFromDrawer();document.getElementById('accountAvatarInput')?.click()}
+function saveAccountAvatar(input){const f=input?.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=220;c.width=s;c.height=s;const ctx=c.getContext('2d'),min=Math.min(im.width,im.height),sx=(im.width-min)/2,sy=(im.height-min)/2;ctx.drawImage(im,sx,sy,min,min,0,0,s,s);try{localStorage.setItem(ACCOUNT_AVATAR_PREFIX+accountIdentityKey(),c.toDataURL('image/jpeg',.82));updateAccountDrawerProfile();toast('Foto da conta atualizada.')}catch(e){appNotice('A imagem é grande demais para ser salva neste dispositivo.','Foto da conta','warning')}};im.src=String(r.result)};r.readAsDataURL(f);input.value=''}
+function setCatalogDarkMode(dark){localStorage.setItem(ACCOUNT_DARK_KEY,dark?'dark':'light');document.body.classList.toggle('catalog-dark-mode',!!dark);const sw=document.getElementById('darkModeSwitch'),row=document.getElementById('darkModeRow'),label=document.getElementById('themeModeText');if(sw)sw.classList.toggle('on',!!dark);if(row)row.setAttribute('aria-checked',dark?'true':'false');if(label)label.textContent=dark?'Tema escuro ativo':'Tema claro ativo'}
+function toggleCatalogTheme(){setCatalogDarkMode(!document.body.classList.contains('catalog-dark-mode'))}
+function restoreCatalogDarkMode(){setCatalogDarkMode(localStorage.getItem(ACCOUNT_DARK_KEY)==='dark')}
+function purchaseHistoryRows(){try{return JSON.parse(localStorage.getItem(ACCOUNT_HISTORY_KEY)||'[]')}catch{return []}}
+function recordLocalPurchase(serverSummary){if(!order.length)return;const id=String(orderDraftId||newOrderId()),rows=purchaseHistoryRows();if(rows.some(x=>String(x.id)===id))return;const s=serverSummary&&typeof serverSummary==='object'?{units:num(serverSummary.units),subtotal:num(serverSummary.subtotal),discount:num(serverSummary.discount),total:num(serverSummary.total)}:orderSummary();rows.unshift({id,createdAt:new Date().toISOString(),units:s.units,subtotal:s.subtotal,discount:s.discount,total:s.total,status:'confirmed',paymentStatus:'pending',items:order.map(o=>({name:o.name,variant:o.variant,size:o.size,qty:int(o.qty),lineTotal:num(o._price?.total)}))});localStorage.setItem(ACCOUNT_HISTORY_KEY,JSON.stringify(rows.slice(0,60)))}
+function renderDrawerPurchaseHistory(){const box=document.getElementById('drawerPurchaseHistory');if(!box)return;if(!clientSession?.access_token){box.innerHTML='<div class="drawerEmpty">Entre na sua conta para consultar o histórico associado a este dispositivo.<br><br><button class="secondary" onclick="openAccountFromDrawer()">ENTRAR / CRIAR CONTA</button></div>';return}const rows=purchaseHistoryRows();if(!rows.length){box.innerHTML='<div class="drawerEmpty">Ainda não há compras confirmadas salvas neste dispositivo.</div>';return}box.innerHTML=rows.map(r=>`<div class="drawerHistoryCard"><div class="drawerHistoryCardTop"><div><b>Pedido ${esc(String(r.id).slice(0,8))}</b><br><small>${new Date(r.createdAt).toLocaleString('pt-BR')}</small></div><span class="accountRank">CONFIRMADO</span></div><div class="drawerHistoryMeta"><span><b>${int(r.units)}</b><br>peças</span><span><b>${money(r.total)}</b><br>total</span></div><div class="drawerHistoryItems">${(r.items||[]).slice(0,5).map(i=>`${esc(i.name)} · ${esc(i.variant)} · ${esc(i.size)} × ${int(i.qty)}`).join('<br>')}${(r.items||[]).length>5?'<br>…':''}</div></div>`).join('')}
+function paidInvoiceRows(){try{const x=JSON.parse(localStorage.getItem(ACCOUNT_PAID_INVOICES_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
+function savePaidInvoiceRows(rows){localStorage.setItem(ACCOUNT_PAID_INVOICES_KEY,JSON.stringify((rows||[]).slice(0,120)))}
+function paidInvoiceForOrder(orderId){return paidInvoiceRows().find(x=>String(x.orderId)===String(orderId))||null}
+function paymentMethodLabel(v){const k=String(v||'').toLowerCase();return ({pix:'Pix',dinheiro:'Dinheiro',cartao:'Cartão',transferencia:'Transferência',outro:'Outro'})[k]||String(v||'Não informado')}
+function invoiceIdentityMatch(inv){if(adminUnlocked)return true;if(!clientProfile)return false;const dig=v=>String(v||'').replace(/\D/g,''),norm=v=>normalizeSearchText(v||'');const doc=dig(clientProfile.document_number),phone=dig(clientProfile.phone),name=norm(clientProfile.full_name);if(doc&&dig(inv.customerDocument)===doc)return true;if(phone&&dig(inv.customerPhone)===phone)return true;if(name&&norm(inv.customerName)===name)return true;return false}
+function adminPaymentControlHtml(o){const inv=paidInvoiceForOrder(o?.id),id=String(o?.id||''),method=inv?.paymentMethod||'pix';return `<div class="adminPaymentBox"><div><label>Forma de pagamento</label><select id="paymethod_${esc(id)}"><option value="pix" ${method==='pix'?'selected':''}>Pix</option><option value="dinheiro" ${method==='dinheiro'?'selected':''}>Dinheiro</option><option value="cartao" ${method==='cartao'?'selected':''}>Cartão</option><option value="transferencia" ${method==='transferencia'?'selected':''}>Transferência</option><option value="outro" ${method==='outro'?'selected':''}>Outro</option></select></div><button class="${inv?'secondary':'primary'}" onclick="markAdminOrderPaidLocal('${esc(id)}')">${inv?'Atualizar pagamento':'Marcar como pago'}</button>${inv?`<div class="adminPaidMeta">✓ Pago em ${new Date(inv.paidAt).toLocaleString('pt-BR')} · ${esc(paymentMethodLabel(inv.paymentMethod))}</div>`:''}</div>`}
+async function markAdminOrderPaidLocal(orderId){if(!adminUnlocked)return appNotice('Acesso administrativo necessário.','Pagamento','warning');const o=(window.__adminOrdersCache||[]).find(x=>String(x.id)===String(orderId));if(!o)return appNotice('Pedido não encontrado. Atualize a lista.','Pagamento','warning');if(o.status==='cancelled'||o.status==='pending')return appNotice('Somente pedidos confirmados podem ser marcados como pagos.','Pagamento','warning');const method=document.getElementById(`paymethod_${orderId}`)?.value||'pix';const ok=await appConfirm(`Marcar este pedido como pago via ${paymentMethodLabel(method)}?`,{title:'Confirmar pagamento',confirmText:'Marcar como pago',cancelText:'Cancelar'});if(!ok)return;const rows=paidInvoiceRows(),prev=rows.find(x=>String(x.orderId)===String(orderId)),invoice={id:prev?.id||String(orderId),orderId:String(orderId),createdAt:o.created_at||prev?.createdAt||new Date().toISOString(),paidAt:new Date().toISOString(),paymentMethod:method,customerName:o.customer_name||prev?.customerName||'',customerPhone:o.customer_phone||prev?.customerPhone||'',customerDocument:o.customer_document||o.document_number||prev?.customerDocument||'',units:int(o.units),total:num(o.total),items:(o.items||[]).map(i=>({name:i.product_name||i.name||'Produto',variant:i.variant||'',size:i.size||'',qty:int(i.qty),lineTotal:num(i.line_total)}))};const next=[invoice,...rows.filter(x=>String(x.orderId)!==String(orderId))];savePaidInvoiceRows(next);toast('Pedido marcado como pago e fatura gerada.');loadAdminOrders();if(!document.getElementById('accountDrawer')?.classList.contains('hide'))renderPaymentReceipts()}
+function renderPaymentReceipts(){const box=document.getElementById('drawerReceiptsList');if(!box)return;if(!clientSession?.access_token&&!adminUnlocked){box.innerHTML='<div class="drawerEmpty">Entre na sua conta para consultar as faturas de pedidos pagos.</div>';return}const rows=paidInvoiceRows().filter(invoiceIdentityMatch).sort((a,b)=>String(b.paidAt||b.createdAt).localeCompare(String(a.paidAt||a.createdAt)));if(!rows.length){box.innerHTML='<div class="drawerEmpty">Nenhuma fatura paga disponível para esta conta.</div>';return}box.innerHTML=rows.map(r=>`<button class="drawerInvoiceCard" onclick="openPaidInvoiceDetail('${esc(String(r.id))}')"><div class="drawerInvoiceCardTop"><div><b>Pedido ${esc(String(r.orderId).slice(0,8))}</b><br><small>${new Date(r.createdAt).toLocaleString('pt-BR')}</small></div><span class="paidBadge">PAGO</span></div><div class="invoiceFacts"><div class="invoiceFact"><small>Total</small><b>${money(r.total)}</b></div><div class="invoiceFact"><small>Pagamento</small><b>${esc(paymentMethodLabel(r.paymentMethod))}</b></div></div></button>`).join('')}
+function openPaidInvoiceDetail(id){const inv=paidInvoiceRows().find(x=>String(x.id)===String(id));if(!inv)return;const box=document.getElementById('drawerInvoiceDetail');if(!box)return;box.innerHTML=`<div class="drawerInvoiceCard"><div class="drawerInvoiceCardTop"><div><b>Pedido ${esc(String(inv.orderId).slice(0,8))}</b><br><small>Realizado em ${new Date(inv.createdAt).toLocaleString('pt-BR')}</small></div><span class="paidBadge">PAGO</span></div><div class="invoiceFacts"><div class="invoiceFact"><small>Pago em</small><b>${new Date(inv.paidAt||inv.createdAt).toLocaleString('pt-BR')}</b></div><div class="invoiceFact"><small>Forma de pagamento</small><b>${esc(paymentMethodLabel(inv.paymentMethod))}</b></div><div class="invoiceFact"><small>Peças</small><b>${int(inv.units)}</b></div><div class="invoiceFact"><small>Total</small><b>${money(inv.total)}</b></div></div><div class="invoiceItems">${(inv.items||[]).map(i=>`<div class="invoiceItem"><span><b>${esc(i.name)}</b><br>${esc(i.variant)} · ${esc(i.size)} × ${int(i.qty)}</span><b>${num(i.lineTotal)>0?money(i.lineTotal):''}</b></div>`).join('')||'<div class="drawerEmpty">Sem itens detalhados.</div>'}</div><div class="invoiceTotal"><span>TOTAL PAGO</span><span>${money(inv.total)}</span></div></div>`;openAccountDrawerView('invoice')}
 
 /* Navegação do botão Voltar do navegador/dispositivo.
    Cada tela/modal aberto cria uma etapa no histórico; ao voltar, fechamos
@@ -2318,13 +3395,16 @@ function pushInternalHistory(view){
 }
 function closeTopInternalView(){
  const visible=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')};
+ if(visible('accountDrawer')){closeAccountDrawer();return true}
  if(visible('appModal')){closeAppModal(false);return true}
+ if(visible('catalogFilterModal')){closeCatalogFilters();return true}
  if(visible('galleryModal')){closeProductGallery();return true}
  if(visible('productDetailModal')){closeProductDetail();return true}
  if(visible('pedido')){closeOrder();return true}
  if(visible('centralMigrationModal')){closeCentralMigrationModal();return true}
  if(visible('deleteAuthBox')){closeOrdersAccess();return true}
  if(visible('loginBox')){closeLogin();return true}
+ if(visible('visualIdentityAdmin')){closeAdminSubpage('visualIdentityAdmin');return true}
  if(visible('ordersAdmin')){closeAdminSubpage('ordersAdmin');return true}
  if(visible('clientsAdmin')){closeAdminSubpage('clientsAdmin');return true}
  if(visible('visualMediaAdmin')){document.getElementById('visualMediaAdmin')?.classList.add('hide');return true}
@@ -2366,14 +3446,28 @@ async function restoreAlmamackAdminSession(){
 
 function resetInterfaceOnStartup(){
  document.body.classList.remove('modal-open','products-edit-mode');
- ['loginBox','deleteAuthBox','privatePanel','ordersAdmin','clientsAdmin','visualMediaAdmin','admin','galleryModal','centralMigrationModal'].forEach(id=>document.getElementById(id)?.classList.add('hide'));
+ ['accountDrawer','loginBox','deleteAuthBox','privatePanel','ordersAdmin','clientsAdmin','visualMediaAdmin','visualIdentityAdmin','admin','galleryModal','catalogFilterModal','centralMigrationModal'].forEach(id=>document.getElementById(id)?.classList.add('hide'));
  editingAdmin=false;ordersPanelOpen=false;clientsPanelOpen=false;
 }
 resetInterfaceOnStartup();
 adminUnlocked=false;
 
+function initFloatingCart(){
+ const btn=document.getElementById('floatingCartBubble');if(!btn||btn.dataset.dragReady==='1')return;btn.dataset.dragReady='1';
+ const key='catalog_floating_cart_pos_v1284';let moved=false,drag=false,startX=0,startY=0,left0=0,top0=0;
+ function clamp(left,top){const r=btn.getBoundingClientRect();return {left:Math.max(8,Math.min(left,innerWidth-r.width-8)),top:Math.max(72,Math.min(top,innerHeight-r.height-8))}}
+ try{const p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Number.isFinite(p.left)&&Number.isFinite(p.top)){const c=clamp(p.left,p.top);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'}}catch(e){}
+ btn.addEventListener('pointerdown',e=>{drag=true;moved=false;startX=e.clientX;startY=e.clientY;const r=btn.getBoundingClientRect();left0=r.left;top0=r.top;btn.setPointerCapture?.(e.pointerId)});
+ btn.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;const c=clamp(left0+dx,top0+dy);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'});
+ function finishDrag(){if(!drag)return;drag=false;const r=btn.getBoundingClientRect();try{localStorage.setItem(key,JSON.stringify({left:r.left,top:r.top}))}catch(e){}if(!moved)showOrder()}
+ btn.addEventListener('pointerup',finishDrag);btn.addEventListener('pointercancel',finishDrag);
+ window.addEventListener('resize',()=>{const r=btn.getBoundingClientRect(),c=clamp(r.left,r.top);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'});
+}
+
+
 let galleryTouchX=null;document.getElementById('galleryStage')?.addEventListener('touchstart',e=>{galleryTouchX=e.touches?.[0]?.clientX??null},{passive:true});document.getElementById('galleryStage')?.addEventListener('touchend',e=>{if(galleryTouchX===null)return;let x=e.changedTouches?.[0]?.clientX??galleryTouchX,d=x-galleryTouchX;galleryTouchX=null;if(Math.abs(d)>45)galleryMove(d>0?-1:1)},{passive:true});
 render();saveOrder();fillCustomerMeta();renderClientAccountBar();captureAuthRedirectSession().then(ok=>{if(!ok)restoreClientAccount()});loadCatalogFromCloud();
+applyVisualIdentity();updateFavoritesHeader();restoreCatalogDarkMode();updateAccountDrawerProfile();initFloatingCart();updateCount();
 setInterval(()=>{if(!adminUnlocked)loadCatalogFromCloud(false)},12000);
 setInterval(()=>{if(clientSession?.access_token&&!adminUnlocked)loadClientProfile(true)},60000);
 window.addEventListener('focus',()=>{if(!adminUnlocked){loadCatalogFromCloud(false);if(clientSession?.access_token)loadClientProfile(true)}});
