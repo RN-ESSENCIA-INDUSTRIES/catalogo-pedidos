@@ -1584,6 +1584,26 @@ body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader h2{
 }
 </style>
 
+
+<style id="v1288-account-edit-fields">
+#clientProfileEmail:not([readonly]),#clientProfileDocument:not([readonly]){cursor:text}
+#clientProfileEmail:focus,#clientProfileDocument:focus{outline:2px solid color-mix(in srgb,var(--catalog-primary,#8f0c14) 24%,transparent);outline-offset:1px}
+</style>
+
+<style id="v1289-phone-verification-style">
+.clientPhoneVerifyBox{margin-top:8px;padding:10px 12px;border:1px solid #e7ddd5;border-radius:14px;background:#fffdf9}
+.clientPhoneVerifyTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.clientPhoneVerifyTop .badge{margin:0}.clientPhoneVerifyTop .badge.verified{background:#e8f4eb;color:#2d7443}
+.clientPhoneVerifyTop button{padding:8px 11px;font-size:11px}
+.clientPhoneOtpBox{margin-top:10px;padding-top:10px;border-top:1px solid #eee4dc}
+.clientPhoneOtpBox .row{margin-top:8px}
+#clientPhoneOtpCode{letter-spacing:.26em;font-weight:900;text-align:center;font-size:18px}
+body.catalog-dark-mode .clientPhoneVerifyBox{background:#1f1f1f!important;border-color:#4b4b4b!important;color:#fff!important}
+body.catalog-dark-mode .clientPhoneOtpBox{border-color:#4b4b4b!important}
+body.catalog-dark-mode .clientPhoneVerifyTop .badge{background:#555!important;color:#fff!important}
+body.catalog-dark-mode .clientPhoneVerifyTop .badge.verified{background:#fff!important;color:#000!important}
+</style>
+
 </head>
 <body class="">
 <header class="elodyMainHeader compactFashionHeader">
@@ -1703,9 +1723,8 @@ body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader h2{
   <div class="appModalIcon">✦</div><div class="appModalBrand">ELODY ESSÊNCIA</div>
   <h3>Conectar Supabase central</h3>
   <div class="appModalMessage">Entre com a conta administradora para editar produtos, imagens e estoque no banco central.</div>
-  <div class="field" style="margin-bottom:10px"><label>E-mail do administrador</label><input id="centralAdminEmail" type="email" value="rn.essencia.industries@gmail.com"></div>
-  <div class="field"><label>Senha do Supabase Auth</label><input id="centralAdminPassword" type="password" placeholder="Digite a senha" value=""></div>
-  <small class="help">A senha é usada somente para autenticar. O catálogo salva apenas a sessão segura do Supabase neste aparelho.</small>
+  <div class="appModalMessage">A conexão usa a mesma conta ALMAMACK já autenticada no catálogo. Não é necessário informar uma segunda senha.</div>
+  <small class="help">Se sua sessão expirou, entre novamente em Conta e depois volte para verificar a conexão.</small>
   <div class="appModalActions" style="margin-top:16px"><button class="secondary" onclick="closeCentralMigrationModal()">Cancelar</button><button id="centralMigrationStart" class="primary" onclick="connectCentralAdmin()">Conectar</button></div>
  </div>
 </div>
@@ -1856,9 +1875,17 @@ body.catalog-dark-mode #visualIdentityAdmin .adminWorkspaceHeader h2{
   <div class="accountEditAvatarRow"><span class="accountEditAvatarWrap"><span id="accountEditAvatarFallback">♡</span><img id="accountEditAvatarImg" class="hide" alt="Foto do cliente"></span><div><b>Foto de perfil</b><small>Escolha uma foto para aparecer no menu.</small><button class="secondary" type="button" onclick="chooseAccountAvatar()">Alterar foto</button></div></div>
   <div class="accountGrid" style="margin-top:9px">
    <div class="field"><label>Nome</label><input id="clientProfileName" autocomplete="name"></div>
-   <div class="field"><label>Telefone</label><input id="clientProfilePhone" autocomplete="tel" inputmode="tel"></div>
-   <div class="field"><label>E-mail</label><input id="clientProfileEmail" readonly=""></div>
-   <div class="field"><label>CPF / CNPJ</label><input id="clientProfileDocument" readonly="" placeholder="Não informado"></div>
+   <div class="field"><label>Telefone</label><input id="clientProfilePhone" autocomplete="tel" inputmode="tel" placeholder="+55 11 99999-9999"></div>
+   <div id="clientPhoneVerifyBox" class="clientPhoneVerifyBox">
+    <div class="clientPhoneVerifyTop"><span id="clientPhoneVerifyStatus" class="badge">Celular não verificado</span><button id="clientPhoneVerifySend" class="secondary" type="button" onclick="startClientPhoneVerification()">Verificar número</button></div>
+    <div id="clientPhoneOtpBox" class="clientPhoneOtpBox hide">
+     <div class="field"><label>Código recebido por SMS</label><input id="clientPhoneOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+     <div class="row"><button class="primary" type="button" onclick="confirmClientPhoneVerification()">Confirmar código</button><button class="secondary" type="button" onclick="startClientPhoneVerification(true)">Reenviar código</button></div>
+     <small class="help">O código tem 6 dígitos e expira rapidamente. Use o código mais recente enviado ao número informado.</small>
+    </div>
+   </div>
+   <div class="field"><label>E-mail</label><input id="clientProfileEmail" type="email" autocomplete="email" placeholder="voce@email.com"></div>
+   <div class="field"><label>CPF / CNPJ</label><input id="clientProfileDocument" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="Não informado" oninput="formatClientDocument(this)"></div>
    <div class="field"><label>Benefício</label><div id="clientProfileBenefit" style="padding:8px 0"><span class="badge">Regra padrão do catálogo</span></div></div>
   </div>
   <div class="row"><button class="primary" onclick="saveMyClientProfile()">Salvar meus dados</button><button class="secondary" onclick="refreshClientProfile()">Atualizar benefícios</button><button class="danger" onclick="logoutClient()">Sair da conta</button></div>
@@ -2152,9 +2179,9 @@ function renderClientAccountBar(){
 }
 function openClientAccount(){document.getElementById('clientAuthPanel').classList.remove('hide');renderClientAccountPanel();document.getElementById('clientAuthPanel').scrollIntoView({behavior:'smooth',block:'start'});if(clientSession?.access_token)refreshClientProfile(false)}
 function closeClientAccount(){document.getElementById('clientAuthPanel').classList.add('hide')}
-function renderClientAccountPanel(){let logged=!!(clientSession?.access_token&&clientProfile);document.getElementById('clientAuthGuest').classList.toggle('hide',logged);document.getElementById('clientAuthLogged').classList.toggle('hide',!logged);if(logged){document.getElementById('clientProfileName').value=clientProfile.full_name||'';document.getElementById('clientProfilePhone').value=clientProfile.phone||'';document.getElementById('clientProfileEmail').value=clientProfile.email||'';let d=document.getElementById('clientProfileDocument');if(d)d.value=formatDocumentValue(clientProfile.document_number||'');document.getElementById('clientProfileBenefit').innerHTML=clientBenefitsHtml()+`<div style="margin-top:8px"><span class="badge">E-mail ${clientProfile.email_verified?'verificado':'pendente'}</span> <span class="badge">Celular ${clientProfile.phone_verified?'verificado':'não verificado · opcional'}</span></div>`}}
+function renderClientAccountPanel(){let logged=!!(clientSession?.access_token&&clientProfile);document.getElementById('clientAuthGuest').classList.toggle('hide',logged);document.getElementById('clientAuthLogged').classList.toggle('hide',!logged);if(logged){document.getElementById('clientProfileName').value=clientProfile.full_name||'';document.getElementById('clientProfilePhone').value=clientProfile.phone||'';document.getElementById('clientProfileEmail').value=clientProfile.email||'';let d=document.getElementById('clientProfileDocument');if(d)d.value=formatDocumentValue(clientProfile.document_number||'');document.getElementById('clientProfileBenefit').innerHTML=clientBenefitsHtml()+`<div style="margin-top:8px"><span class="badge">E-mail ${clientProfile.email_verified?'verificado':'pendente'}</span> <span class="badge">Celular ${clientProfile.phone_verified?'verificado':'não verificado'}</span></div>`;updateClientPhoneVerificationUI()}}
 function applyClientProfileToOrder(){if(!clientProfile)return;if(clientProfile.full_name&&!customerMeta.name)customerMeta.name=clientProfile.full_name;if(clientProfile.phone&&!customerMeta.phone)customerMeta.phone=clientProfile.phone;localStorage.setItem('br_customer_v5',JSON.stringify(customerMeta));fillCustomerMeta()}
-async function loadClientProfile(silent=true){if(!clientSession?.access_token){clientProfile=null;renderClientAccountBar();renderClientAccountPanel();return null}try{let p=await api('rpc/get_my_client_profile',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});clientProfile=p||null;applyClientProfileToOrder();renderClientAccountBar();renderClientAccountPanel();render();saveOrder();return p}catch(e){if(!silent)alert('Não foi possível atualizar a conta.\n\n'+e.message);return null}}
+async function loadClientProfile(silent=true){if(!clientSession?.access_token){clientProfile=null;renderClientAccountBar();renderClientAccountPanel();return null}try{let p=await api('rpc/get_my_client_profile',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}),u=null;try{u=await authRequest('user',{method:'GET'})}catch{}let meta=u?.user_metadata||{};clientProfile={...(p||{}),full_name:p?.full_name||meta.full_name||'',phone:p?.phone||meta.phone||'',email:u?.email||p?.email||'',document_number:meta.document_number||p?.document_number||'',email_verified:!!(u?.email_confirmed_at||p?.email_verified),phone_verified:!!(u?.phone_confirmed_at||p?.phone_verified)};applyClientProfileToOrder();renderClientAccountBar();renderClientAccountPanel();render();saveOrder();return clientProfile}catch(e){if(!silent)alert('Não foi possível atualizar a conta.\n\n'+e.message);return null}}
 async function refreshClientProfile(show=true){let p=await loadClientProfile(!show);if(show&&p)toast('Benefícios da conta atualizados.')}
 function onlyDigits(v){return String(v||'').replace(/\D/g,'')}
 function formatDocumentValue(v){let d=onlyDigits(v).slice(0,14);if(d.length<=11)return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2')}
@@ -2188,7 +2215,96 @@ async function loginClient(){
  }
 }
 async function logoutClient(){try{if(clientSession?.access_token)await authRequest('logout',{method:'POST',body:'{}'})}catch{}storeClientSession(null);clientProfile=null;renderClientAccountBar();renderClientAccountPanel();render();saveOrder();toast('Você saiu da conta.')}
-async function saveMyClientProfile(){if(!clientSession?.access_token)return;let full_name=document.getElementById('clientProfileName').value.trim(),phone=document.getElementById('clientProfilePhone').value.trim();try{clientProfile=await api('rpc/update_my_client_profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_full_name:full_name,p_phone:phone})});customerMeta.name=full_name;customerMeta.phone=phone;localStorage.setItem('br_customer_v5',JSON.stringify(customerMeta));fillCustomerMeta();renderClientAccountBar();renderClientAccountPanel();toast('Dados da conta salvos.')}catch(e){alert('Não foi possível salvar.\n\n'+e.message)}}
+async function saveMyClientProfile(){
+ if(!clientSession?.access_token)return appNotice('Entre na sua conta antes de salvar alterações.','Conta','warning');
+ const full_name=document.getElementById('clientProfileName')?.value.trim()||'',
+       phone=document.getElementById('clientProfilePhone')?.value.trim()||'',
+       email=(document.getElementById('clientProfileEmail')?.value||'').trim().toLowerCase(),
+       document_number=onlyDigits(document.getElementById('clientProfileDocument')?.value||'');
+ if(!full_name||!phone||!email)return appNotice('Preencha nome, telefone e e-mail.','Dados incompletos','warning');
+ if(document_number&&!clientDocumentValid(document_number))return appNotice('Confira o CPF ou CNPJ informado. O número não passou na validação.','CPF/CNPJ inválido','warning');
+ const previousEmail=String(clientProfile?.email||'').trim().toLowerCase(),emailChanged=!!email&&email!==previousEmail;
+ try{
+  const authPayload={data:{full_name,phone,document_number,document_type:document_number?(document_number.length===14?'cnpj':'cpf'):null}};
+  if(emailChanged)authPayload.email=email;
+  let authUser=await authRequest('user',{method:'PUT',body:JSON.stringify(authPayload)});
+  let profileSaved=await api('rpc/update_my_client_profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_full_name:full_name,p_phone:phone})});
+  const meta=authUser?.user_metadata||authPayload.data||{};
+  clientProfile={...(profileSaved||clientProfile||{}),full_name,phone,document_number:meta.document_number||document_number||profileSaved?.document_number||'',email:authUser?.email||profileSaved?.email||previousEmail||email,email_verified:!!(authUser?.email_confirmed_at||profileSaved?.email_verified)};
+  customerMeta.name=full_name;customerMeta.phone=phone;localStorage.setItem('br_customer_v5',JSON.stringify(customerMeta));fillCustomerMeta();renderClientAccountBar();renderClientAccountPanel();updateAccountDrawerProfile?.();
+  if(emailChanged)appNotice('Nome, telefone e CPF/CNPJ foram salvos. Para concluir a troca de e-mail, confirme a mensagem enviada para o novo endereço.','Confirme o novo e-mail','success');
+  else toast('Dados da conta salvos.');
+ }catch(e){appNotice(authFriendlyMessage(e.message||String(e)),'Não foi possível salvar a conta',authErrorType(e.message||String(e)))}
+}
+
+let clientPhoneVerificationPending='';
+function normalizeClientPhoneE164(raw){
+ const source=String(raw||'').trim(),digits=source.replace(/\D/g,'');
+ if(!digits)return '';
+ if(source.startsWith('+'))return '+'+digits;
+ if(digits.startsWith('55')&&digits.length>=12&&digits.length<=13)return '+'+digits;
+ if(digits.length===10||digits.length===11)return '+55'+digits;
+ return '+'+digits;
+}
+function updateClientPhoneVerificationUI(){
+ const box=document.getElementById('clientPhoneVerifyBox'),status=document.getElementById('clientPhoneVerifyStatus'),send=document.getElementById('clientPhoneVerifySend'),otp=document.getElementById('clientPhoneOtpBox');
+ if(!box||!status||!send)return;
+ const logged=!!(clientSession?.access_token&&clientProfile),verified=!!clientProfile?.phone_verified;
+ box.classList.toggle('hide',!logged);
+ status.textContent=verified?'Celular verificado':'Celular não verificado';
+ status.classList.toggle('verified',verified);
+ send.classList.toggle('hide',verified);
+ if(verified){otp?.classList.add('hide');clientPhoneVerificationPending='';}
+}
+async function startClientPhoneVerification(isResend=false){
+ if(!clientSession?.access_token)return appNotice('Entre na sua conta antes de verificar o celular.','Verificação do celular','warning');
+ const field=document.getElementById('clientProfilePhone'),phone=normalizeClientPhoneE164(field?.value||clientProfile?.phone||'');
+ if(!phone||phone.length<11)return appNotice('Informe o número com DDD. Se for de outro país, inclua o código internacional, por exemplo +591 ou +55.','Número inválido','warning');
+ try{
+  if(isResend&&clientPhoneVerificationPending===phone){
+   await authRequest('resend',{method:'POST',body:JSON.stringify({type:'phone_change',phone})});
+  }else{
+   await authRequest('user',{method:'PUT',body:JSON.stringify({phone})});
+   clientPhoneVerificationPending=phone;
+  }
+  if(field)field.value=phone;
+  document.getElementById('clientPhoneOtpBox')?.classList.remove('hide');
+  document.getElementById('clientPhoneOtpCode')?.focus();
+  appNotice('Enviamos um código de 6 dígitos por SMS para '+phone+'. Digite o código abaixo para confirmar.','Código enviado','success');
+ }catch(e){
+  const raw=String(e?.message||e||'');
+  const low=raw.toLowerCase();
+  if(low.includes('sms')&&(low.includes('provider')||low.includes('not enabled')||low.includes('unsupported'))){
+   appNotice('O envio de SMS ainda não está habilitado no projeto Supabase. É necessário configurar um provedor de SMS (como Twilio) no Supabase Auth antes de verificar números.','SMS não configurado','warning');
+  }else if(low.includes('rate')||low.includes('limit')){
+   appNotice('Muitos códigos foram solicitados em pouco tempo. Aguarde um momento e tente novamente.','Limite de SMS','warning');
+  }else{
+   appNotice(raw,'Não foi possível enviar o código','error');
+  }
+ }
+}
+async function confirmClientPhoneVerification(){
+ if(!clientSession?.access_token)return appNotice('Entre na sua conta antes de confirmar o celular.','Verificação do celular','warning');
+ const phone=clientPhoneVerificationPending||normalizeClientPhoneE164(document.getElementById('clientProfilePhone')?.value||'');
+ const token=String(document.getElementById('clientPhoneOtpCode')?.value||'').replace(/\D/g,'');
+ if(token.length!==6)return appNotice('Digite o código de 6 dígitos recebido por SMS.','Código inválido','warning');
+ try{
+  const result=await authRequest('verify',{method:'POST',body:JSON.stringify({type:'phone_change',phone,token})});
+  if(result?.access_token){storeClientSession(result)}
+  clientPhoneVerificationPending='';
+  const code=document.getElementById('clientPhoneOtpCode');if(code)code.value='';
+  document.getElementById('clientPhoneOtpBox')?.classList.add('hide');
+  await loadClientProfile(true);
+  if(clientProfile)clientProfile.phone_verified=true;
+  updateClientPhoneVerificationUI();
+  renderClientAccountPanel();
+  appNotice('Número confirmado com sucesso. Seu celular agora está verificado.','Celular verificado','success');
+ }catch(e){
+  const raw=String(e?.message||e||'');
+  appNotice(raw.toLowerCase().includes('expired')?'O código expirou. Solicite um novo código e tente novamente.':raw,'Não foi possível confirmar o código','warning');
+ }
+}
+
 async function captureAuthRedirectSession(){try{let h=new URLSearchParams(location.hash.replace(/^#/,''));let err=h.get('error_description')||h.get('error');if(err){history.replaceState(null,'',location.pathname+location.search);appNotice(authFriendlyMessage(decodeURIComponent(err)),'Não foi possível confirmar o e-mail',authErrorType(err));return false}let access_token=h.get('access_token'),refresh_token=h.get('refresh_token'),authType=h.get('type')||'';if(!access_token)return false;let expires_in=parseInt(h.get('expires_in')||'3600',10)||3600;storeClientSession({access_token,refresh_token:refresh_token||'',token_type:h.get('token_type')||'bearer',expires_in,expires_at:Math.floor(Date.now()/1000)+expires_in});history.replaceState(null,'',location.pathname+location.search);await loadClientProfile(true);if(authType==='recovery'){await openPasswordResetFlow();return true}appNotice(authType==='magiclink'?'Acesso confirmado. Sua conta já está conectada.':'E-mail confirmado com sucesso. Sua conta já está conectada.','Conta confirmada','success');return true}catch(e){console.warn('Falha ao processar confirmação de e-mail',e);return false}}
 async function openPasswordResetFlow(){let p1=await appPrompt('Digite sua nova senha (mínimo 6 caracteres):','');if(p1===null)return appNotice('O link de recuperação foi aberto, mas a senha ainda não foi alterada.','Recuperação pendente','warning');if(String(p1).length<6)return appNotice('A nova senha precisa ter pelo menos 6 caracteres. Abra novamente o link de recuperação para tentar outra vez.','Senha muito curta','warning');let p2=await appPrompt('Repita a nova senha:','');if(p1!==p2)return appNotice('As senhas não coincidem. Abra novamente o link de recuperação para tentar outra vez.','Senhas diferentes','warning');try{await authRequest('user',{method:'PUT',body:JSON.stringify({password:String(p1)})});appNotice('Sua senha foi alterada. Você já pode usar a nova senha nos próximos acessos.','Senha atualizada','success')}catch(e){appNotice(authFriendlyMessage(e.message),'Não foi possível alterar a senha',authErrorType(e.message))}}
 async function restoreClientAccount(){if(!clientSession?.access_token){renderClientAccountBar();return}try{await loadClientProfile(true);if(clientProfile)return}catch{}if(clientSession?.refresh_token){try{let r=await authRequest('token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:clientSession.refresh_token})});storeClientSession(r);await loadClientProfile(true);return}catch{}}storeClientSession(null);clientProfile=null;renderClientAccountBar()}
@@ -2231,7 +2347,7 @@ async function centralDeleteWhere(table,query,token){
  return centralFetch(`/rest/v1/${table}?${query}`,{method:'DELETE',headers:{'Prefer':'return=minimal'}},token);
 }
 async function saveCatalogCloud(){
- if(!adminUnlocked||!adminPasswordSession)throw new Error('Área pessoal bloqueada.');
+ if(!adminUnlocked)throw new Error('Área pessoal bloqueada.');
  const token=centralAdminToken();
  if(!token){migrateCatalogToCentral();throw new Error('Conecte a conta administradora do Supabase central e tente novamente.');}
  setSyncStatus('Salvando no Supabase central…');
@@ -2669,6 +2785,13 @@ body.catalog-dark-mode .compactCardBody .wholesaleOnlyPrice .wholesaleValue,
 body.catalog-dark-mode .productDetailOptions .wholesaleDetailPrice,
 body.catalog-dark-mode .productDetailOptions .wholesaleDetailPrice b{color:#fff!important}
 </style>
+
+<style id="v1287-admin-products-clean">
+/* V12.8.7 · Editar produtos: mostrar apenas a imagem principal à esquerda. */
+body.products-edit-mode #adminCatalogMount #catalog .compactFavoriteBtn,
+body.products-edit-mode #adminCatalogMount #catalog .compactCardBadge,
+body.products-edit-mode #adminCatalogMount #catalog .cardFlag{display:none!important}
+</style>
 </head><body><h1>Pedido</h1>${customerMeta.name?`<p><b>Cliente:</b> ${esc(customerMeta.name)}</p>`:''}${customerMeta.phone?`<p><b>Telefone:</b> ${esc(customerMeta.phone)}</p>`:''}${sections}<p>Peças: <b>${s.units}</b><br>Subtotal: <b>${money(s.subtotal)}</b>${s.discount>0?`<br>Descontos: <b>-${money(s.discount)}</b>`:''}</p><p class="total"><b>TOTAL: ${money(s.total)}</b></p>${customerMeta.notes?`<p><b>Observações:</b> ${esc(customerMeta.notes)}</p>`:''}</body></html>`;let blob=new Blob(['\ufeff',doc],{type:"application/msword"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="pedido.doc";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Arquivo Word criado com sucesso.")
 }
 
@@ -2764,11 +2887,36 @@ async function centralDeleteAll(token){
   },token);
  }
 }
-function migrateCatalogToCentral(){
- if(!adminUnlocked)return appNotice('Abra primeiro a Área pessoal.','Supabase central','warning');
- document.getElementById('centralMigrationModal')?.classList.remove('hide');
- document.body.classList.add('modal-open');
- setTimeout(()=>document.getElementById('centralAdminPassword')?.focus(),80);
+async function migrateCatalogToCentral(){
+ if(!adminUnlocked)return appNotice('Abra primeiro os ajustes administrativos.','Supabase central','warning');
+ setSupabaseSettingsState('checking','Verificando conta ALMAMACK');
+ try{
+  const token=clientSession?.access_token||centralAdminSession?.access_token||'';
+  if(!token){
+   setSupabaseSettingsState('bad','Sessão necessária');
+   return appNotice('Entre primeiro em Conta com uma conta administrativa autorizada e depois toque novamente em “Conexão Supabase”.','Sessão necessária','warning');
+  }
+  const access=await centralFetch('/rest/v1/rpc/meu_acesso_almamack',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'},token);
+  const allowed=!!(access?.is_owner||access?.role==='owner'||access?.role==='admin_total'||access?.role==='funcionario');
+  if(!allowed)throw new Error('Esta conta não possui acesso administrativo no ALMAMACK.');
+  if(clientSession?.access_token){
+   centralAdminSession={...clientSession};
+   localStorage.setItem('almamack_admin_session_v1',JSON.stringify(centralAdminSession));
+  }
+  window.almamackAccess=access;
+  setSupabaseSettingsState('ok','Supabase conectado');
+  setSyncStatus('ALMAMACK conectado');
+  updateVisualIdentityAccess();
+  toast('Supabase conectado com a conta atual.');
+  return true;
+ }catch(e){
+  setSupabaseSettingsState('bad','Supabase desconectado');
+  const msg=String(e?.message||e||'').includes('JWT')||String(e?.message||e||'').toLowerCase().includes('token')
+   ? 'Sua sessão expirou. Entre novamente em Conta e tente outra vez.'
+   : String(e?.message||e||'Não foi possível verificar a conta.');
+  appNotice(msg,'Supabase central','error');
+  return false;
+ }
 }
 function closeCentralMigrationModal(){
  document.getElementById('centralMigrationModal')?.classList.add('hide');
@@ -2776,29 +2924,10 @@ function closeCentralMigrationModal(){
 }
 
 async function connectCentralAdmin(){
- const email=document.getElementById('centralAdminEmail')?.value.trim();
- const password=document.getElementById('centralAdminPassword')?.value||'';
- if(!email||!password)return appNotice('Preencha o e-mail e a senha do administrador.','Dados necessários','warning');
- const btn=document.getElementById('centralMigrationStart'); if(btn){btn.disabled=true;btn.textContent='Conectando…'}
- try{
-  const session=await centralSignIn(email,password);
-  if(!session?.access_token)throw new Error('Não foi possível iniciar a sessão.');
-  const ok=await centralFetch('/rest/v1/rpc/es_admin_almamack',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'},session.access_token);
-  if(ok!==true)throw new Error('Esta conta não está autorizada como administradora.');
-  centralAdminSession=session; localStorage.setItem('almamack_admin_session_v1',JSON.stringify(session));
-  setSupabaseSettingsState('ok','Supabase conectado');
-  const pw=document.getElementById('centralAdminPassword'); if(pw)pw.value='';
-  closeCentralMigrationModal();
-  setSyncStatus('ALMAMACK conectado');
-  toast('ALMAMACK conectado.');
-  await appNotice('Conexão realizada com sucesso. A administração do Catálogo Visual já pode enviar fotos e vídeos.','Supabase conectado','success');
- }catch(e){
-  closeCentralMigrationModal();
-  await appNotice('Não foi possível conectar.\n\n'+e.message,'Supabase central','error');
- }
- finally{if(btn){btn.disabled=false;btn.textContent='Conectar'}}
+ const ok=await migrateCatalogToCentral();
+ if(ok)closeCentralMigrationModal();
 }
-function centralAdminToken(){return centralAdminSession?.access_token||''}
+function centralAdminToken(){return clientSession?.access_token||centralAdminSession?.access_token||''}
 
 function setSupabaseSettingsState(state,text){
  const dot=document.getElementById('supabaseSettingsState');
@@ -2830,6 +2959,7 @@ async function checkSupabaseSettingsConnection(){
    body:'{}'
   },token);
   if(ok===true){
+   if(clientSession?.access_token){centralAdminSession={...clientSession};localStorage.setItem('almamack_admin_session_v1',JSON.stringify(centralAdminSession));}
    setSupabaseSettingsState('ok','Supabase conectado');
    return true;
   }
