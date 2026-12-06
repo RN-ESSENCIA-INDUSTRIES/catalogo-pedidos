@@ -1786,6 +1786,7 @@ body.catalog-dark-mode .stockGrid.stockSingleRow .stockHead{color:#d5d5d5!import
 </style>
 
 <style id="v1212-dark-admin-polish">
+/* V12.12.5 · SKU definitivo: MODELO-COR-SEQ-TAMANHO-EQUIVALÊNCIA */
 /* V12.12 · acabamento completo do modo escuro em administração */
 body.catalog-dark-mode{background:#000!important;color:#fff!important}
 body.catalog-dark-mode .adminWorkspace,
@@ -2764,10 +2765,21 @@ async function saveCatalogCloud(){
  ]);
  const serverProducts=new Map((dbProducts||[]).map(x=>[String(x.id),x]));
  const serverVariants=new Map((dbVariants||[]).map(x=>[String(x.id),x]));
+ // Numeração estável para os SKUs novos.
+ const sortedDbProducts=[...(dbProducts||[])].sort((a,b)=>{
+  const ta=Date.parse(a.created_at||'')||0,tb=Date.parse(b.created_at||'')||0;
+  if(ta!==tb)return ta-tb;
+  return String(a.id||'').localeCompare(String(b.id||''));
+ });
+ const skuSequenceByProduct=new Map(sortedDbProducts.map((row,i)=>[String(row.id),i+1]));
+ let maxSkuSequence=Math.max(0,...(dbVariants||[]).map(v=>skuSequenceFromExistingSku(v.sku)));
+ let nextSkuSequence=Math.max(sortedDbProducts.length,maxSkuSequence)+1;
  const keptProductIds=new Set();
  for(let pi=0;pi<products.length;pi++){
   const p=products[pi]; const pid=p.centralId||centralUuid(); p.centralId=pid; keptProductIds.add(String(pid));
   const existingProduct=serverProducts.get(String(pid));
+  let productSkuSequence=skuSequenceByProduct.get(String(pid));
+  if(!productSkuSequence){productSkuSequence=nextSkuSequence++;skuSequenceByProduct.set(String(pid),productSkuSequence)}
   const productControlled={nombre:p.name||'Produto',slug:`${centralSlug(p.name)}-${String(pid).slice(0,8)}`,activo:!p.out,precio_varejo:num(p.retailPrice),precio_atacado:num(p.wholesalePrice),minimo_atacado:int(p.wholesaleMinQty),descuento_pct:pct(p.discountPct)};
   if(existingProduct)await centralPatch('productos',pid,productControlled,token);
   else await centralInsert('productos',[{id:pid,...productControlled,descripcion:p.centralMeta?.descripcion??'',destacado:!!p.centralMeta?.destacado,total_ventas:int(p.totalSales),bling_product_id:p.centralMeta?.bling_product_id??null,visible_catalogo_visual:p.centralMeta?.visible_catalogo_visual!==false}],token);
@@ -2780,7 +2792,14 @@ async function saveCatalogCloud(){
     const vid=existing?.id||meta.id||centralUuid(); keptVariantIds.add(String(vid)); if(si===0)firstIds[vi]=vid;
     const controlled={producto_id:pid,color_nombre:v.name||'Variante',color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),talla:size,stock_fisico:(()=>{const raw=(p.stock||{})[stockKey(v.name,size)];return raw===undefined||raw===null||String(raw).trim()===''?0:Math.max(0,int(raw))})(),activo:!p.out,precio_varejo:num(v.price)>0?num(v.price):null,precio_atacado:num(v.wholesalePrice)>0?num(v.wholesalePrice):null};
     if(existing)await centralPatch('variantes',vid,controlled,token);
-    else await centralInsert('variantes',[{id:vid,...controlled,sku:meta.sku??null,stock_reservado:int(meta.stock_reservado),total_ventas:int(meta.total_ventas),bling_variant_id:meta.bling_variant_id??null,ultima_sincronizacion:meta.ultima_sincronizacion??null,visible_catalogo_visual:meta.visible_catalogo_visual!==false}],token);
+    else {
+      const savedSku=(meta.sku&&String(meta.sku).trim())?String(meta.sku).trim():'';
+      const equivalence=productSizeEquivalence(p,size);
+      if(!savedSku&&!equivalence)throw new Error(`Defina a equivalência do tamanho ${shortSize(size)} no modelo ${p.name} antes de sincronizar. Exemplo: P = 36.`);
+      const autoSku=savedSku||buildVariantSku(p.name,v.name||'cor',productSkuSequence,size,equivalence);
+      await centralInsert('variantes',[{id:vid,...controlled,sku:autoSku,stock_reservado:int(meta.stock_reservado),total_ventas:int(meta.total_ventas),bling_variant_id:meta.bling_variant_id??null,ultima_sincronizacion:meta.ultima_sincronizacion??null,visible_catalogo_visual:meta.visible_catalogo_visual!==false}],token);
+      meta.sku=autoSku;
+    }
     v.centralRows[size]={...meta,id:vid};
    }
   }
@@ -3313,6 +3332,46 @@ function centralSlug(s){
  return String(s||'produto').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'produto';
 }
+function skuPart4(value){
+ return String(value||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toUpperCase().replace(/[^A-Z0-9]/g,'')
+  .slice(0,4) || 'X';
+}
+function skuSizePart(value){
+ return String(shortSize(value)||value||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toUpperCase().replace(/[^A-Z0-9]/g,'') || 'X';
+}
+function skuEquivalencePart(value){
+ return String(value||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+function productSizeEquivalence(product,size){
+ const sizeLabel=shortSize(size);
+ const inline=sizeNumLabel(size);
+ if(inline)return inline;
+ const rows=Array.isArray(product?.sizeGuide)?product.sizeGuide:[];
+ const row=rows.find(r=>String(r?.tamanho||'').trim().toLowerCase()===String(sizeLabel||'').trim().toLowerCase());
+ const saved=String(row?.equivalencia||'').trim();
+ if(saved)return saved;
+ // Tamanhos já numéricos (36, 38, 40...) não precisam repetir a equivalência.
+ return /^\d+[A-Z]?$/i.test(String(sizeLabel||'').trim())?String(sizeLabel).trim():'';
+}
+function formatProductSequence(n){
+ return String(Math.max(1,int(n)||1)).padStart(3,'0');
+}
+function buildVariantSku(productName,colorName,productSequence,size,equivalence=''){
+ const sizePart=skuSizePart(size),eqPart=skuEquivalencePart(equivalence);
+ const suffix=eqPart&&eqPart!==sizePart?`${sizePart}-${eqPart}`:sizePart;
+ return `${skuPart4(productName)}-${skuPart4(colorName)}-${formatProductSequence(productSequence)}-${suffix}`;
+}
+function skuSequenceFromExistingSku(sku){
+ const m=String(sku||'').match(/^[A-Z0-9]{1,4}-[A-Z0-9]{1,4}-(\d{3,})-.+$/i);
+ return m?int(m[1]):0;
+}
+
 function centralUuid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{let r=Math.random()*16|0,v=c==='x'?r:(r&3|8);return v.toString(16)})}
 async function centralDataUrlBlob(src){
  if(!src)return null;
@@ -3500,7 +3559,7 @@ async function runCentralMigration(){
       color_nombre:v.name||'Variante',
       color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),
       talla:size,
-      sku:null,
+      sku:(()=>{const equivalence=productSizeEquivalence(p,size);if(!equivalence)throw new Error(`Defina a equivalência do tamanho ${shortSize(size)} no modelo ${p.name} antes de migrar. Exemplo: P = 36.`);return buildVariantSku(p.name,v.name||'cor',pi+1,size,equivalence)})(),
       stock_fisico:qty,
       stock_reservado:0,
       total_ventas:0,
