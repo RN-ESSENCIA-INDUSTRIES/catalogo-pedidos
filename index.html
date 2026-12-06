@@ -3486,7 +3486,7 @@ function openVisualIdentitySettings(){if(!canEditVisualIdentity())return appNoti
 function saveVisualIdentity(){if(!canEditVisualIdentity())return appNotice('Somente Owner e Administrador Total podem editar a identidade visual.','Acesso restrito','warning');const v={brandName:(document.getElementById('visualBrandName')?.value||'').trim()||'ELODY ESSÊNCIA',brandSubtitle:(document.getElementById('visualBrandSubtitle')?.value||'').trim()||'Vestidos de Festa',primary:document.getElementById('visualPrimaryColor')?.value||'#8f0f25',secondary:document.getElementById('visualSecondaryColor')?.value||'#b31b38',gold:document.getElementById('visualGoldColor')?.value||'#c6a15b'};localStorage.setItem(CATALOG_VISUAL_IDENTITY_KEY,JSON.stringify(v));const seed=document.getElementById('catalogVisualIdentitySeed');if(seed)seed.textContent=JSON.stringify(v);applyVisualIdentity(v);toast('Identidade visual atualizada.');closeAdminSubpage('visualIdentityAdmin')}
 function resetVisualIdentity(){if(!canEditVisualIdentity())return;const v={brandName:'ELODY ESSÊNCIA',brandSubtitle:'Vestidos de Festa',primary:'#8f0f25',secondary:'#b31b38',gold:'#c6a15b'};localStorage.setItem(CATALOG_VISUAL_IDENTITY_KEY,JSON.stringify(v));const seed=document.getElementById('catalogVisualIdentitySeed');if(seed)seed.textContent=JSON.stringify(v);applyVisualIdentity(v);openVisualIdentitySettings()}
 
-function almamackAdminToken(){return centralAdminSession?.access_token||clientSession?.access_token||''}
+function almamackAdminToken(){return clientSession?.access_token||centralAdminSession?.access_token||''}
 async function almamackRpc(name,payload={}){
  const token=almamackAdminToken();
  if(!token)throw new Error('AUTH_REQUIRED');
@@ -3544,12 +3544,27 @@ async function loginAdmin(){
  const btn=document.getElementById('adminLoginButton');
  if(btn){btn.disabled=true;btn.textContent='VERIFICANDO…'}
  try{
-  const access=await almamackRpc('meu_acesso_almamack');
-  const allowed=!!(access?.is_owner||access?.role==='admin_total'||access?.role==='funcionario');
+  if(!clientSession?.access_token && !centralAdminSession?.access_token)throw new Error('AUTH_REQUIRED');
+  let access=await almamackRpc('meu_acesso_almamack');
+  let allowed=!!(access?.is_owner||access?.role==='owner'||access?.role==='admin_total'||access?.role==='funcionario');
+  if(!allowed && clientSession?.access_token){
+   centralAdminSession=null;
+   localStorage.removeItem('almamack_admin_session_v1');
+   access=await centralFetch('/rest/v1/rpc/meu_acesso_almamack',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'},clientSession.access_token);
+   allowed=!!(access?.is_owner||access?.role==='owner'||access?.role==='admin_total'||access?.role==='funcionario');
+  }
   if(!allowed)throw new Error('ADMIN_REQUIRED');
+  if(clientSession?.access_token){
+   centralAdminSession={...clientSession};
+   localStorage.setItem('almamack_admin_session_v1',JSON.stringify(centralAdminSession));
+  }
   adminUnlocked=true;adminPasswordSession='';window.almamackAccess=access;
-  closeLogin();openSettings();toast(access.is_owner?'Owner conectado.':access.role==='admin_total'?'Administrador conectado.':'Funcionário conectado.');
- }catch(e){appNotice('Esta conta não possui acesso administrativo. Entre primeiro em “Minha conta” com uma conta autorizada pelo Owner.','Acesso negado','warning')}
+  closeLogin();openSettings();toast(access.is_owner||access.role==='owner'?'Owner conectado.':access.role==='admin_total'?'Administrador conectado.':'Funcionário conectado.');
+ }catch(e){
+  const msg=String(e?.message||e||'');
+  if(msg.includes('AUTH_REQUIRED'))appNotice('Entre primeiro em “Minha conta” e depois verifique o acesso administrativo.','Sessão necessária','warning');
+  else appNotice('A conta atualmente iniciada não foi reconhecida como Owner, Administrador Total ou Funcionário autorizado no ALMAMACK.','Acesso negado','warning');
+ }
  finally{if(btn){btn.disabled=false;btn.textContent='VERIFICAR MINHA CONTA'}}
 }
 function logoutAdmin(){centralAdminSession=null;localStorage.removeItem("almamack_admin_session_v1");document.body.classList.remove("products-edit-mode");adminUnlocked=false;adminPasswordSession="";editingAdmin=false;ordersPanelOpen=false;clientsPanelOpen=false;document.getElementById("privatePanel").classList.add("hide");document.getElementById("admin").classList.add("hide");document.getElementById('ordersAdmin').classList.add('hide');document.getElementById('clientsAdmin').classList.add('hide');document.body.classList.remove("modal-open");render();toast("Ajustes bloqueados.")}
