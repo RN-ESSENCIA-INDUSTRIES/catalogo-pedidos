@@ -580,6 +580,42 @@ body.products-edit-mode #adminCatalogMount #catalog .cardFlag{font-size:6px!impo
 #modelSizeGuideModal .modelGuideSizeCell b{color:#65141a;font-size:15px;border-bottom:1px solid #eee6df}
 #modelSizeGuideModal .modelGuideSizeCell span{font-size:12px;color:#3e3936}
 @media(max-width:520px){#modelSizeGuideModal .modelGuideCard{padding:18px 12px!important}#modelSizeGuideModal .modelGuideTable th,#modelSizeGuideModal .modelGuideTable td{font-size:9.5px!important;padding:9px 1px!important}}
+
+
+/* ===== V12.12.6 · editores simples de cores e tamanhos ===== */
+.simpleEditorList{display:grid;gap:9px;margin:8px 0 10px}
+.simpleColorRow,.simpleSizeRow{border:1px solid #e3ddd4;border-radius:14px;background:#fff;padding:11px;box-shadow:0 2px 8px rgba(70,38,24,.035)}
+.simpleColorRowTop{display:grid;grid-template-columns:38px minmax(0,1fr) 36px;gap:8px;align-items:center;margin-bottom:9px}
+.simpleColorSwatch{width:38px;height:38px;border-radius:10px;border:1px solid rgba(0,0,0,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.simpleColorFields{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(105px,.75fr);gap:8px}
+.simplePriceFields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.simpleSizeHeader,.simpleSizeRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px;align-items:center}
+.simpleSizeHeader{padding:0 11px;color:#7b706a;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.04em}
+.simpleEditorList input{width:100%;min-width:0;height:42px;padding:9px 10px;border:1px solid #ded8cf;border-radius:11px;background:#fdfcfb;color:#352b27;font-size:13px;box-sizing:border-box}
+.simpleEditorList input[type=color]{padding:3px;cursor:pointer}
+.simpleEditorLabel{display:block;margin:0 0 4px 2px;color:#7b706a;font-size:9px;font-weight:800}
+.simpleRemoveBtn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;background:#fff2f2!important;color:#9a2631!important;border:1px solid #efd4d7!important;font-size:20px!important;line-height:1!important;display:grid!important;place-items:center!important}
+.simpleAddBtn{width:100%!important;min-height:43px!important;border:1px dashed #cdbcae!important;background:#fbf7f2!important;color:#69362f!important;border-radius:12px!important;font-weight:850!important}
+.simpleEditorHint{display:block;color:#83766f;font-size:10px;line-height:1.4;margin:5px 1px 10px}
+.newProductEditorBlock{grid-column:1/-1;border:1px solid #e5ddd5;border-radius:15px;padding:12px;background:#fff}
+.newProductEditorBlock>label{display:block;font-size:11px;font-weight:850;margin-bottom:8px;color:#5f443b}
+@media(max-width:520px){
+ .simpleColorFields,.simplePriceFields{grid-template-columns:1fr 1fr;gap:6px}
+ .simpleColorRow{padding:9px}.simpleSizeRow{padding:9px}
+ .simpleEditorList input{height:39px;font-size:12px;padding:7px 8px}
+ .simpleColorRowTop{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px}.simpleColorSwatch{width:34px;height:34px}.simpleRemoveBtn{width:34px!important;height:34px!important;min-width:34px!important}
+ .simpleSizeHeader,.simpleSizeRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:6px}
+}
+body.catalog-dark-mode .simpleColorRow,
+body.catalog-dark-mode .simpleSizeRow,
+body.catalog-dark-mode .newProductEditorBlock{background:#242424!important;border-color:#4d4d4d!important;color:#fff!important}
+body.catalog-dark-mode .simpleEditorList input{background:#333!important;color:#fff!important;border-color:#5a5a5a!important}
+body.catalog-dark-mode .simpleEditorLabel,
+body.catalog-dark-mode .simpleSizeHeader,
+body.catalog-dark-mode .simpleEditorHint,
+body.catalog-dark-mode .newProductEditorBlock>label{color:#d2d2d2!important}
+body.catalog-dark-mode .simpleAddBtn{background:#303030!important;color:#fff!important;border-color:#666!important}
+body.catalog-dark-mode .simpleRemoveBtn{background:#383838!important;color:#fff!important;border-color:#666!important}
 </style>
 
 <style id="elody-home-luxury-v1">
@@ -2244,7 +2280,17 @@ body.catalog-dark-mode #syncStatus{color:#d8d8d8!important}
 </section>
 
 <section id="admin" class="admin adminWorkspace hide"><div class="adminWorkspaceHeader"><button class="adminBack" onclick="closeAdminSubpage('admin')">‹</button><h2>Editar produtos</h2></div><div class="adminWorkspaceBody">
- <h3 style="margin-top:0">Adicionar produto</h3><div class="grid"><div class="field"><label>Nome do produto</label><input id="newName" placeholder="Ex.: Vestido Âmbar"></div><div class="field"><label>Imagem principal</label><input id="newImg" type="file" accept="image/*"></div><div class="field"><label>Variantes / cores</label><input id="newVars" placeholder="Marsala, Preto, Royal"></div><div class="field"><label>Preço varejo (R$)</label><input id="newRetail" inputmode="decimal" placeholder="160,00"></div><div class="field"><label>Preço atacado (R$)</label><input id="newWholesale" inputmode="decimal" placeholder="Opcional"></div><div class="field"><label>Desconto (%)</label><input id="newDiscount" type="number" min="0" max="100" step="0.01" placeholder="0"></div></div><div class="row"><button class="primary" onclick="addProduct()">Adicionar produto</button></div><small class="help">O preço de cada cor pode ser diferente. Se a variante não tiver preço próprio, ela usa o preço do modelo.</small><h3 style="margin-top:28px">Produtos publicados</h3><small class="help">Toque em um modelo para abrir e alterar suas informações.</small><div id="adminCatalogMount"></div>
+ <h3 style="margin-top:0">Adicionar produto</h3>
+ <div class="grid">
+  <div class="field"><label>Nome do produto</label><input id="newName" placeholder="Ex.: Vestido Âmbar"></div>
+  <div class="field"><label>Imagem principal</label><input id="newImg" type="file" accept="image/*"></div>
+  <div class="field"><label>Preço varejo (R$)</label><input id="newRetail" inputmode="decimal" placeholder="160,00"></div>
+  <div class="field"><label>Preço atacado (R$)</label><input id="newWholesale" inputmode="decimal" placeholder="Opcional"></div>
+  <div class="field"><label>Desconto (%)</label><input id="newDiscount" type="number" min="0" max="100" step="0.01" placeholder="0"></div>
+  <div class="newProductEditorBlock"><label>Cores do produto</label><div id="newColorRows" class="simpleEditorList"></div><button type="button" class="simpleAddBtn" onclick="addSimpleColorRow('newColorRows')">＋ Adicionar cor</button></div>
+  <div class="newProductEditorBlock"><label>Tamanhos e equivalências</label><div class="simpleSizeHeader"><span>Tamanho</span><span>Equivalente</span><span></span></div><div id="newSizeRows" class="simpleEditorList"></div><button type="button" class="simpleAddBtn" onclick="addSimpleSizeRow('newSizeRows')">＋ Adicionar tamanho</button><small class="simpleEditorHint">Ex.: P + 36, M + 38. Para tamanhos numéricos, como 42, a equivalência pode ficar vazia.</small></div>
+ </div>
+ <div class="row"><button class="primary" onclick="addProduct()">Adicionar produto</button></div><small class="help">Cada cor e cada tamanho são adicionados em uma linha separada. O SKU será criado somente quando a variante estiver completa.</small><h3 style="margin-top:28px">Produtos publicados</h3><small class="help">Toque em um modelo para abrir e alterar suas informações.</small><div id="adminCatalogMount"></div>
  </div></section>
 
 <section id="clientAccountBar" class="accountBox accountBarHidden"><div class="accountBarRow"><div class="accountInfo"><b>Olá, Administrador Alce</b><small>elalce4@gmail.com</small><span class="badge">Regra padrão do catálogo</span></div><div class="accountActions"><button class="secondary" onclick="openClientAccount()">Minha conta</button><button class="danger" onclick="logoutClient()">Sair</button></div></div></section>
@@ -2730,13 +2776,13 @@ async function loadCatalogFromCloud(showMessage=false){
    const gallery=defaultRows.filter(i=>!i.es_portada&&!isVideoMediaUrl(i.imagen_url)).map(i=>i.imagen_url).filter(Boolean).slice(0,4);
    const video=defaultRows.find(i=>isVideoMediaUrl(i.imagen_url))?.imagen_url||'';
    const variants=colorNames.map(name=>{
-    const colorRows=rows.filter(x=>(x.color_nombre||'Variante')===name),r=colorRows[0]||{};
+    const colorRows=rows.filter(x=>(x.color_nombre||x.color||'Variante')===name),r=colorRows[0]||{};
     const colorMedia=pimgs.filter(i=>i.color_nombre===name),colorImages=colorMedia.filter(i=>!isVideoMediaUrl(i.imagen_url)).map(i=>i.imagen_url).filter(Boolean).slice(0,5);
     const im=colorImages[0]||'',variantGallery=colorImages.slice(1,5),variantVideo=colorMedia.find(i=>isVideoMediaUrl(i.imagen_url))?.imagen_url||'';
     const centralRows={}; colorRows.forEach(row=>{if(row.talla)centralRows[row.talla]={id:row.id,sku:row.sku??null,bling_variant_id:row.bling_variant_id??null,ultima_sincronizacion:row.ultima_sincronizacion??null,stock_reservado:int(row.stock_reservado),total_ventas:int(row.total_ventas),visible_catalogo_visual:row.visible_catalogo_visual!==false,activo:row.activo!==false}});
     return {name,image:im,gallery:variantGallery,video:variantVideo,color:r.color_hex||inferColorHex(name),price:num(r.precio_varejo),wholesalePrice:num(r.precio_atacado),centralRows};
    });
-   const stock={}; rows.forEach(r=>{const raw=r.stock_fisico;stock[stockKey(r.color_nombre||'Variante',r.talla||'')]=(raw===null||raw===undefined||raw==='')?0:Math.max(0,int(raw))});
+   const stock={}; rows.forEach(r=>{const raw=r.stock_fisico;stock[stockKey(r.color_nombre||r.color||'Variante',r.talla||'')]=(raw===null||raw===undefined||raw==='')?0:Math.max(0,int(raw))});
    return normalizeProduct({id:idx+1,centralId:dbp.id,name:dbp.nombre,image:cover,gallery,video,variants,sizes:sizes.length?sizes:[...defaultSizes],out:dbp.activo===false,retailPrice:num(dbp.precio_varejo),wholesalePrice:num(dbp.precio_atacado),wholesaleMinQty:int(dbp.minimo_atacado),discountPct:pct(dbp.descuento_pct),stock,createdAt:dbp.created_at||'',totalSales:int(dbp.total_ventas),sizeGuide:Array.isArray(dbp.guia_tamanhos)?dbp.guia_tamanhos:[],centralMeta:{descripcion:dbp.descripcion??'',destacado:!!dbp.destacado,bling_product_id:dbp.bling_product_id??null,visible_catalogo_visual:dbp.visible_catalogo_visual!==false}});
   });
   if(mapped.length){products=mapped;cacheProducts();render()}
@@ -2790,7 +2836,7 @@ async function saveCatalogCloud(){
    for(let si=0;si<(p.sizes||[]).length;si++){
     const size=p.sizes[si],meta=v.centralRows[size]||{},existing=meta.id?serverVariants.get(String(meta.id)):null;
     const vid=existing?.id||meta.id||centralUuid(); keptVariantIds.add(String(vid)); if(si===0)firstIds[vi]=vid;
-    const controlled={producto_id:pid,color_nombre:v.name||'Variante',color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),talla:size,stock_fisico:(()=>{const raw=(p.stock||{})[stockKey(v.name,size)];return raw===undefined||raw===null||String(raw).trim()===''?0:Math.max(0,int(raw))})(),activo:!p.out,precio_varejo:num(v.price)>0?num(v.price):null,precio_atacado:num(v.wholesalePrice)>0?num(v.wholesalePrice):null};
+    const controlled={producto_id:pid,color:v.name||'Variante',color_nombre:v.name||'Variante',color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),talla:size,stock_fisico:(()=>{const raw=(p.stock||{})[stockKey(v.name,size)];return raw===undefined||raw===null||String(raw).trim()===''?0:Math.max(0,int(raw))})(),activo:!p.out,precio_varejo:num(v.price)>0?num(v.price):null,precio_atacado:num(v.wholesalePrice)>0?num(v.wholesalePrice):null};
     if(existing)await centralPatch('variantes',vid,controlled,token);
     else {
       const savedSku=(meta.sku&&String(meta.sku).trim())?String(meta.sku).trim():'';
@@ -2970,9 +3016,10 @@ function render(){
     <details class="adminAccordion">
      <summary><b>Variantes / cores</b><span class="adminAccordionArrow">›</span></summary>
      <div class="adminAccordionBody">
-      <div class="variantAdminGrid">${p.variants.map((v,i)=>`<div class="variantEdit"><div style="display:flex;gap:9px;align-items:center"><div class="colorSwatch" style="background:${normalizeColorHex(v.color)||inferColorHex(v.name)}"></div><div style="flex:1"><b>${esc(v.name)}</b><br><small>Foto principal desta cor (opcional)</small><br><input type="file" accept="image/*" onchange="setVariantImage(${p.id},${i},this)"></div></div><div class="variantColorRow" style="margin-top:8px"><div class="field"><label>Código da cor visual</label><input id="vct${p.id}_${i}" value="${esc(normalizeColorHex(v.color)||inferColorHex(v.name))}" placeholder="#571d29" oninput="syncColorPicker(${p.id},${i},this.value)"></div><div class="field"><label>Cor</label><input id="vcl${p.id}_${i}" type="color" value="${normalizeColorHex(v.color)||inferColorHex(v.name)}" oninput="syncColorText(${p.id},${i},this.value)"></div></div><div class="grid" style="margin-top:8px"><div class="field"><label>Preço varejo desta cor (opcional)</label><input id="vpr${p.id}_${i}" inputmode="decimal" value="${v.price||''}"></div><div class="field"><label>Preço atacado desta cor (opcional)</label><input id="vpw${p.id}_${i}" inputmode="decimal" value="${v.wholesalePrice||''}"></div></div></div>`).join("")}</div>
-      <div class="field"><label>Editar nomes das variantes, separadas por vírgula</label><input id="ev${p.id}" value="${esc(p.variants.map(v=>v.name).join(", "))}"></div>
-      <div class="row"><button class="secondary" onclick="saveVariantsAndPrices(${p.id})">Salvar variantes e preços</button></div>
+      <small class="simpleEditorHint">Cada cor ocupa uma linha. Você pode alterar o nome, a cor visual e os preços sem editar uma lista separada por vírgulas.</small>
+      <div id="colorRows${p.id}" class="simpleEditorList">${p.variants.map((v,i)=>simpleColorRowHtml(v,i)).join("")}</div>
+      <button type="button" class="simpleAddBtn" onclick="addSimpleColorRow('colorRows${p.id}')">＋ Adicionar cor</button>
+      <div class="row"><button class="secondary" onclick="saveVariantsAndPrices(${p.id})">Salvar cores e preços</button></div>
      </div>
     </details>
 
@@ -2984,8 +3031,10 @@ function render(){
     <details class="adminAccordion">
      <summary><b>Tamanhos do modelo</b><span class="adminAccordionArrow">›</span></summary>
      <div class="adminAccordionBody">
-      <div class="field"><label>Tamanhos e numeração deste modelo, separados por vírgula</label><input id="es${p.id}" value="${esc(p.sizes.join(", "))}" placeholder="Ex.: P = 36, M = 38, G = 40, GG = 42"></div>
-      <small class="help">A numeração mostrada nos botões vem exatamente daqui e pode ser diferente em cada modelo.</small>
+      <div class="simpleSizeHeader"><span>Tamanho</span><span>Equivalente</span><span></span></div>
+      <div id="sizeRows${p.id}" class="simpleEditorList">${p.sizes.map((sz,i)=>simpleSizeRowHtml(sz,i)).join("")}</div>
+      <button type="button" class="simpleAddBtn" onclick="addSimpleSizeRow('sizeRows${p.id}')">＋ Adicionar tamanho</button>
+      <small class="simpleEditorHint">Cada modelo pode ter equivalências diferentes. Ex.: P + 36 neste modelo e P + 38 em outro.</small>
       <div class="row"><button class="secondary" onclick="saveProductSizes(${p.id})">Salvar tamanhos deste modelo</button></div>
      </div>
     </details>
@@ -3556,6 +3605,7 @@ async function runCentralMigration(){
      await centralInsert('variantes',[{
       id:vid,
       producto_id:pid,
+      color:v.name||'Variante',
       color_nombre:v.name||'Variante',
       color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),
       talla:size,
@@ -3980,9 +4030,51 @@ async function deleteSelectedAdminOrders(){
  finally{if(btn){btn.disabled=false;btn.textContent='Eliminar selecionados';}}
 }
 async function commitAdminChange(msg){cacheProducts();render();try{await saveCatalogCloud();toast(msg)}catch(e){const raw=String(e?.message||e||'');const denied=/permission denied|42501|row-level security/i.test(raw);appNotice((denied?'A conta está autorizada, mas faltam permissões de banco no ALMAMACK. Execute o SQL V12.12 de permissões e tente novamente.\n\n':'A alteração ficou salva neste aparelho, mas não foi sincronizada.\n\n')+raw,denied?'Permissão do Supabase pendente':'Falha ao sincronizar','warning');setSyncStatus('Falha ao sincronizar',false)}}
-async function saveProductSizes(id){if(!adminUnlocked)return;let p=products.find(x=>x.id===id),a=document.getElementById("es"+id).value.split(",").map(x=>x.trim()).filter(Boolean);if(!a.length)return alert("Informe pelo menos um tamanho.");let oldStock=p.stock||{};p.sizes=a;p.stock={};p.variants.forEach(v=>a.forEach(s=>{let k=stockKey(v.name,s);if(oldStock[k]!==undefined)p.stock[k]=oldStock[k]}));await commitAdminChange("Tamanhos deste modelo atualizados.")}
+function simpleColorRowHtml(v={},originalIndex=-1){
+ const name=String(v?.name||'');
+ const hex=normalizeColorHex(v?.color)||inferColorHex(name||'cor')||'#999999';
+ return `<div class="simpleColorRow" data-original-index="${Number.isFinite(Number(originalIndex))?Number(originalIndex):-1}">
+  <div class="simpleColorRowTop"><div class="simpleColorSwatch" style="background:${hex}"></div><div><span class="simpleEditorLabel">Nome da cor</span><input class="simpleColorName" value="${esc(name)}" placeholder="Ex.: Marsala"></div><button type="button" class="simpleRemoveBtn" onclick="removeSimpleEditorRow(this)" aria-label="Remover cor">×</button></div>
+  <div class="simpleColorFields"><div><span class="simpleEditorLabel">Código visual</span><input class="simpleColorHex" value="${esc(hex)}" placeholder="#571d29" onchange="syncSimpleColorHex(this)"></div><div><span class="simpleEditorLabel">Cor visual</span><input class="simpleColorPicker" type="color" value="${hex}" oninput="syncSimpleColorPicker(this)"></div></div>
+  <div class="simplePriceFields"><div><span class="simpleEditorLabel">Varejo desta cor (opcional)</span><input class="simpleColorRetail" inputmode="decimal" value="${v?.price||''}"></div><div><span class="simpleEditorLabel">Atacado desta cor (opcional)</span><input class="simpleColorWholesale" inputmode="decimal" value="${v?.wholesalePrice||''}"></div></div>
+ </div>`;
+}
+function simpleSizeRowHtml(spec='',originalIndex=-1){
+ const size=shortSize(spec),eq=sizeNumLabel(spec);
+ return `<div class="simpleSizeRow" data-original-index="${Number.isFinite(Number(originalIndex))?Number(originalIndex):-1}"><input class="simpleSizeName" value="${esc(size)}" placeholder="P, GG, 42, Único..."><input class="simpleSizeEq" value="${esc(eq)}" placeholder="36, 38-40..."><button type="button" class="simpleRemoveBtn" onclick="removeSimpleEditorRow(this)" aria-label="Remover tamanho">×</button></div>`;
+}
+function addSimpleColorRow(listId){const list=document.getElementById(listId);if(!list)return;list.insertAdjacentHTML('beforeend',simpleColorRowHtml({},-1));}
+function addSimpleSizeRow(listId){const list=document.getElementById(listId);if(!list)return;list.insertAdjacentHTML('beforeend',simpleSizeRowHtml('',-1));}
+function removeSimpleEditorRow(btn){const row=btn?.closest('.simpleColorRow,.simpleSizeRow');if(row)row.remove();}
+function syncSimpleColorHex(input){const row=input?.closest('.simpleColorRow');if(!row)return;const hex=normalizeColorHex(input.value);if(!hex)return;input.value=hex;const picker=row.querySelector('.simpleColorPicker'),swatch=row.querySelector('.simpleColorSwatch');if(picker)picker.value=hex;if(swatch)swatch.style.background=hex;}
+function syncSimpleColorPicker(input){const row=input?.closest('.simpleColorRow');if(!row)return;const hex=normalizeColorHex(input.value)||'#999999';const txt=row.querySelector('.simpleColorHex'),swatch=row.querySelector('.simpleColorSwatch');if(txt)txt.value=hex;if(swatch)swatch.style.background=hex;}
+function collectSimpleColorRows(listId){const list=document.getElementById(listId);if(!list)return [];return [...list.querySelectorAll('.simpleColorRow')].map(row=>({row,name:String(row.querySelector('.simpleColorName')?.value||'').trim(),color:normalizeColorHex(row.querySelector('.simpleColorHex')?.value)||normalizeColorHex(row.querySelector('.simpleColorPicker')?.value)||'#999999',price:num(row.querySelector('.simpleColorRetail')?.value),wholesalePrice:num(row.querySelector('.simpleColorWholesale')?.value),originalIndex:Number(row.dataset.originalIndex)})).filter(x=>x.name);}
+function collectSimpleSizeRows(listId){const list=document.getElementById(listId);if(!list)return [];return [...list.querySelectorAll('.simpleSizeRow')].map(row=>({row,size:String(row.querySelector('.simpleSizeName')?.value||'').trim(),equivalence:String(row.querySelector('.simpleSizeEq')?.value||'').trim(),originalIndex:Number(row.dataset.originalIndex)})).filter(x=>x.size);}
+function validateSizeEditorRows(rows){if(!rows.length)return 'Informe pelo menos um tamanho.';const seen=new Set();for(const r of rows){const key=r.size.toLowerCase();if(seen.has(key))return `O tamanho ${r.size} está repetido.`;seen.add(key);if(!/^\d+[A-Za-z]?$/.test(r.size)&&!r.equivalence)return `Informe o equivalente do tamanho ${r.size}. Exemplo: ${r.size} = 36.`;}return '';}
+function sizeSpecFromEditor(r){return r.equivalence&&String(r.equivalence).trim()!==String(r.size).trim()?`${String(r.size).trim()} = ${String(r.equivalence).trim()}`:String(r.size).trim();}
+function ensureNewProductEditorRows(){if(document.getElementById('newColorRows')&&!document.querySelector('#newColorRows .simpleColorRow'))addSimpleColorRow('newColorRows');if(document.getElementById('newSizeRows')&&!document.querySelector('#newSizeRows .simpleSizeRow'))addSimpleSizeRow('newSizeRows');}
+
+async function saveProductSizes(id){
+ if(!adminUnlocked)return;
+ const p=products.find(x=>x.id===id),rows=collectSimpleSizeRows(`sizeRows${id}`),validation=validateSizeEditorRows(rows);
+ if(validation)return appNotice(validation,'Tamanhos','warning');
+ const oldSizes=[...(p.sizes||[])],oldStock=p.stock||{},newSizes=rows.map(sizeSpecFromEditor),newStock={};
+ const oldByLabel=new Map(oldSizes.map(spec=>[String(shortSize(spec)).trim().toLowerCase(),spec]));
+ p.variants.forEach(v=>{const previousRows=(v.centralRows&&typeof v.centralRows==='object')?v.centralRows:{},nextRows={};newSizes.forEach(spec=>{const label=String(shortSize(spec)).trim().toLowerCase(),oldSpec=oldByLabel.get(label);if(oldSpec&&Object.prototype.hasOwnProperty.call(previousRows,oldSpec))nextRows[spec]=previousRows[oldSpec];const oldKey=oldSpec?stockKey(v.name,oldSpec):null,newKey=stockKey(v.name,spec);if(oldKey&&Object.prototype.hasOwnProperty.call(oldStock,oldKey))newStock[newKey]=oldStock[oldKey]});v.centralRows=nextRows;});
+ p.sizes=newSizes;p.stock=newStock;
+ await commitAdminChange("Tamanhos deste modelo atualizados.");
+}
 async function saveGlobalWholesaleMin(){if(!adminUnlocked)return;let el=document.getElementById('globalWholesaleMin'),min=int(el?.value);products.forEach(p=>p.wholesaleMinQty=min);await commitAdminChange(min>0?`Atacado configurado a partir de ${min} peças no pedido total.`:'Atacado automático desativado.')}
-async function addProduct(){if(!adminUnlocked)return;let n=document.getElementById("newName").value.trim(),names=document.getElementById("newVars").value.split(",").map(x=>x.trim()).filter(Boolean);if(!n||!names.length)return alert("Informe o nome e pelo menos uma variante.");let img=await readImg(document.getElementById("newImg").files[0]);products.push(normalizeProduct({id:Date.now(),name:n,image:img,gallery:[],video:'',variants:names.map(name=>({name,image:"",gallery:[],video:'',color:inferColorHex(name),price:0,wholesalePrice:0})),sizes:[...defaultSizes],out:false,retailPrice:num(document.getElementById('newRetail').value),wholesalePrice:num(document.getElementById('newWholesale').value),wholesaleMinQty:getGlobalWholesaleMinQty(),discountPct:pct(document.getElementById('newDiscount').value),stock:{},createdAt:new Date().toISOString(),totalSales:0}));await commitAdminChange("Produto adicionado e sincronizado.")}
+async function addProduct(){
+ if(!adminUnlocked)return;
+ const n=document.getElementById("newName")?.value.trim()||'',colors=collectSimpleColorRows('newColorRows'),sizeRows=collectSimpleSizeRows('newSizeRows'),validation=validateSizeEditorRows(sizeRows);
+ if(!n)return appNotice('Informe o nome do produto.','Novo produto','warning');
+ if(!colors.length)return appNotice('Adicione pelo menos uma cor.','Novo produto','warning');
+ if(validation)return appNotice(validation,'Novo produto','warning');
+ const img=await readImg(document.getElementById("newImg")?.files?.[0]),sizes=sizeRows.map(sizeSpecFromEditor);
+ products.push(normalizeProduct({id:Date.now(),name:n,image:img,gallery:[],video:'',variants:colors.map(v=>({name:v.name,image:"",gallery:[],video:'',color:v.color,price:v.price,wholesalePrice:v.wholesalePrice,centralRows:{}})),sizes,out:false,retailPrice:num(document.getElementById('newRetail')?.value),wholesalePrice:num(document.getElementById('newWholesale')?.value),wholesaleMinQty:getGlobalWholesaleMinQty(),discountPct:pct(document.getElementById('newDiscount')?.value),stock:{},createdAt:new Date().toISOString(),totalSales:0}));
+ await commitAdminChange("Produto adicionado e sincronizado.");
+}
 async function saveProductMain(id){let p=products.find(x=>x.id===id),n=document.getElementById("pn"+id).value.trim();if(n)p.name=n;p.retailPrice=num(document.getElementById('pr'+id).value);p.wholesalePrice=num(document.getElementById('pw'+id).value);p.discountPct=pct(document.getElementById('pd'+id).value);await commitAdminChange("Dados e preços atualizados.")}
 async function setProductImage(id,input){let p=products.find(x=>x.id===id);p.image=await readImg(input.files[0]);await commitAdminChange("Imagem principal salva e sincronizada.")}
 let galleryState={productId:null,index:0};
@@ -4015,7 +4107,16 @@ async function setVariantMediaVideo(id,vi,input){const p=products.find(x=>String
 async function removeVariantMediaVideo(id,vi){const p=products.find(x=>String(x.id)===String(id)),v=p?.variants?.[vi];if(!v?.video)return;const ok=await appConfirm(`Remover o vídeo da cor ${v.name}?`,{title:'Remover vídeo',confirmText:'Remover',cancelText:'Cancelar',danger:true});if(!ok)return;v.video='';await commitAdminChange('Vídeo da cor removido.')}
 document.addEventListener('keydown',e=>{if(document.getElementById('galleryModal')?.classList.contains('hide'))return;if(e.key==='Escape')closeProductGallery();if(e.key==='ArrowLeft')galleryMove(-1);if(e.key==='ArrowRight')galleryMove(1)});
 async function setVariantImage(id,i,input){let p=products.find(x=>x.id===id);p.variants[i].image=await readImg(input.files[0]);await commitAdminChange("Imagem da variante salva e sincronizada.")}
-async function saveVariantsAndPrices(id){let p=products.find(x=>x.id===id),names=document.getElementById("ev"+id).value.split(",").map(x=>x.trim()).filter(Boolean),old=p.variants.map((v,i)=>({...v,color:normalizeColorHex(document.getElementById(`vct${id}_${i}`)?.value)||normalizeColorHex(document.getElementById(`vcl${id}_${i}`)?.value)||v.color||inferColorHex(v.name),price:num(document.getElementById(`vpr${id}_${i}`)?.value||v.price),wholesalePrice:num(document.getElementById(`vpw${id}_${i}`)?.value||v.wholesalePrice)}));let oldStock=p.stock||{};p.variants=names.map((n,i)=>{let e=old.find(v=>v.name===n)||old[i];return {name:n,image:e?.image||'',gallery:Array.isArray(e?.gallery)?e.gallery.slice(0,4):[],video:e?.video||'',color:normalizeColorHex(e?.color)||inferColorHex(n),price:num(e?.price),wholesalePrice:num(e?.wholesalePrice),centralRows:(e?.centralRows&&typeof e.centralRows==='object')?e.centralRows:{}}});p.stock={};p.variants.forEach(v=>p.sizes.forEach(s=>{let k=stockKey(v.name,s);if(oldStock[k]!==undefined)p.stock[k]=oldStock[k]}));await commitAdminChange("Variantes, cores e preços atualizados.")}
+async function saveVariantsAndPrices(id){
+ const p=products.find(x=>x.id===id),rows=collectSimpleColorRows(`colorRows${id}`);
+ if(!rows.length)return appNotice('Adicione pelo menos uma cor.','Cores','warning');
+ const duplicate=new Set(),seen=new Set();for(const r of rows){const k=r.name.toLowerCase();if(seen.has(k))duplicate.add(r.name);seen.add(k)}
+ if(duplicate.size)return appNotice(`Cor repetida: ${[...duplicate].join(', ')}.`,'Cores','warning');
+ const old=(p.variants||[]).map(v=>({...v})),oldStock=p.stock||{},nextStock={};
+ const next=rows.map(r=>{const oi=Number.isInteger(r.originalIndex)&&r.originalIndex>=0?r.originalIndex:-1,e=(oi>=0&&old[oi])?old[oi]:(old.find(v=>String(v.name).toLowerCase()===r.name.toLowerCase())||null),sourceName=e?.name||r.name;(p.sizes||[]).forEach(sz=>{const oldKey=stockKey(sourceName,sz),newKey=stockKey(r.name,sz);if(Object.prototype.hasOwnProperty.call(oldStock,oldKey))nextStock[newKey]=oldStock[oldKey]});return {name:r.name,image:e?.image||'',gallery:Array.isArray(e?.gallery)?e.gallery.slice(0,4):[],video:e?.video||'',color:r.color||inferColorHex(r.name),price:r.price,wholesalePrice:r.wholesalePrice,centralRows:(e?.centralRows&&typeof e.centralRows==='object')?e.centralRows:{}};});
+ p.variants=next;p.stock=nextStock;
+ await commitAdminChange("Cores e preços atualizados.");
+}
 async function saveStock(id){let p=products.find(x=>x.id===id),st={};p.variants.forEach((v,vi)=>p.sizes.forEach((s,si)=>{let el=document.getElementById(`st${id}_${vi}_${si}`),raw=el?.value?.trim();let qty=Math.max(0,int(raw||0));st[stockKey(v.name,s)]=qty;if(el)el.value=String(qty)}));p.stock=st;await commitAdminChange("Estoque atualizado.")}
 async function toggleOut(id){let p=products.find(x=>x.id===id);p.out=!p.out;await commitAdminChange(p.out?"Produto marcado como esgotado.":"Produto marcado como disponível.")}
 async function removeProduct(id){if(await appConfirm("Excluir este produto?",{title:"Excluir produto",confirmText:"Excluir",cancelText:"Cancelar",danger:true})){products=products.filter(x=>x.id!==id);await commitAdminChange("Produto excluído e catálogo sincronizado.")}}
@@ -4161,6 +4262,8 @@ setInterval(()=>{if(clientSession?.access_token&&!adminUnlocked)loadClientProfil
 window.addEventListener('focus',()=>{if(!adminUnlocked){loadCatalogFromCloud(false);if(clientSession?.access_token)loadClientProfile(true)}});
 
 document.addEventListener('click',function(ev){const b=ev.target.closest('#deleteSelectedOrdersBtn');if(!b)return;ev.preventDefault();ev.stopPropagation();deleteSelectedAdminOrders();});
+
+document.addEventListener('DOMContentLoaded',ensureNewProductEditorRows);
 </script>
 
 </body></html>
