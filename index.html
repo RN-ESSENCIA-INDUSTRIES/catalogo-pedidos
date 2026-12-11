@@ -616,6 +616,25 @@ body.catalog-dark-mode .simpleEditorHint,
 body.catalog-dark-mode .newProductEditorBlock>label{color:#d2d2d2!important}
 body.catalog-dark-mode .simpleAddBtn{background:#303030!important;color:#fff!important;border-color:#666!important}
 body.catalog-dark-mode .simpleRemoveBtn{background:#383838!important;color:#fff!important;border-color:#666!important}
+
+/* V12.12.8 · editor manual de SKU por cor + tamanho */
+.skuEditorGroups{display:grid;gap:10px;margin:10px 0}
+.skuEditorGroup{border:1px solid #e3ddd4;border-radius:14px;background:#fff;padding:11px;box-shadow:0 2px 8px rgba(70,38,24,.035)}
+.skuEditorGroupTitle{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:12px;color:#4e3a33}
+.skuEditorGroupTitle .colorSwatch{width:22px;height:22px;min-width:22px;border-radius:7px;border:1px solid rgba(0,0,0,.14)}
+.skuEditRow{display:grid;grid-template-columns:minmax(76px,.42fr) minmax(0,1fr) 58px;gap:7px;align-items:center;padding:7px 0;border-top:1px solid #f0eae4}
+.skuEditRow:first-of-type{border-top:0}
+.skuEditSize{font-size:11px;font-weight:850;color:#6c5b53;line-height:1.2}
+.skuEditRow input{width:100%;min-width:0;height:39px;border:1px solid #ded8cf;border-radius:10px;background:#fdfcfb;color:#302824;padding:8px 9px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;box-sizing:border-box}
+.skuAutoBtn{height:38px!important;min-width:58px!important;padding:0 8px!important;border-radius:10px!important;border:1px solid #d8c8bb!important;background:#fbf7f2!important;color:#6b4035!important;font-size:10px!important;font-weight:900!important}
+.skuEditorSub{display:block;margin-top:3px;font-size:8.5px;line-height:1.3;color:#8b7e77;overflow-wrap:anywhere}
+@media(max-width:520px){.skuEditorGroup{padding:9px}.skuEditRow{grid-template-columns:68px minmax(0,1fr) 52px;gap:5px}.skuEditRow input{height:37px;padding:7px;font-size:10px}.skuAutoBtn{min-width:52px!important;height:36px!important;font-size:9px!important}}
+body.catalog-dark-mode .skuEditorGroup{background:#242424!important;border-color:#4d4d4d!important;color:#fff!important}
+body.catalog-dark-mode .skuEditorGroupTitle,body.catalog-dark-mode .skuEditSize{color:#fff!important}
+body.catalog-dark-mode .skuEditRow{border-color:#424242!important}
+body.catalog-dark-mode .skuEditRow input{background:#333!important;color:#fff!important;border-color:#5a5a5a!important}
+body.catalog-dark-mode .skuEditorSub{color:#c8c8c8!important}
+body.catalog-dark-mode .skuAutoBtn{background:#383838!important;color:#fff!important;border-color:#666!important}
 </style>
 
 <style id="elody-home-luxury-v1">
@@ -2811,20 +2830,35 @@ async function saveCatalogCloud(){
  ]);
  const serverProducts=new Map((dbProducts||[]).map(x=>[String(x.id),x]));
  const serverVariants=new Map((dbVariants||[]).map(x=>[String(x.id),x]));
- // Numeração estável para os SKUs novos.
+ const variantKeyPart=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+ const variantNaturalKey=(productId,colorName,size)=>`${String(productId)}|${variantKeyPart(colorName)}|${variantKeyPart(shortSize(size))}`;
+ const skuKey=value=>String(value||'').trim().toUpperCase();
+ const serverVariantByNatural=new Map();
+ const serverVariantBySku=new Map();
+ for(const row of (dbVariants||[])){
+  const nk=variantNaturalKey(row.producto_id,row.color_nombre||row.color||'Variante',row.talla||'');
+  if(!serverVariantByNatural.has(nk))serverVariantByNatural.set(nk,row);
+  const sk=skuKey(row.sku);if(sk&&!serverVariantBySku.has(sk))serverVariantBySku.set(sk,row);
+ }
+ // Numeração estável para SKUs novos. Se o produto já possui SKU, sua numeração antiga tem prioridade.
  const sortedDbProducts=[...(dbProducts||[])].sort((a,b)=>{
   const ta=Date.parse(a.created_at||'')||0,tb=Date.parse(b.created_at||'')||0;
   if(ta!==tb)return ta-tb;
   return String(a.id||'').localeCompare(String(b.id||''));
  });
  const skuSequenceByProduct=new Map(sortedDbProducts.map((row,i)=>[String(row.id),i+1]));
+ const existingSkuSequenceByProduct=new Map();
+ for(const row of (dbVariants||[])){
+  const seq=skuSequenceFromExistingSku(row.sku);
+  if(seq&&!existingSkuSequenceByProduct.has(String(row.producto_id)))existingSkuSequenceByProduct.set(String(row.producto_id),seq);
+ }
  let maxSkuSequence=Math.max(0,...(dbVariants||[]).map(v=>skuSequenceFromExistingSku(v.sku)));
  let nextSkuSequence=Math.max(sortedDbProducts.length,maxSkuSequence)+1;
  const keptProductIds=new Set();
  for(let pi=0;pi<products.length;pi++){
   const p=products[pi]; const pid=p.centralId||centralUuid(); p.centralId=pid; keptProductIds.add(String(pid));
   const existingProduct=serverProducts.get(String(pid));
-  let productSkuSequence=skuSequenceByProduct.get(String(pid));
+  let productSkuSequence=existingSkuSequenceByProduct.get(String(pid))||skuSequenceByProduct.get(String(pid));
   if(!productSkuSequence){productSkuSequence=nextSkuSequence++;skuSequenceByProduct.set(String(pid),productSkuSequence)}
   const productControlled={nombre:p.name||'Produto',slug:`${centralSlug(p.name)}-${String(pid).slice(0,8)}`,activo:!p.out,precio_varejo:num(p.retailPrice),precio_atacado:num(p.wholesalePrice),minimo_atacado:int(p.wholesaleMinQty),descuento_pct:pct(p.discountPct)};
   if(existingProduct)await centralPatch('productos',pid,productControlled,token);
@@ -2834,18 +2868,57 @@ async function saveCatalogCloud(){
   for(let vi=0;vi<(p.variants||[]).length;vi++){
    const v=p.variants[vi]; v.centralRows=(v.centralRows&&typeof v.centralRows==='object')?v.centralRows:{};
    for(let si=0;si<(p.sizes||[]).length;si++){
-    const size=p.sizes[si],meta=v.centralRows[size]||{},existing=meta.id?serverVariants.get(String(meta.id)):null;
-    const vid=existing?.id||meta.id||centralUuid(); keptVariantIds.add(String(vid)); if(si===0)firstIds[vi]=vid;
+    const size=p.sizes[si];
+    let meta=v.centralRows[size]||{};
+    const naturalKey=variantNaturalKey(pid,v.name||'Variante',size);
+    let existing=meta.id?serverVariants.get(String(meta.id)):null;
+    if(!existing)existing=serverVariantByNatural.get(naturalKey)||null;
     const controlled={producto_id:pid,color:v.name||'Variante',color_nombre:v.name||'Variante',color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),talla:size,stock_fisico:(()=>{const raw=(p.stock||{})[stockKey(v.name,size)];return raw===undefined||raw===null||String(raw).trim()===''?0:Math.max(0,int(raw))})(),activo:!p.out,precio_varejo:num(v.price)>0?num(v.price):null,precio_atacado:num(v.wholesalePrice)>0?num(v.wholesalePrice):null};
-    if(existing)await centralPatch('variantes',vid,controlled,token);
-    else {
-      const savedSku=(meta.sku&&String(meta.sku).trim())?String(meta.sku).trim():'';
+    let vid=existing?.id||meta.id||centralUuid();
+
+    if(existing){
+      vid=existing.id;
+      const desiredSku=normalizeSkuInput(meta.sku||existing.sku||'');
+      if(!desiredSku)throw new Error(`A variante ${p.name} / ${v.name} / ${shortSize(size)} está sem SKU.`);
+      const skuOwner=serverVariantBySku.get(skuKey(desiredSku));
+      if(skuOwner&&String(skuOwner.id)!==String(vid))throw new Error(`Conflito de SKU: ${desiredSku} já pertence a outra variante.`);
+      const oldSku=normalizeSkuInput(existing.sku||'');
+      const patchData={...controlled};
+      if(desiredSku!==oldSku)patchData.sku=desiredSku;
+      await centralPatch('variantes',vid,patchData,token);
+      if(oldSku&&oldSku!==desiredSku&&String(serverVariantBySku.get(oldSku)?.id||'')===String(vid))serverVariantBySku.delete(oldSku);
+      const syncedExisting={...existing,...patchData,id:vid};
+      serverVariants.set(String(vid),syncedExisting);serverVariantByNatural.set(naturalKey,syncedExisting);serverVariantBySku.set(skuKey(desiredSku),syncedExisting);
+      meta={...meta,id:vid,sku:desiredSku,skuManual:meta.skuManual===true,bling_variant_id:existing.bling_variant_id??meta.bling_variant_id??null,ultima_sincronizacion:existing.ultima_sincronizacion??meta.ultima_sincronizacion??null,stock_reservado:int(existing.stock_reservado??meta.stock_reservado),total_ventas:int(existing.total_ventas??meta.total_ventas),visible_catalogo_visual:existing.visible_catalogo_visual!==false,activo:existing.activo!==false};
+    }else{
       const equivalence=productSizeEquivalence(p,size);
+      let savedSku=normalizeSkuInput(meta.sku||'');
       if(!savedSku&&!equivalence)throw new Error(`Defina a equivalência do tamanho ${shortSize(size)} no modelo ${p.name} antes de sincronizar. Exemplo: P = 36.`);
-      const autoSku=savedSku||buildVariantSku(p.name,v.name||'cor',productSkuSequence,size,equivalence);
-      await centralInsert('variantes',[{id:vid,...controlled,sku:autoSku,stock_reservado:int(meta.stock_reservado),total_ventas:int(meta.total_ventas),bling_variant_id:meta.bling_variant_id??null,ultima_sincronizacion:meta.ultima_sincronizacion??null,visible_catalogo_visual:meta.visible_catalogo_visual!==false}],token);
-      meta.sku=autoSku;
+      let autoSku=savedSku||buildVariantSkuForProduct(p,v.name||'cor',productSkuSequence,size,equivalence);
+      let owner=serverVariantBySku.get(skuKey(autoSku));
+      // Um SKU automático salvo localmente pode estar desatualizado. SKU manual nunca é substituído silenciosamente.
+      if(owner&&variantNaturalKey(owner.producto_id,owner.color_nombre||owner.color||'Variante',owner.talla||'')!==naturalKey&&savedSku){
+       if(meta.skuManual===true)throw new Error(`Conflito de SKU manual: ${autoSku} já pertence a outra variante.`);
+       savedSku='';
+       autoSku=buildVariantSkuForProduct(p,v.name||'cor',productSkuSequence,size,equivalence);
+       owner=serverVariantBySku.get(skuKey(autoSku));
+      }
+      // Recupera uma variante parcialmente sincronizada em tentativa anterior, evitando INSERT duplicado.
+      if(owner&&variantNaturalKey(owner.producto_id,owner.color_nombre||owner.color||'Variante',owner.talla||'')===naturalKey){
+       existing=owner;vid=owner.id;
+       await centralPatch('variantes',vid,controlled,token);
+       meta={...meta,id:vid,sku:owner.sku??autoSku,skuManual:meta.skuManual===true,bling_variant_id:owner.bling_variant_id??meta.bling_variant_id??null,ultima_sincronizacion:owner.ultima_sincronizacion??meta.ultima_sincronizacion??null,stock_reservado:int(owner.stock_reservado??meta.stock_reservado),total_ventas:int(owner.total_ventas??meta.total_ventas),visible_catalogo_visual:owner.visible_catalogo_visual!==false,activo:owner.activo!==false};
+      }else{
+       if(owner)throw new Error(`Conflito de SKU: ${autoSku} já pertence a outra variante. Atualize a página e tente sincronizar novamente.`);
+       const inserted={id:vid,...controlled,sku:autoSku,stock_reservado:int(meta.stock_reservado),total_ventas:int(meta.total_ventas),bling_variant_id:meta.bling_variant_id??null,ultima_sincronizacion:meta.ultima_sincronizacion??null,visible_catalogo_visual:meta.visible_catalogo_visual!==false};
+       await centralInsert('variantes',[inserted],token);
+       meta={...meta,id:vid,sku:autoSku,skuManual:meta.skuManual===true};
+       serverVariants.set(String(vid),inserted);
+       serverVariantByNatural.set(naturalKey,inserted);
+       serverVariantBySku.set(skuKey(autoSku),inserted);
+      }
     }
+    keptVariantIds.add(String(vid)); if(si===0)firstIds[vi]=vid;
     v.centralRows[size]={...meta,id:vid};
    }
   }
@@ -3036,6 +3109,15 @@ function render(){
       <button type="button" class="simpleAddBtn" onclick="addSimpleSizeRow('sizeRows${p.id}')">＋ Adicionar tamanho</button>
       <small class="simpleEditorHint">Cada modelo pode ter equivalências diferentes. Ex.: P + 36 neste modelo e P + 38 em outro.</small>
       <div class="row"><button class="secondary" onclick="saveProductSizes(${p.id})">Salvar tamanhos deste modelo</button></div>
+     </div>
+    </details>
+
+    <details class="adminAccordion skuAdminEditor">
+     <summary><b>SKUs das variantes</b><span class="adminAccordionArrow">›</span></summary>
+     <div class="adminAccordionBody">
+      <small class="simpleEditorHint">O sistema gera o SKU automaticamente. Se algum código não estiver correto, você pode editá-lo aqui. Cada combinação de cor + tamanho deve ter um SKU único.</small>
+      <div class="skuEditorGroups">${skuEditorHtml(p)}</div>
+      <div class="row"><button class="secondary" onclick="saveManualSkus(${p.id})">Salvar SKUs</button></div>
      </div>
     </details>
 
@@ -3411,10 +3493,35 @@ function productSizeEquivalence(product,size){
 function formatProductSequence(n){
  return String(Math.max(1,int(n)||1)).padStart(3,'0');
 }
-function buildVariantSku(productName,colorName,productSequence,size,equivalence=''){
+function skuColorCompact(value){
+ return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
+}
+function skuColorPartForProduct(product,colorName){
+ const target=skuColorCompact(colorName),base=skuPart4(colorName);
+ const names=[...new Set((product?.variants||[]).map(v=>String(v?.name||'').trim()).filter(Boolean))];
+ const group=names.filter(name=>skuPart4(name)===base);
+ if(group.length<=1)return base;
+ const alt=name=>{
+  const compact=skuColorCompact(name),words=compact.split(/\s+/).filter(Boolean),joined=words.join('');
+  if(words.length>=2)return `${words[0].slice(0,2)}${words[1].slice(0,2)}`.padEnd(4,'X').slice(0,4);
+  if(joined.length>=4)return `${joined.slice(0,3)}${joined.slice(-1)}`.slice(0,4);
+  return joined.padEnd(4,'X').slice(0,4);
+ };
+ const codes=group.map(name=>alt(name));
+ const targetIndex=group.findIndex(name=>skuColorCompact(name)===target);
+ const candidate=targetIndex>=0?codes[targetIndex]:alt(colorName);
+ if(codes.filter(code=>code===candidate).length===1)return candidate;
+ const sorted=[...group].sort((a,b)=>skuColorCompact(a).localeCompare(skuColorCompact(b)));
+ const idx=Math.max(0,sorted.findIndex(name=>skuColorCompact(name)===target));
+ return `${base.slice(0,3)}${String(idx+1).slice(-1)}`;
+}
+function buildVariantSku(productName,colorName,productSequence,size,equivalence='',colorCode=''){
  const sizePart=skuSizePart(size),eqPart=skuEquivalencePart(equivalence);
  const suffix=eqPart&&eqPart!==sizePart?`${sizePart}-${eqPart}`:sizePart;
- return `${skuPart4(productName)}-${skuPart4(colorName)}-${formatProductSequence(productSequence)}-${suffix}`;
+ return `${skuPart4(productName)}-${colorCode||skuPart4(colorName)}-${formatProductSequence(productSequence)}-${suffix}`;
+}
+function buildVariantSkuForProduct(product,colorName,productSequence,size,equivalence=''){
+ return buildVariantSku(product?.name||'Produto',colorName,productSequence,size,equivalence,skuColorPartForProduct(product,colorName));
 }
 function skuSequenceFromExistingSku(sku){
  const m=String(sku||'').match(/^[A-Z0-9]{1,4}-[A-Z0-9]{1,4}-(\d{3,})-.+$/i);
@@ -3609,7 +3716,7 @@ async function runCentralMigration(){
       color_nombre:v.name||'Variante',
       color_hex:normalizeColorHex(v.color)||inferColorHex(v.name),
       talla:size,
-      sku:(()=>{const equivalence=productSizeEquivalence(p,size);if(!equivalence)throw new Error(`Defina a equivalência do tamanho ${shortSize(size)} no modelo ${p.name} antes de migrar. Exemplo: P = 36.`);return buildVariantSku(p.name,v.name||'cor',pi+1,size,equivalence)})(),
+      sku:(()=>{const equivalence=productSizeEquivalence(p,size);if(!equivalence)throw new Error(`Defina a equivalência do tamanho ${shortSize(size)} no modelo ${p.name} antes de migrar. Exemplo: P = 36.`);return buildVariantSkuForProduct(p,v.name||'cor',pi+1,size,equivalence)})(),
       stock_fisico:qty,
       stock_reservado:0,
       total_ventas:0,
@@ -4053,6 +4160,51 @@ function collectSimpleSizeRows(listId){const list=document.getElementById(listId
 function validateSizeEditorRows(rows){if(!rows.length)return 'Informe pelo menos um tamanho.';const seen=new Set();for(const r of rows){const key=r.size.toLowerCase();if(seen.has(key))return `O tamanho ${r.size} está repetido.`;seen.add(key);if(!/^\d+[A-Za-z]?$/.test(r.size)&&!r.equivalence)return `Informe o equivalente do tamanho ${r.size}. Exemplo: ${r.size} = 36.`;}return '';}
 function sizeSpecFromEditor(r){return r.equivalence&&String(r.equivalence).trim()!==String(r.size).trim()?`${String(r.size).trim()} = ${String(r.equivalence).trim()}`:String(r.size).trim();}
 function ensureNewProductEditorRows(){if(document.getElementById('newColorRows')&&!document.querySelector('#newColorRows .simpleColorRow'))addSimpleColorRow('newColorRows');if(document.getElementById('newSizeRows')&&!document.querySelector('#newSizeRows .simpleSizeRow'))addSimpleSizeRow('newSizeRows');}
+
+function normalizeSkuInput(value){
+ return String(value||'')
+  .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toUpperCase().trim().replace(/\s+/g,'-')
+  .replace(/[^A-Z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^[.-]+|[.-]+$/g,'');
+}
+function productSkuSequencePreview(product){
+ for(const v of (product?.variants||[])){for(const size of (product?.sizes||[])){const seq=skuSequenceFromExistingSku(v?.centralRows?.[size]?.sku);if(seq)return seq;}}
+ let max=0;for(const p of (products||[])){for(const v of (p?.variants||[])){for(const size of (p?.sizes||[])){max=Math.max(max,skuSequenceFromExistingSku(v?.centralRows?.[size]?.sku));}}}
+ return max+1;
+}
+function suggestedSkuForCombination(product,variant,size){
+ const eq=productSizeEquivalence(product,size);if(!eq)return '';
+ return buildVariantSkuForProduct(product,variant?.name||'cor',productSkuSequencePreview(product),size,eq);
+}
+function skuEditorHtml(p){
+ return (p.variants||[]).map((v,vi)=>`<div class="skuEditorGroup"><div class="skuEditorGroupTitle"><span class="colorSwatch" style="background:${normalizeColorHex(v.color)||inferColorHex(v.name)}"></span><b>${esc(v.name)}</b></div>${(p.sizes||[]).map((size,si)=>{const meta=(v.centralRows&&v.centralRows[size])||{},current=String(meta.sku||''),eq=productSizeEquivalence(p,size),suggested=suggestedSkuForCombination(p,v,size),label=eq&&String(eq)!==String(shortSize(size))?`${shortSize(size)} / ${eq}`:shortSize(size);return `<div class="skuEditRow" data-vi="${vi}" data-si="${si}"><div class="skuEditSize">${esc(label)}</div><div><input class="manualSkuInput" value="${esc(current)}" data-original-sku="${esc(current)}" data-auto="0" placeholder="${esc(suggested||'Gerado ao sincronizar')}" oninput="this.dataset.auto='0'"><small class="skuEditorSub">${current?'SKU atual':(suggested?`Automático: ${esc(suggested)}`:'Defina a equivalência para gerar automaticamente')}</small></div><button type="button" class="skuAutoBtn" onclick="setSkuAuto(${p.id},${vi},${si},this)">Auto</button></div>`}).join('')}</div>`).join('');
+}
+function setSkuAuto(productId,vi,si,btn){
+ const p=products.find(x=>String(x.id)===String(productId)),v=p?.variants?.[vi],size=p?.sizes?.[si];if(!p||!v||!size)return;
+ const suggested=suggestedSkuForCombination(p,v,size);if(!suggested)return appNotice(`Defina primeiro a equivalência do tamanho ${shortSize(size)}.`,`SKU automático`,'warning');
+ const input=btn?.closest('.skuEditRow')?.querySelector('.manualSkuInput');if(input){input.value=suggested;input.dataset.auto='1';}
+}
+async function saveManualSkus(id){
+ if(!adminUnlocked)return;const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+ const rows=[...document.querySelectorAll(`.skuAdminEditor .skuEditRow`)];
+ const ownRows=rows.filter(r=>r.closest('.card')?.dataset?.productId===String(id));
+ if(!ownRows.length)return;
+ const used=new Map();
+ for(const op of products){if(String(op.id)===String(id))continue;for(const ov of (op.variants||[])){for(const os of (op.sizes||[])){const sku=normalizeSkuInput(ov?.centralRows?.[os]?.sku);if(sku)used.set(sku,`${op.name} / ${ov.name} / ${shortSize(os)}`);}}}
+ const changes=[];let linkedChange=false;
+ for(const row of ownRows){const vi=int(row.dataset.vi),si=int(row.dataset.si),v=p.variants?.[vi],size=p.sizes?.[si],input=row.querySelector('.manualSkuInput');if(!v||!size||!input)continue;
+  const meta=(v.centralRows&&typeof v.centralRows==='object'?(v.centralRows[size]||{}):{}),original=normalizeSkuInput(input.dataset.originalSku||meta.sku||''),value=normalizeSkuInput(input.value);
+  if(!value&&original)return appNotice(`O SKU de ${v.name} / ${shortSize(size)} já existe e não pode ficar vazio. Use “Auto” para gerar outro código.`,`SKU obrigatório`,'warning');
+  if(!value)continue;
+  if(used.has(value))return appNotice(`O SKU ${value} já está sendo usado em ${used.get(value)}. Cada variante precisa de um código único.`,`SKU duplicado`,'warning');
+  used.set(value,`${p.name} / ${v.name} / ${shortSize(size)}`);
+  if(value!==original){changes.push({v,size,meta,value,manual:input.dataset.auto!=='1'});if(meta.bling_variant_id)linkedChange=true;}
+ }
+ if(!changes.length)return toast('Nenhuma alteração de SKU.');
+ if(linkedChange){const ok=await appConfirm('Há variante vinculada ao Bling entre os SKUs alterados. Alterar o SKU pode exigir revisar essa vinculação no futuro. Deseja continuar?',{title:'Alterar SKU vinculado',confirmText:'Continuar',cancelText:'Cancelar',danger:true});if(!ok)return;}
+ for(const c of changes){c.v.centralRows=(c.v.centralRows&&typeof c.v.centralRows==='object')?c.v.centralRows:{};c.v.centralRows[c.size]={...c.meta,sku:c.value,skuManual:c.manual};}
+ await commitAdminChange('SKUs atualizados.');
+}
 
 async function saveProductSizes(id){
  if(!adminUnlocked)return;
