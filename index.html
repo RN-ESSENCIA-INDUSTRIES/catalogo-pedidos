@@ -2054,6 +2054,32 @@ body.catalog-dark-mode #syncStatus{color:#d8d8d8!important}
 .toast{z-index:20050!important}
 </style>
 
+<style id="v12131-fixed-cart">
+/* V12.13.1: fix the cart click and keep it in a consistent position. */
+#floatingCartBubble{position:fixed!important;inset:auto max(16px,env(safe-area-inset-right)) max(20px,calc(env(safe-area-inset-bottom) + 12px)) auto!important;touch-action:manipulation!important;cursor:pointer!important;z-index:1100!important}
+body.order-open #floatingCartBubble,
+body.modal-open #floatingCartBubble,
+body.products-edit-mode #floatingCartBubble,
+body:has(#accountDrawer:not(.hide)) #floatingCartBubble,
+body:has(#orderProcessing:not(.hide)) #floatingCartBubble,
+body:has(#galleryModal:not(.hide)) #floatingCartBubble,
+body:has(#modelSizeGuideModal:not(.hide)) #floatingCartBubble,
+body:has(#productDetailModal:not(.hide)) #floatingCartBubble,
+body:has(#centralMigrationModal:not(.hide)) #floatingCartBubble,
+body:has(#ownerSecurityModal:not(.hide)) #floatingCartBubble,
+body:has(#appModal:not(.hide)) #floatingCartBubble,
+body:has(#loginBox:not(.hide)) #floatingCartBubble,
+body:has(#deleteAuthBox:not(.hide)) #floatingCartBubble,
+body:has(#privatePanel:not(.hide)) #floatingCartBubble,
+body:has(#visualIdentityAdmin:not(.hide)) #floatingCartBubble,
+body:has(#ordersAdmin:not(.hide)) #floatingCartBubble,
+body:has(#clientsAdmin:not(.hide)) #floatingCartBubble,
+body:has(#visualMediaAdmin:not(.hide)) #floatingCartBubble,
+body:has(#admin:not(.hide)) #floatingCartBubble,
+body:has(#clientAuthPanel:not(.hide)) #floatingCartBubble,
+body:has(#catalogFilterModal:not(.hide)) #floatingCartBubble,
+body:has(#pedido:not(.hide)) #floatingCartBubble{display:none!important}
+</style>
 </head>
 <body class="">
 <header class="elodyMainHeader compactFashionHeader">
@@ -2078,7 +2104,7 @@ body.catalog-dark-mode #syncStatus{color:#d8d8d8!important}
  </div>
  
 </header>
-<button id="floatingCartBubble" class="floatingCartBubble" type="button" aria-label="Carrinho" title="Carrinho" data-drag-ready="1" style="inset: 72px auto auto 8px;">
+<button id="floatingCartBubble" class="floatingCartBubble" type="button" aria-label="Carrinho" title="Carrinho" onclick="showOrder()">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L20.5 8H7"></path><circle cx="10" cy="19" r="1.25"></circle><circle cx="18" cy="19" r="1.25"></circle></svg>
  <span id="floatingCartCount" class="floatingCartCount">1</span>
 </button>
@@ -4595,15 +4621,11 @@ resetInterfaceOnStartup();
 adminUnlocked=false;
 
 function initFloatingCart(){
- const btn=document.getElementById('floatingCartBubble');if(!btn||btn.dataset.dragReady==='1')return;btn.dataset.dragReady='1';
- const key='catalog_floating_cart_pos_v1284';let moved=false,drag=false,startX=0,startY=0,left0=0,top0=0;
- function clamp(left,top){const r=btn.getBoundingClientRect();return {left:Math.max(8,Math.min(left,innerWidth-r.width-8)),top:Math.max(72,Math.min(top,innerHeight-r.height-8))}}
- try{const p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Number.isFinite(p.left)&&Number.isFinite(p.top)){const c=clamp(p.left,p.top);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'}}catch(e){}
- btn.addEventListener('pointerdown',e=>{drag=true;moved=false;startX=e.clientX;startY=e.clientY;const r=btn.getBoundingClientRect();left0=r.left;top0=r.top;btn.setPointerCapture?.(e.pointerId)});
- btn.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>4||Math.abs(dy)>4)moved=true;const c=clamp(left0+dx,top0+dy);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'});
- function finishDrag(){if(!drag)return;drag=false;const r=btn.getBoundingClientRect();try{localStorage.setItem(key,JSON.stringify({left:r.left,top:r.top}))}catch(e){}if(!moved)showOrder()}
- btn.addEventListener('pointerup',finishDrag);btn.addEventListener('pointercancel',finishDrag);
- window.addEventListener('resize',()=>{const r=btn.getBoundingClientRect(),c=clamp(r.left,r.top);btn.style.left=c.left+'px';btn.style.top=c.top+'px';btn.style.right='auto';btn.style.bottom='auto'});
+ const btn=document.getElementById('floatingCartBubble');
+ if(!btn)return;
+ btn.removeAttribute('style');
+ btn.removeAttribute('data-drag-ready');
+ try{localStorage.removeItem('catalog_floating_cart_pos_v1284')}catch(e){}
 }
 
 
