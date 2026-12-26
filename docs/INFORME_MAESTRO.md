@@ -14,4 +14,13 @@
 - Tercera corrida (52000164063): 28/28 capturas; los cuatro escenarios llegaron a menú mediante recuperación diagnóstica, pero fallaron los clics reales de regreso del carrito (móvil y escritorio) y de guía de tallas (escritorio).
 - Ante autorización de corregir, se crea especificación 002. Se agrupa la guía con las opciones, se eleva el carrito encima de la cabecera y se ajusta contraste en modo oscuro.
 - Se neutralizan fragmentos HTML iniciales de la sesión exportada. La lógica JavaScript existente se conserva byte a byte. Esto no limpia el historial público ni la versión publicada.
-- Sin cambios reales en datos, inventario, pedidos, permisos, integraciones o main. Pendiente confirmación de CI y aprobación visual.
+- Sin cambios reales en datos, inventario, pedidos, permisos, integraciones o main. CI confirmada; aprobación formal de referencias y promoción pendientes.
+
+### Verificación del candidato
+- Commit de código: `ea29728c946c23379981d266aabd732981ec13fe`; workflow [52000895277](https://github.com/RN-ESSENCIA-INDUSTRIES/catalogo-pedidos/actions/runs/52000895277): jobs spec-kit y visual exitosos.
+- Evidencia: artefacto 17932622267; SHA-256 `0b74c274f02652008a02f0a57345cf7c2c508d48955592f3d0243bfcb80979c1`. Verificado informe: 4/4 escenarios (móvil y escritorio, claro y oscuro), 28/28 capturas, sin fallos de interacción ni errores JS registrados, 53 solicitudes externas bloqueadas.
+- Revisadas las hojas de contacto de los cuatro escenarios: guía, carrito, menú, detalle, colores, favoritos e inicio con datos ficticios. La guía se abre y el carrito permite volver en las cuatro combinaciones. No es una auditoría completa de todas las funciones del sitio.
+- La ejecución es de captura, todavía sin referencias visuales aprobadas. No se prueba el backend real, ni se activa el nuevo flujo de pedidos.
+- La corrección de privacidad corresponde solo al candidato; queda pendiente tratar el HTML publicado y el historial público sin divulgar los datos.
+- Pausa solicitada por el dueño. Próxima sesión: revisar las referencias y planificar central de pedidos y resolución de faltantes por unidad. Mantener main, SQL, Bling y datos reales intactos hasta autorizar.
+- El siguiente commit es documental únicamente (sin nueva CI); la evidencia corresponde al commit de código citado arriba.
