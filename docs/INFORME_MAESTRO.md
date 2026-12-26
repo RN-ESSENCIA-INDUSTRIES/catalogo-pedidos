@@ -9,3 +9,9 @@
 - Advertencia: el repositorio es público. No incluir datos personales, credenciales, inventario real, ni capturas de sesiones reales.
 - Antes de producción: inspeccionar resultados, aprobar referencias y autorizar promoción. No ejecutar SQL, no activar Bling ni cambiar permisos.
 - Próximo alcance comercial (no implementado): central de pedidos, permisos y resolución de faltantes por unidad. Debe tener su propia especificación y validación de reglas.
+
+## 2026-12-26 — Candidato de corrección visual
+- Tercera corrida (52000164063): 28/28 capturas; los cuatro escenarios llegaron a menú mediante recuperación diagnóstica, pero fallaron los clics reales de regreso del carrito (móvil y escritorio) y de guía de tallas (escritorio).
+- Ante autorización de corregir, se crea especificación 002. Se agrupa la guía con las opciones, se eleva el carrito encima de la cabecera y se ajusta contraste en modo oscuro.
+- Se neutralizan fragmentos HTML iniciales de la sesión exportada. La lógica JavaScript existente se conserva byte a byte. Esto no limpia el historial público ni la versión publicada.
+- Sin cambios reales en datos, inventario, pedidos, permisos, integraciones o main. Pendiente confirmación de CI y aprobación visual.

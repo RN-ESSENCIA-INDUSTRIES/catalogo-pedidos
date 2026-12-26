@@ -5,6 +5,7 @@ import re
 import sys
 import traceback
 from pathlib import Path
+from html.parser import HTMLParser
 from urllib.parse import quote, urlparse
 
 from PIL import Image, ImageChops
@@ -62,6 +63,37 @@ def capture(page, name):
     page.evaluate("document.fonts.ready")
     page.screenshot(path=str(OUT / "current" / name), animations="disabled",
                     caret="hide", style="#toast { visibility: hidden !important; }")
+
+
+def check_initial_profile(html):
+    class ProfileParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.tags = {}
+            self.texts = {}
+            self.current = None
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if a.get("id") in {"accountAvatarImg", "accountEditAvatarImg",
+                               "drawerClientName", "drawerClientDocument", "drawerClientRank",
+                               "drawerSessionLabel", "clientAccountBar"}:
+                self.tags[a["id"]] = a
+                self.current = a["id"]
+            else:
+                self.current = None
+        def handle_endtag(self, tag):
+            self.current = None
+        def handle_data(self, data):
+            if self.current:
+                self.texts[self.current] = data.strip()
+    parser = ProfileParser()
+    parser.feed(html.split("<script>\n\nlet appModalResolver", 1)[0])
+    assert "src" not in parser.tags["accountAvatarImg"]
+    assert "src" not in parser.tags["accountEditAvatarImg"]
+    assert parser.texts["drawerClientName"] == "Visitante"
+    assert parser.texts["drawerClientDocument"] == "Documento: —"
+    assert parser.texts["drawerClientRank"] == "Sem sessão"
+    assert parser.texts.get("clientAccountBar", "") == ""
 
 
 def scenario(browser, size, viewport, theme, html):
@@ -225,6 +257,7 @@ def main():
             browser = pw.chromium.launch()
             try:
                 html = (ROOT / "index.html").read_text(encoding="utf-8")
+                check_initial_profile(html)
                 for size, viewport in VIEWPORTS.items():
                     for theme in ("light", "dark"):
                         try:
