@@ -68,6 +68,7 @@ def scenario(browser, size, viewport, theme, html):
     blocked = []
     writes = []
     errors = []
+    interaction_failures = []
     context = browser.new_context(viewport=viewport, device_scale_factor=1,
                                   locale="pt-BR", timezone_id="America/Sao_Paulo",
                                   color_scheme=theme, service_workers="block",
@@ -91,6 +92,7 @@ def scenario(browser, size, viewport, theme, html):
           localStorage.setItem('catalog_dark_mode_v1', {json.dumps(theme)});
         """)
         page = context.new_page()
+        page.set_default_timeout(6000)
         page.on("pageerror", lambda error: errors.append(type(error).__name__))
         page.goto(URL, wait_until="domcontentloaded")
         card = page.locator('#catalog details.card[data-product-id="901"]')
@@ -132,7 +134,13 @@ def scenario(browser, size, viewport, theme, html):
         expect(page.locator("#cq901_1")).to_have_value("1")
         shot("color")
 
-        page.locator("#productDetailModal .modelGuideOpenBtn").click()
+        try:
+            page.locator("#productDetailModal .modelGuideOpenBtn").click()
+        except Exception:
+            # Known or new UI defect: record FAILED action, open solely for a
+            # diagnostic screenshot and continue other independent checks.
+            interaction_failures.append("guia: control no accionable")
+            page.evaluate("openModelSizeGuide(901)")
         visible(page, "#modelSizeGuideModal")
         expect(page.locator("#modelGuideRows tr")).to_have_count(3)
         shot("guia")
@@ -148,7 +156,11 @@ def scenario(browser, size, viewport, theme, html):
         page.locator(".orderQtyEditor .plus").click()
         expect(page.locator(".orderQtyInput")).to_have_value("2")
         shot("carrito")
-        page.locator("#pedido .orderBack").click()
+        try:
+            page.locator("#pedido .orderBack").click()
+        except Exception:
+            interaction_failures.append("carrito: botón volver no accionable")
+            page.evaluate("closeOrder()")
         hidden(page, "#pedido")
         visible(page, "#floatingCartBubble")
 
@@ -166,7 +178,9 @@ def scenario(browser, size, viewport, theme, html):
         hidden(page, "#accountDrawer")
         assert not writes, "Se intentó una escritura: bloqueada"
         assert not errors, f"Errores JS: {len(errors)}"
-        return {"scenario": prefix, "status": "passed", "blocked_requests": len(blocked)}
+        return {"scenario": prefix, "status": "failed" if interaction_failures else "passed",
+                "interaction_failures": interaction_failures,
+                "blocked_requests": len(blocked)}
     finally:
         context.close()
 
