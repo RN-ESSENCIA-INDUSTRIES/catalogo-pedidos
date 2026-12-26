@@ -1,0 +1,2 @@
+# Referencias visuales
+No existen referencias aprobadas todavía. Las 28 capturas candidatas se generarán con el workflow, en Chromium y Ubuntu 24.04, con datos ficticios. Solo después de una revisión humana se incorporarán los PNG junto con APPROVED.md (responsable, fecha, commit base y entorno). Sin aprobación no se presenta una ejecución de captura como comparación. La comparación falla si falta una imagen o si difiere más de 0,5 % de sus píxeles (umbral por canal 16/255).

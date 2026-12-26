@@ -1,0 +1,11 @@
+# Tareas
+- [x] T001 Identificar repositorio y blob base.
+- [x] T002 Preparar constitución, templates oficiales y estructura de especificaciones.
+- [x] T003 Añadir skill de proyecto y bootstrap oficial.
+- [x] T004 Preparar pruebas visuales aisladas y comparación.
+- [x] T005 Preparar workflow CI y reporte.
+- [ ] T006 Ejecutar bootstrap oficial y comprobar skills instaladas.
+- [ ] T007 Ejecutar Chromium y revisar capturas de los cuatro escenarios.
+- [ ] T008 Saneamiento separado de datos personales preexistentes antes de ampliar pruebas públicas.
+- [ ] T009 Aprobar referencias y activar comparación obligatoria para futuras regresiones.
+- [ ] T010 Revisar rama y autorizar promoción (ningún cambio de producción en esta tarea).

@@ -1,0 +1,237 @@
+"""Offline UI smoke tests, screenshots and explicit reference comparison."""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / ".visual-output"
+BASELINES = Path(__file__).with_name("baselines")
+URL = "http://catalogo.test/index.html"
+VIEWPORTS = {"mobile": {"width": 390, "height": 844},
+             "desktop": {"width": 1280, "height": 900}}
+SCENES = ("inicio", "favoritos", "detalle", "color", "guia", "carrito", "menu")
+EXPECTED = {f"{size}-{theme}-{scene}.png" for size in VIEWPORTS
+            for theme in ("light", "dark") for scene in SCENES}
+# Reference tolerance: pixel is different if any RGB channel changes by >16.
+MAX_DIFFERENCE = 0.005
+
+
+def image(color):
+    # Intentionally synthetic image, no external resources or customer data.
+    return "data:image/svg+xml," + quote(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420">'
+        f'<rect width="320" height="420" fill="#e6e1dc"/>'
+        f'<path d="M130 44 L150 70 170 70 190 44 206 126 186 164 245 373 75 373 134 164 114 126Z" fill="{color}"/>'
+        "</svg>"
+    )
+
+
+def fixture():
+    result = []
+    for pid, name, color in [(901, "Modelo Teste A", "#78334e"), (902, "Modelo Teste B", "#24668c")]:
+        sizes = ["P = 36", "M = 38", "G = 40"]
+        colors = [("Marsala", "#78334e"), ("Royal", "#24668c")]
+        variants = [{"name": n, "color": h, "image": image(h), "centralRows": {
+            size: {"id": f"test-{pid}-{n}-{i}", "stock_reservado": 0, "activo": True}
+            for i, size in enumerate(sizes)}} for n, h in colors]
+        result.append({"id": pid, "name": name, "image": image(color),
+                       "gallery": [image("#535353")], "variants": variants,
+                       "sizes": sizes, "retailPrice": 200, "wholesalePrice": 160,
+                       "wholesaleMinQty": 3, "stock": {f"{n}|||{s}": 4
+                       for n, _ in colors for s in sizes}})
+    return result
+
+
+def visible(page, selector):
+    expect(page.locator(selector)).to_be_visible()
+
+
+def hidden(page, selector):
+    expect(page.locator(selector)).to_be_hidden()
+
+
+def capture(page, name):
+    # Animations/transient toasts do not form part of approved references.
+    page.evaluate("document.fonts.ready")
+    page.screenshot(path=str(OUT / "current" / name), animations="disabled",
+                    caret="hide", mask=[page.locator("#toast")])
+
+
+def scenario(browser, size, viewport, theme, html):
+    blocked = []
+    writes = []
+    errors = []
+    context = browser.new_context(viewport=viewport, device_scale_factor=1,
+                                  locale="pt-BR", timezone_id="America/Sao_Paulo",
+                                  color_scheme=theme, service_workers="block",
+                                  reduced_motion="reduce")
+    try:
+        # No server, no environment variables or secrets. Every request is intercepted.
+        def route_handler(route):
+            req = route.request
+            if req.url == URL and req.method == "GET":
+                route.fulfill(status=200, content_type="text/html; charset=utf-8", body=html)
+            else:
+                # Record only counts/host, never URLs, headers, bodies or tokens.
+                blocked.append(urlparse(req.url).hostname or "other")
+                if req.method not in ("GET", "HEAD", "OPTIONS"):
+                    writes.append(req.method)
+                route.abort()
+        context.route("**/*", route_handler)
+        context.add_init_script(script=f"""
+          localStorage.clear();
+          localStorage.setItem('br_products_cache', JSON.stringify({json.dumps(fixture())}));
+          localStorage.setItem('catalog_dark_mode_v1', {json.dumps(theme)});
+        """)
+        page = context.new_page()
+        page.on("pageerror", lambda error: errors.append(type(error).__name__))
+        page.goto(URL, wait_until="domcontentloaded")
+        card = page.locator('#catalog details.card[data-product-id="901"]')
+        expect(card).to_be_visible()
+        expect(page.locator("#catalog details.card")).to_have_count(2)
+        expect(page.locator("#drawerClientName")).to_have_text("Visitante")
+        expect(page.locator("body")).to_have_class(
+            re.compile(r"\bcatalog-dark-mode\b") if theme == "dark" else
+            re.compile(r"^(?!.*\bcatalog-dark-mode\b).*$"))
+        visible(page, "#floatingCartBubble")
+        bubble = page.locator("#floatingCartBubble").bounding_box()
+        assert bubble and bubble["x"] + bubble["width"] <= viewport["width"] + 1
+        assert bubble["y"] + bubble["height"] <= viewport["height"] + 1
+        assert bubble["x"] > viewport["width"] * .65 and bubble["y"] > viewport["height"] * .65
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Desbordamiento horizontal"
+        prefix = f"{size}-{theme}"
+        shot = lambda scene: capture(page, f"{prefix}-{scene}.png")
+        shot("inicio")
+
+        card.locator(".compactFavoriteBtn").click()
+        expect(page.locator("#favoritesCount")).to_have_text("1")
+        page.locator("#favoritesHeaderBtn").click()
+        expect(page.locator("#catalog details.card")).to_have_count(1)
+        shot("favoritos")
+        page.locator("#favoritesHeaderBtn").click()
+        expect(page.locator("#catalog details.card")).to_have_count(2)
+
+        card.locator("summary").click(position={"x": 15, "y": 15})
+        visible(page, "#productDetailModal")
+        hidden(page, "#floatingCartBubble")
+        expect(page.locator("#productDetailTitle")).to_have_text("Modelo Teste A")
+        expect(page.locator("#productDetailStage img")).to_have_attribute("src", image("#78334e"))
+        shot("detalle")
+        royal = page.locator("#productDetailOptions .colorOption").filter(has_text="Royal")
+        expect(royal.locator(".colorSwatch")).to_have_css("background-color", "rgb(36, 102, 140)")
+        royal.locator(".colorName").click()
+        expect(page.locator("#productDetailStage img")).to_have_attribute("src", image("#24668c"))
+        royal.locator(".plus").click()
+        expect(page.locator("#cq901_1")).to_have_value("1")
+        shot("color")
+
+        page.locator("#productDetailModal .modelGuideOpenBtn").click()
+        visible(page, "#modelSizeGuideModal")
+        expect(page.locator("#modelGuideRows tr")).to_have_count(3)
+        shot("guia")
+        page.locator("#modelSizeGuideModal button[aria-label='Fechar']").click()
+        hidden(page, "#modelSizeGuideModal")
+        page.locator("#productDetailAddBtn").click()
+        hidden(page, "#productDetailModal")
+        expect(page.locator("#floatingCartCount")).to_have_text("1")
+        page.locator("#floatingCartBubble").click()
+        visible(page, "#pedido")
+        hidden(page, "#floatingCartBubble")
+        expect(page.locator(".orderQtyInput")).to_have_value("1")
+        page.locator(".orderQtyEditor .plus").click()
+        expect(page.locator(".orderQtyInput")).to_have_value("2")
+        shot("carrito")
+        page.locator("#pedido .orderBack").click()
+        hidden(page, "#pedido")
+        visible(page, "#floatingCartBubble")
+
+        page.get_by_role("button", name="Menu da conta").click()
+        visible(page, "#accountDrawer")
+        hidden(page, "#floatingCartBubble")
+        expect(page.locator("#drawerClientName")).to_have_text("Visitante")
+        expect(page.locator("#drawerAccountItem")).to_be_hidden()
+        panel = page.locator(".accountDrawerPanel").bounding_box()
+        assert panel and panel["x"] <= 5 and panel["width"] < viewport["width"], "Menú no lateral"
+        shot("menu")
+        page.locator("#darkModeRow").click()
+        expect(page.locator("#darkModeRow")).to_have_attribute("aria-checked", "false" if theme == "dark" else "true")
+        page.locator("#accountDrawer .accountDrawerClose").click()
+        hidden(page, "#accountDrawer")
+        assert not writes, "Se intentó una escritura: bloqueada"
+        assert not errors, f"Errores JS: {len(errors)}"
+        return {"scenario": prefix, "status": "passed", "blocked_requests": len(blocked)}
+    finally:
+        context.close()
+
+
+def compare():
+    result = []
+    if not (BASELINES / "APPROVED.md").is_file():
+        result.append({"file": "APPROVED.md", "status": "missing"})
+    for filename in sorted(EXPECTED):
+        expected, actual = BASELINES / filename, OUT / "current" / filename
+        if not expected.is_file() or not actual.is_file():
+            result.append({"file": filename, "status": "missing"})
+            continue
+        with Image.open(expected) as e, Image.open(actual) as a:
+            e, a = e.convert("RGB"), a.convert("RGB")
+            if e.size != a.size:
+                result.append({"file": filename, "status": "dimension_mismatch"})
+                continue
+            diff = ImageChops.difference(e, a)
+            maximum = ImageChops.lighter(ImageChops.lighter(diff.getchannel("R"), diff.getchannel("G")), diff.getchannel("B"))
+            changed = sum(maximum.histogram()[17:])
+            ratio = changed / (e.width * e.height)
+            status = "passed" if ratio <= MAX_DIFFERENCE else "different"
+            if status == "different":
+                diff.save(OUT / "diff" / filename)
+            result.append({"file": filename, "ratio": ratio, "status": status})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mode", required=True, choices=["capture", "compare"])
+    mode = parser.parse_args().mode
+    for dirname in ("current", "diff"):
+        directory = OUT / dirname
+        directory.mkdir(parents=True, exist_ok=True)
+        for filename in EXPECTED:
+            (directory / filename).unlink(missing_ok=True)
+    report = {"mode": mode, "approval_record_present": (BASELINES / "APPROVED.md").is_file(), "scenarios": [], "comparisons": []}
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                html = (ROOT / "index.html").read_text(encoding="utf-8")
+                for size, viewport in VIEWPORTS.items():
+                    for theme in ("light", "dark"):
+                        try:
+                            report["scenarios"].append(scenario(browser, size, viewport, theme, html))
+                        except Exception as error:
+                            # Avoid leaking DOM content or network headers into public logs.
+                            report["scenarios"].append({"scenario": f"{size}-{theme}", "status": "failed",
+                                                        "error_type": type(error).__name__})
+            finally:
+                browser.close()
+    except Exception as error:
+        report["startup_error"] = type(error).__name__
+    if mode == "compare":
+        report["comparisons"] = compare()
+    report["success"] = (len(report["scenarios"]) == 4 and
+                         all(s["status"] == "passed" for s in report["scenarios"]) and
+                         len(list((OUT / "current").glob("*.png"))) == len(EXPECTED) and
+                         (mode == "capture" or all(c["status"] == "passed" for c in report["comparisons"])))
+    (OUT / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+    return 0 if report["success"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

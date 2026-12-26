@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.visual-output/
+.spec-kit-generated/
+.env
+.env.*
+!.env.example
