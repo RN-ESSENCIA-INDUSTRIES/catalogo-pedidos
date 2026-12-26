@@ -24,3 +24,9 @@
 - La corrección de privacidad corresponde solo al candidato; queda pendiente tratar el HTML publicado y el historial público sin divulgar los datos.
 - Pausa solicitada por el dueño. Próxima sesión: revisar las referencias y planificar central de pedidos y resolución de faltantes por unidad. Mantener main, SQL, Bling y datos reales intactos hasta autorizar.
 - El siguiente commit es documental únicamente (sin nueva CI); la evidencia corresponde al commit de código citado arriba.
+
+## 2026-12-26 — Continuidad de desarrollo y seguimiento
+- Se establece un ciclo diario de trabajo en la rama de desarrollo, con una mejora acotada y verificada por sesión. Registrar especificación, alcance, evidencia, decisión y bloqueos.
+- Usar Spec Kit y las pruebas visuales existentes; no aprobar referencias automáticamente; validar las operaciones de base de datos exclusivamente en entornos aislados para cambios.
+- Se verificó la conexión a la base de datos y se realizó un diagnóstico inicial de solo lectura. Los hallazgos técnicos sensibles se mantienen fuera de este repositorio público; requieren revisión y pruebas antes de corregirse.
+- Los resultados se entregarán en la conversación del proyecto. No se modificó la base comercial, main, inventario, pagos, pedidos, integraciones ni el sitio publicado. Mantener la promoción y las modificaciones de producción fuera del ciclo automático.
