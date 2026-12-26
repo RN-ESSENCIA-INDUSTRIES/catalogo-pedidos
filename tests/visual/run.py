@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import sys
+import traceback
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
@@ -60,7 +61,7 @@ def capture(page, name):
     # Animations/transient toasts do not form part of approved references.
     page.evaluate("document.fonts.ready")
     page.screenshot(path=str(OUT / "current" / name), animations="disabled",
-                    caret="hide", mask=[page.locator("#toast")])
+                    caret="hide", style="#toast { visibility: hidden !important; }")
 
 
 def scenario(browser, size, viewport, theme, html):
@@ -117,7 +118,7 @@ def scenario(browser, size, viewport, theme, html):
         page.locator("#favoritesHeaderBtn").click()
         expect(page.locator("#catalog details.card")).to_have_count(2)
 
-        card.locator("summary").click(position={"x": 15, "y": 15})
+        card.locator(".compactProductName").click()
         visible(page, "#productDetailModal")
         hidden(page, "#floatingCartBubble")
         expect(page.locator("#productDetailTitle")).to_have_text("Modelo Teste A")
@@ -217,7 +218,8 @@ def main():
                         except Exception as error:
                             # Avoid leaking DOM content or network headers into public logs.
                             report["scenarios"].append({"scenario": f"{size}-{theme}", "status": "failed",
-                                                        "error_type": type(error).__name__})
+                                                        "error_type": type(error).__name__,
+                                                        "test_line": next((f.lineno for f in reversed(traceback.extract_tb(error.__traceback__)) if Path(f.filename).name == "run.py"), None)})
             finally:
                 browser.close()
     except Exception as error:
