@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { adminDemo } from "./admin-demo.mjs";
+import { currentVersionPlaceholder, updateNotice, updateBanner, orderNotice, updateStyles } from "./update-notice.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
@@ -21,7 +22,7 @@ function cut(text, start, end, replacement) {
   assert(a >= 0 && b > a, "Required source boundary not found");
   return text.slice(0, a) + replacement + text.slice(b);
 }
-const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'";
+const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'";
 let html = cut(source, '<div id="catalog">', '<section id="pedido"', '<div id="catalog"></div>\n\n');
 html = replaceOnce(html, /<div id="productDetailStage"[^>]*>[^\n]*<\/div>/, '<div id="productDetailStage" class="productDetailStage"></div>');
 html = replaceOnce(html, /<div id="productDetailThumbs"[^>]*>[^\n]*<\/div>/, '<div id="productDetailThumbs" class="productDetailThumbs"></div>');
@@ -39,6 +40,9 @@ html = cut(html, "  const t=await visualToken();", "  visualMediaRows=Array.isAr
 html = replaceOnce(html, /<title>[^<]*<\/title>/, '<title>Elody Essência | Catálogo — AMBIENTE TESTE</title>');
 html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><style>#testEnvironmentLabel{display:block;background:#8f0f25;color:white;font:700 8px/1.25 system-ui,sans-serif;text-align:center;padding:2px 5px;margin-top:3px;border-radius:3px;letter-spacing:.04em;white-space:nowrap} .catalog-dark-mode #testEnvironmentLabel{background:#fae5e5;color:#4d1020}.testAdminBadge{background:#8f0f25;color:#fff;font:700 10px/1.5 system-ui,sans-serif;padding:5px 10px;text-align:center;border-radius:4px;flex-basis:100%;min-width:0;white-space:normal}.adminWorkspaceHeader:has(.testAdminBadge){flex-wrap:wrap}.adminWorkspace :disabled,.appDialog :disabled{opacity:.72}</style></head>');
 html = replaceOnce(html, /(<div class="compactBrandSubRow">[^\n]*<\/div>)/, '$1\n<div id="testEnvironmentLabel" role="status">AMBIENTE TESTE · DADOS FICTÍCIOS</div>');
+html = replaceOnce(html, /(<header class="elodyMainHeader compactFashionHeader">)/, '$1\n'+updateBanner);
+html = replaceOnce(html, /(<section class="customerBox" style="box-shadow:none;margin-bottom:10px">)/, orderNotice+'\n$1');
+html = replaceOnce(html, /<\/style><\/head>/, updateStyles+'</style></head>');
 // Explicit fixture-only checkout. No collection of personal data.
 for (const id of ["customerName", "customerPhone", "customerNotes"]) {
   html = replaceOnce(html, new RegExp('(<(?:input|textarea) id="' + id + '"[^>]*)(>)'), '$1 readonly autocomplete="off"$2');
@@ -103,7 +107,7 @@ openPasswordResetFlow=testUnavailable;
 chooseAccountAvatar=testUnavailable;
 saveAccountAvatar=testUnavailable;
 `;
-html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+adminDemo+"\n"+m);
+html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+adminDemo+"\n"+m+"\n"+updateNotice);
 // Replace example email placeholders with reserved .invalid values.
 html=html.replace(/placeholder="[^"]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/g,'placeholder="teste@example.invalid"');
 // No outbound URI, credential-like values or original data rows may survive.
@@ -116,11 +120,15 @@ assert(!/<(?:iframe|object|embed|form)\b/i.test(html),"Unexpected form or embed"
 assert(html.includes('AMBIENTE TESTE') && html.includes('id="catalog"></div>'));
 const destination = process.argv[2] ? resolve(process.argv[2]) : resolve(root,"pages-test");
 mkdirSync(destination,{recursive:true});
-const allowOld = new Set(["index.html","_headers","catalog.js","style.css"]);
+const allowOld = new Set(["index.html","_headers","version.json","catalog.js","style.css"]);
 const entries = readdirSync(destination,{withFileTypes:true});
 assert(entries.every(e=>e.isFile()&&allowOld.has(e.name)),"Unexpected file in publish directory");
 for(const old of ["catalog.js","style.css"])if(entries.some(e=>e.name===old))unlinkSync(resolve(destination,old));
+// Fingerprint the HTML, including the notice code and security policy, before substituting this marker.
+const version=createHash("sha256").update(html).digest("hex");
+html=replaceOnce(html,new RegExp(currentVersionPlaceholder),version);
 writeFileSync(resolve(destination,"index.html"),html);
-writeFileSync(resolve(destination,"_headers"),`/*\n  Content-Security-Policy: ${csp}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Robots-Tag: noindex, nofollow\n`);
-assert.deepEqual(readdirSync(destination).sort(),["_headers","index.html"]);
-console.log("Verified clone derived from reviewed catalog; isolated fixture; two publishable files.");
+writeFileSync(resolve(destination,"version.json"),JSON.stringify({version})+"\n");
+writeFileSync(resolve(destination,"_headers"),`/*\n  Content-Security-Policy: ${csp}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Robots-Tag: noindex, nofollow\n/version.json\n  Cache-Control: no-store\n`);
+assert.deepEqual(readdirSync(destination).sort(),["_headers","index.html","version.json"]);
+console.log("Verified clone derived from reviewed catalog; isolated fixture; three publishable files.");

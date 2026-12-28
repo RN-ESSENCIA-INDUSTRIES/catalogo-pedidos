@@ -88,6 +88,67 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                 assert not page.evaluate("adminUnlocked")
                 ctx.close()
                 admin_reports.append({"viewport":size,"theme":theme,"panels":6,"external_requests":0,"status":"passed"})
+        update_reports=[]
+        active_version=json.loads((path/"version.json").read_text())["version"]
+        next_version=("1" if active_version[0]!="1" else "2")+active_version[1:]
+        for size,viewport in visual.VIEWPORTS.items():
+            for theme in ("light","dark"):
+                ctx=browser.new_context(viewport=viewport,color_scheme=theme,service_workers="block")
+                violations=[]; errors=[]; visits=[]; marker_requests=[]
+                marker={"version":active_version}
+                def update_route(r):
+                    if r.request.url==visual.URL:
+                        visits.append(r.request.method)
+                        current=html if len(visits)==1 else html.replace(active_version,next_version)
+                        r.fulfill(status=200,content_type="text/html",body=current)
+                    elif r.request.url=="http://catalogo.test/version.json" and r.request.method=="GET":
+                        marker_requests.append(r.request.url)
+                        r.fulfill(status=200,json=marker,headers={"cache-control":"no-store"})
+                    else:
+                        violations.append(r.request.url)
+                        r.abort()
+                ctx.route("**/*",update_route)
+                page=ctx.new_page()
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                page.goto(visual.URL)
+                banner=page.locator("#testUpdateBanner")
+                button=page.locator("#testUpdateRefresh")
+                def check_marker():
+                    with page.expect_response("**/version.json") as response:
+                        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+                    assert response.value.ok
+                check_marker()
+                expect(banner).to_be_hidden()
+                marker["version"]="invalid"
+                check_marker()
+                expect(banner).to_be_hidden()
+                card=page.locator('#catalog details.card[data-product-id="901"]')
+                card.locator(".compactProductName").click()
+                page.locator("#productDetailOptions .colorOption").first.locator(".plus").click()
+                page.locator("#productDetailAddBtn").click()
+                marker["version"]=next_version
+                check_marker()
+                expect(banner).to_be_visible()
+                expect(button).to_be_disabled()
+                assert banner.evaluate("el => el.getBoundingClientRect().top < 30 && el.scrollWidth <= el.clientWidth + 2")
+                page.locator("#floatingCartBubble").click()
+                expect(page.locator("#testOrderUpdateNotice")).to_be_visible()
+                page.get_by_role("button",name="SIMULAR PEDIDO TESTE").click()
+                expect(page.locator("#appModalMessage")).to_contain_text("Pedido simulado localmente")
+                expect(button).to_be_disabled()
+                assert len(visits)==1
+                page.locator("#appModalOk").click()
+                expect(button).to_be_enabled()
+                with page.expect_navigation():
+                    button.click()
+                expect(banner).to_be_hidden()
+                check_marker()
+                expect(banner).to_be_hidden()
+                assert len(visits)==2 and len(marker_requests)==4
+                assert not errors,errors
+                assert not violations,violations
+                ctx.close()
+                update_reports.append({"viewport":size,"theme":theme,"status":"passed"})
         # Fresh browser context: no injected fixture or prior stored data.
         ctx=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
         external=[]
@@ -117,4 +178,4 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         assert not external,external
         ctx.close()
         browser.close()
-print(json.dumps({"visual":reports,"admin":admin_reports,"captures":52,"isolated_checkout":"passed","external_requests":0},ensure_ascii=False))
+print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":52,"isolated_checkout":"passed","external_requests":0},ensure_ascii=False))
