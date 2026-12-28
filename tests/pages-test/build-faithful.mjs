@@ -57,19 +57,39 @@ html = cut(html, "let products=(JSON.parse(localStorage.getItem", "let order=JSO
 html = cut(html, "async function sendWhatsApp(){", "async function copyOrder", `async function sendWhatsApp(){
  if(!order.length)return appNotice('O pedido está vazio.','Pedido TESTE','warning');
  let payload;try{payload=checkoutPayload()}catch(e){return appNotice(String(e.message||e),'Pedido TESTE','warning')}
- const signature=JSON.stringify(payload.p_items);
  if(testReservations.has(orderDraftId))return appNotice('Este pedido TESTE já foi simulado. Nenhuma reserva adicional.','AMBIENTE TESTE','info');
- const changes=[];
- for(const row of payload.p_items){
+ const requested=new Map(),items=[];
+ for(const [index,row] of payload.p_items.entries()){
    let match=null;
-   for(const p of products)for(const v of p.variants)for(const size of p.sizes){
-      if(v.centralRows?.[size]?.id===row.variante_id)match={p,v,size};
+   for(const product of products)for(const variant of product.variants)for(const size of product.sizes){
+     if(variant.centralRows?.[size]?.id===row.variante_id)match={product,variant,size};
    }
-   if(!match||currentStock(match.p,match.v.name,match.size)<row.cantidad)return appNotice('Estoque TESTE insuficiente.','Pedido TESTE','warning');
-   changes.push({...match,qty:row.cantidad});
+   if(!match)return appNotice('Variante TESTE indisponível. Atualize o item.','Pedido TESTE','warning');
+   const quantity=(requested.get(row.variante_id)?.quantity||0)+row.cantidad;
+   requested.set(row.variante_id,{...match,quantity});
+   items.push({
+     product_name:match.product.name,variant:match.variant.name,size:match.size,
+     qty:row.cantidad,line_total:lineInfo(order[index]).total
+   });
  }
- testReservations.set(orderDraftId,signature);
- for(const {p,v,size,qty} of changes){const k=stockKey(v.name,size);p.stock[k]=Math.max(0,Number(p.stock[k])-qty)}
+ const shortages=[];
+ for(const {product,variant,size,quantity} of requested.values()){
+   const available=currentStock(product,variant.name,size);
+   if(quantity>available)shortages.push(product.name+' / '+variant.name+' / '+size+
+     ' — solicitado: '+quantity+' · disponível: '+available);
+ }
+ if(shortages.length)return appNotice('Estoque TESTE insuficiente: '+shortages.join(' | '),'Pedido TESTE','warning');
+ const {units,total}=orderSummary();
+ const number='SIM-'+String(testReservations.size+1).padStart(3,'0');
+ const simulatedOrder={
+   id:'test-order-'+number,numero:number,source:'central',status:'reserved',
+   customer_name:'CLIENTE TESTE',created_at:new Date().toISOString(),units,total,items
+ };
+ for(const {variant,size,quantity} of requested.values()){
+   const row=variant.centralRows[size];
+   row.stock_reservado=int(row.stock_reservado)+quantity;
+ }
+ testReservations.set(orderDraftId,simulatedOrder);
  order=[];orderDraftId=newOrderId();cacheProducts();render();saveOrder();closeOrder();
  return appNotice('Pedido simulado localmente. Nenhum WhatsApp, pagamento ou estoque comercial foi acionado.','AMBIENTE TESTE','success');
 }

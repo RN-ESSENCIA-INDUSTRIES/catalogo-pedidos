@@ -12,7 +12,10 @@ const testAdminClients={clients:[
  {user_id:'test-client-001',full_name:'CLIENTE TESTE 01',email:'cliente01@example.invalid',is_vip:true,wholesale_no_min:false,created_at:'2026-01-01',orders_count:1,units_total:2,spent_total:426,custom_prices:{}},
  {user_id:'test-client-002',full_name:'CLIENTE TESTE 02',email:'cliente02@example.invalid',is_vip:false,wholesale_no_min:false,created_at:'2026-01-01',orders_count:1,units_total:1,spent_total:213,custom_prices:{}}
 ]};
-almamackRpc=async function(name){if(adminUnlocked&&name==='catalog_v13_admin_orders')return structuredClone(testAdminOrders);throw new Error('Operação indisponível no TESTE')};
+almamackRpc=async function(name){
+ if(!adminUnlocked||name!=='catalog_v13_admin_orders')throw new Error('Operação indisponível no TESTE');
+ return structuredClone({...testAdminOrders,orders:[...testReservations.values(),...testAdminOrders.orders]});
+};
 api=async function(path){if(adminUnlocked&&path==='rpc/almamack_admin_list_clients')return structuredClone(testAdminClients);throw new Error('Operação indisponível no TESTE')};
 // Preview permission for the visual identity screen only; no role or authentication claims.
 canEditVisualIdentity=()=>adminUnlocked;

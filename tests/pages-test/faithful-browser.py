@@ -165,17 +165,70 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         expect(card).to_be_visible()
         card.locator(".compactProductName").click()
         page.locator("#productDetailOptions .colorOption").first.locator(".plus").click()
+        page.locator("#productDetailOptions .colorOption").nth(1).locator(".plus").click()
         page.locator("#productDetailAddBtn").click()
         page.locator("#floatingCartBubble").click()
         expect(page.locator("#customerName")).to_have_attribute("readonly","")
         expect(page.locator("#customerName")).to_have_value("CLIENTE TESTE")
-        page.get_by_role("button",name="SIMULAR PEDIDO TESTE").click()
+        # Duplicate demand and stale reservations are injected only in the isolated fixture.
+        submit=page.get_by_role("button",name="SIMULAR PEDIDO TESTE")
+        snapshot=page.evaluate("""() => {
+            const p=products.find(p=>p.id===901);
+            return {units:orderSummary().units,total:orderSummary().total,
+                physical:structuredClone(p.stock),stock:order.map(o=>currentStock(p,o.variant,o.size)),
+                lines:structuredClone(order)}
+        }""")
+        assert snapshot["units"]==2 and snapshot["stock"]==[4,4]
+        page.evaluate("order.push({...order[0],qty:4})")
+        submit.click()
+        expect(page.locator("#appModalMessage")).to_contain_text("solicitado: 5 · disponível: 4")
+        assert page.evaluate("testReservations.size")==0
+        assert page.evaluate("order.length")==3
+        page.locator("#appModalOk").click()
+        page.evaluate("order.pop()")
+        page.evaluate("""() => {
+            const p=products.find(p=>p.id===901),o=order[1];
+            p.variants.find(v=>v.name===o.variant).centralRows[o.size].stock_reservado=4;
+        }""")
+        submit.click()
+        expect(page.locator("#appModalMessage")).to_contain_text(snapshot["lines"][1]["variant"])
+        expect(page.locator("#appModalMessage")).to_contain_text(snapshot["lines"][1]["size"])
+        expect(page.locator("#appModalMessage")).to_contain_text("solicitado: 1 · disponível: 0")
+        assert page.evaluate("testReservations.size")==0
+        assert page.evaluate("order.length")==2
+        assert page.evaluate("currentStock(products.find(p=>p.id===901),order[0].variant,order[0].size)")==4
+        page.locator("#appModalOk").click()
+        page.evaluate("""() => {
+            const p=products.find(p=>p.id===901),o=order[1];
+            p.variants.find(v=>v.name===o.variant).centralRows[o.size].stock_reservado=0;
+        }""")
+        submit.click()
         expect(page.locator("#appModalTitle")).to_have_text("AMBIENTE TESTE")
         expect(page.locator("#appModalMessage")).to_contain_text("Pedido simulado localmente")
+        record=page.evaluate("[...testReservations.values()][0]")
+        assert record["units"]==2 and record["total"]==snapshot["total"]
+        assert sum(line["line_total"] for line in record["items"])==record["total"]
+        assert [(line["variant"],line["size"],line["qty"]) for line in record["items"]]==[(o["variant"],o["size"],o["qty"]) for o in snapshot["lines"]]
+        assert page.evaluate("products.find(p=>p.id===901).stock")==snapshot["physical"]
+        assert page.evaluate("""() => [...testReservations.values()][0].items.map(i=>currentStock(products.find(p=>p.id===901),i.variant,i.size))""")==[3,3]
+        page.locator("#appModalOk").click()
+        expect(page.locator("#floatingCartCount")).to_have_text("0")
+        page.get_by_role("button",name="Menu da conta").click()
+        page.get_by_role("button",name="Acesso administrativo TESTE").click()
+        page.locator("#privatePanel").get_by_role("button",name="Pedidos / faturamento").click()
+        new_order=page.locator("#adminOrdersList .orderHistory").filter(has_text="SIM-001")
+        expect(new_order).to_contain_text("RESERVADO")
+        expect(new_order).to_contain_text("2 peças")
+        new_order.get_by_text("Ver itens").click()
+        for line in record["items"]:
+            expect(new_order).to_contain_text(line["variant"]+" — "+line["size"])
+        expect(page.locator("#orderStats .stat").first).to_contain_text("1")
+        assert page.evaluate("window.__adminOrdersCache.filter(o=>o.status==='paid').length")==1
         page.reload()
         expect(page.locator("#floatingCartCount")).to_have_text("0")
+        assert page.evaluate("testReservations.size")==0
         assert page.evaluate("window.localStorage.length")==0
         assert not external,external
         ctx.close()
         browser.close()
-print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":52,"isolated_checkout":"passed","external_requests":0},ensure_ascii=False))
+print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":52,"isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
