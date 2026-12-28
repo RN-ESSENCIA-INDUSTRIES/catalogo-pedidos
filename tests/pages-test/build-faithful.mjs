@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { adminDemo } from "./admin-demo.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync } from "node:fs";
 import { resolve } from "node:path";
@@ -30,8 +31,13 @@ html = replaceOnce(html, /<span id="headerCartCount"[^>]*>[^<]*<\/span>/, '<span
 html = replaceOnce(html, /<span id="floatingCartCount"[^>]*>[^<]*<\/span>/, '<span id="floatingCartCount" class="floatingCartCount">0</span>');
 html = replaceOnce(html, /<span id="count">[^<]*<\/span>/, '<span id="count">0</span>');
 html = replaceOnce(html, /<span id="bottomTotal">[^<]*<\/span>/, '<span id="bottomTotal">R$ 0,00</span>');
+html = replaceOnce(html, /<b>Acesso administrativo<\/b><small>Owner, Administrador Total ou funcionário autorizado<\/small>/, '<b>Acesso administrativo TESTE</b><small>Demonstração com dados fictícios · sem senha</small>');
+// Reuse the original media rendering with strictly local fixture images.
+html = cut(html, "  const t=await visualToken();", "  visualMediaRows=Array.isArray(rows)", `  const product=products.find(p=>String(p.id)===String(pid));
+  const rows=product?[{id:'test-media-'+product.id,tipo:'imagem',url:product.image,es_portada:true}]:[];
+`);
 html = replaceOnce(html, /<title>[^<]*<\/title>/, '<title>Elody Essência | Catálogo — AMBIENTE TESTE</title>');
-html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><style>#testEnvironmentLabel{display:block;background:#8f0f25;color:white;font:700 8px/1.25 system-ui,sans-serif;text-align:center;padding:2px 5px;margin-top:3px;border-radius:3px;letter-spacing:.04em;white-space:nowrap} .catalog-dark-mode #testEnvironmentLabel{background:#fae5e5;color:#4d1020}</style></head>');
+html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><style>#testEnvironmentLabel{display:block;background:#8f0f25;color:white;font:700 8px/1.25 system-ui,sans-serif;text-align:center;padding:2px 5px;margin-top:3px;border-radius:3px;letter-spacing:.04em;white-space:nowrap} .catalog-dark-mode #testEnvironmentLabel{background:#fae5e5;color:#4d1020}.testAdminBadge{background:#8f0f25;color:#fff;font:700 10px/1.5 system-ui,sans-serif;padding:5px 10px;text-align:center;border-radius:4px;flex-basis:100%;min-width:0;white-space:normal}.adminWorkspaceHeader:has(.testAdminBadge){flex-wrap:wrap}.adminWorkspace :disabled,.appDialog :disabled{opacity:.72}</style></head>');
 html = replaceOnce(html, /(<div class="compactBrandSubRow">[^\n]*<\/div>)/, '$1\n<div id="testEnvironmentLabel" role="status">AMBIENTE TESTE · DADOS FICTÍCIOS</div>');
 // Explicit fixture-only checkout. No collection of personal data.
 for (const id of ["customerName", "customerPhone", "customerNotes"]) {
@@ -89,8 +95,6 @@ loadCatalogFromCloud=async function(){setSyncStatus('AMBIENTE TESTE — dados fi
 captureAuthRedirectSession=async function(){return false;};
 restoreClientAccount=async function(){renderClientAccountBar();};
 openClientAccount=testUnavailable;
-openPrivateArea=testUnavailable;
-openAdminFromDrawer=testUnavailable;
 loginAdmin=testUnavailable;
 confirmOrdersAccess=testUnavailable;
 connectCentralAdmin=testUnavailable;
@@ -99,7 +103,7 @@ openPasswordResetFlow=testUnavailable;
 chooseAccountAvatar=testUnavailable;
 saveAccountAvatar=testUnavailable;
 `;
-html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+m);
+html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+adminDemo+"\n"+m);
 // Replace example email placeholders with reserved .invalid values.
 html=html.replace(/placeholder="[^"]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/g,'placeholder="teste@example.invalid"');
 // No outbound URI, credential-like values or original data rows may survive.
