@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Elody Essência | Catálogo TESTE</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./catalog.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><strong>Elody Essência</strong><span class="badge">AMBIENTE TESTE</span></div>
+    <div class="actions">
+      <button id="theme" type="button" aria-pressed="false">Modo escuro</button>
+      <button id="open-cart" type="button">Carrinho (0)</button>
+    </div>
+  </header>
+  <main>
+    <h1>Catálogo de vestidos</h1>
+    <p>Modelos, preços e estoque fictícios para testar a seleção e o carrinho.</p>
+    <label class="search">Buscar modelo <input id="search" type="search" autocomplete="off"></label>
+    <section id="catalog" class="grid" aria-label="Modelos de teste"></section>
+    <p id="empty" hidden>Nenhum modelo encontrado.</p>
+  </main>
+  <dialog id="product" aria-labelledby="product-title">
+    <div class="dialog-title">
+      <h2 id="product-title"></h2>
+      <button id="close-product" type="button">Voltar ao catálogo</button>
+    </div>
+    <div class="product-grid">
+      <div id="product-art" class="art" aria-hidden="true"><div class="dress"></div></div>
+      <div class="options">
+        <label>Cor <select id="color"></select></label>
+        <label>Tamanho <select id="size"></select></label>
+        <details>
+          <summary>Guia de tamanhos</summary>
+          <p>Referência fictícia para o teste: P = 36, M = 38 e G = 40.</p>
+        </details>
+        <p id="availability" role="status"></p>
+        <button id="add" class="primary" type="button">Adicionar ao carrinho</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="dialog-title">
+      <h2 id="cart-title">Carrinho de teste</h2>
+      <button id="close-cart" type="button">Voltar ao catálogo</button>
+    </div>
+    <div id="lines"></div>
+    <p id="total" role="status"></p>
+    <p>Os itens são descartados quando a página é recarregada.</p>
+  </dialog>
+</body>
+</html>

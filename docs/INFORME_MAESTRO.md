@@ -30,3 +30,13 @@
 - Usar Spec Kit y las pruebas visuales existentes; no aprobar referencias automáticamente; validar las operaciones de base de datos exclusivamente en entornos aislados para cambios.
 - Se verificó la conexión a la base de datos y se realizó un diagnóstico inicial de solo lectura. Los hallazgos técnicos sensibles se mantienen fuera de este repositorio público; requieren revisión y pruebas antes de corregirse.
 - Los resultados se entregarán en la conversación del proyecto. No se modificó la base comercial, main, inventario, pagos, pedidos, integraciones ni el sitio publicado. Mantener la promoción y las modificaciones de producción fuera del ciclo automático.
+
+## 2026-12-27 — Catálogo TEST para Cloudflare Pages
+
+- Rama local `test/cloudflare-pages` basada en la cabeza remota verificada `35ce7d549e831153d5a474161a1aa476c5f665cb`. La especificación 003 sigue en su rama local independiente.
+- Demo independiente con modelos, stock y precios inventados, rótulo AMBIENTE TESTE y carrito en memoria. Se aplican los comportamientos de guía accesible desde el detalle y retorno del carrito en ambos temas. Se usa una interfaz de prueba independiente del HTML comercial.
+- Archivos publicables exclusivamente en `pages-test/`: `index.html`, `style.css`, `catalog.js` y `_headers`. El navegador bloquea conexiones de la aplicación y envíos de formularios mediante CSP; la cabecera de no indexación no restringe el acceso público de Pages.
+- Chromium 147: 4/4 recorridos en 390 × 844 y 1280 × 900, claro y oscuro. Se verificaron búsqueda, guía, variante agotada, límite de unidades, regreso y descarte del carrito por recarga. La CSP bloqueó la conexión sintética en los cuatro recorridos, sin solicitudes externas ni errores de ejecución. Se revisaron las 12 capturas generadas. No se adoptaron como referencias visuales.
+- El comando de compilación aceptó la rama dedicada y rechazó main y la ausencia de rama. El verificador rechazó un archivo adicional y una referencia a URL externa. `git diff --check` y sintaxis de JavaScript aprobados.
+- Configuración pendiente de publicación autorizada: proyecto `elody-catalogo-test`, rama `test/cloudflare-pages`, preset None, comando `sh tests/pages-test/cloudflare-build.sh`, salida `pages-test`, raíz predeterminada y sin variables manuales. Después del primer despliegue, comprobar su URL y las cabeceras CSP y no indexación. Ninguna escritura en GitHub ni acción en Cloudflare en esta sesión.
+- Commit local del paquete probado: `a6e5589bbeffac85a21b963c2f3487a59a623acf`.
