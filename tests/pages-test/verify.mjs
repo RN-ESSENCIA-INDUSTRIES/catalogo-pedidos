@@ -1,26 +1,18 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
-
-const output = new URL("../../pages-test/", import.meta.url);
-const entries = readdirSync(output, { withFileTypes: true });
-assert.deepEqual(entries.map((entry) => entry.name).sort(),
-  ["_headers", "catalog.js", "index.html", "style.css"]);
-assert(entries.every((entry) => entry.isFile()), "Only regular files may be published");
-
-const read = (name) => readFileSync(new URL(name, output), "utf8");
-const headers = read("_headers");
-const html = read("index.html");
-const script = read("catalog.js");
-const css = read("style.css");
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
-assert(headers.includes("Content-Security-Policy: " + csp + "; frame-ancestors 'none'"));
-assert(headers.includes("X-Robots-Tag: noindex, nofollow"));
-assert(html.includes('http-equiv="Content-Security-Policy" content="' + csp + '"'));
-assert(html.includes("AMBIENTE TESTE"));
-assert.deepEqual(Array.from(html.matchAll(/\b(?:src|href)="([^"]+)"/gu), (match) => match[1]).sort(),
-  ["./catalog.js", "./style.css"]);
-assert(!/<(?:form|iframe|object|embed)\b|\son\w+\s*=/iu.test(html));
-assert(!/https?:|(?:["'(]\s*\/\/)|\bsupabase\b|\bwhatsapp\b|\bbling\b/iu.test(html + script + css));
-assert(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|serviceWorker|localStorage|sessionStorage|indexedDB)\b/u.test(script));
-assert(!/@import|\burl\s*\(/iu.test(css));
-console.log("Verified TEST package: four local files, no backend connections, restrictive CSP.");
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const dir=mkdtempSync(join(tmpdir(),"catalogo-test-verify-"));
+try {
+  const script=fileURLToPath(new URL("./build-faithful.mjs",import.meta.url));
+  const r=spawnSync(process.execPath,[script,dir],{encoding:"utf8"});
+  assert.equal(r.status,0,r.stderr);
+  assert.deepEqual(readdirSync(dir).sort(),["_headers","index.html"]);
+  const html=readFileSync(join(dir,"index.html"),"utf8");
+  const headers=readFileSync(join(dir,"_headers"),"utf8");
+  for(const marker of ["AMBIENTE TESTE","compactFashionHeader","productDetailModal","modelSizeGuideModal","catalogFilterModal","accountDrawer","SIMULAR PEDIDO TESTE"])assert(html.includes(marker));
+  assert(headers.includes("connect-src 'none'")&&headers.includes("X-Robots-Tag: noindex, nofollow"));
+  console.log("Verified faithful TEST package; original view structure; two files; restrictive network policy.");
+} finally { rmSync(dir,{recursive:true,force:true}); }

@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const source = readFileSync(resolve(root, "index.html"), "utf8");
+// Fail closed: new source revisions must be reviewed for exported data and integrations.
+const reviewed = "959eabb625e0bd55ba71a25430afe6436c429863911f7af8eb1b19110b874b14";
+assert.equal(createHash("sha256").update(source).digest("hex"), reviewed, "Unreviewed catalog revision");
+
+function replaceOnce(text, regexp, replacement) {
+  const matches = text.match(new RegExp(regexp.source, regexp.flags.replace("g", "") + "g"));
+  assert.equal(matches?.length, 1, "Expected one sanitized source region: " + regexp.source.slice(0, 70));
+  return text.replace(regexp, replacement);
+}
+function cut(text, start, end, replacement) {
+  const a = text.indexOf(start), b = text.indexOf(end, a + start.length);
+  assert(a >= 0 && b > a, "Required source boundary not found");
+  return text.slice(0, a) + replacement + text.slice(b);
+}
+const csp = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'";
+let html = cut(source, '<div id="catalog">', '<section id="pedido"', '<div id="catalog"></div>\n\n');
+html = replaceOnce(html, /<div id="productDetailStage"[^>]*>[^\n]*<\/div>/, '<div id="productDetailStage" class="productDetailStage"></div>');
+html = replaceOnce(html, /<div id="productDetailThumbs"[^>]*>[^\n]*<\/div>/, '<div id="productDetailThumbs" class="productDetailThumbs"></div>');
+html = replaceOnce(html, /<h2 id="productDetailTitle">[^<]*<\/h2>/, '<h2 id="productDetailTitle">Modelo TESTE</h2>');
+html = replaceOnce(html, /(<select id="visualMediaProduct"[^>]*>)[^\n]*?<\/select>/, '$1<option value="">Modelo TESTE</option></select>');
+html = replaceOnce(html, /<span id="headerCartCount"[^>]*>[^<]*<\/span>/, '<span id="headerCartCount" class="compactCountBadge">0</span>');
+html = replaceOnce(html, /<span id="floatingCartCount"[^>]*>[^<]*<\/span>/, '<span id="floatingCartCount" class="floatingCartCount">0</span>');
+html = replaceOnce(html, /<span id="count">[^<]*<\/span>/, '<span id="count">0</span>');
+html = replaceOnce(html, /<span id="bottomTotal">[^<]*<\/span>/, '<span id="bottomTotal">R$ 0,00</span>');
+html = replaceOnce(html, /<title>[^<]*<\/title>/, '<title>Elody Essência | Catálogo — AMBIENTE TESTE</title>');
+html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><style>#testEnvironmentLabel{display:block;background:#8f0f25;color:white;font:700 8px/1.25 system-ui,sans-serif;text-align:center;padding:2px 5px;margin-top:3px;border-radius:3px;letter-spacing:.04em;white-space:nowrap} .catalog-dark-mode #testEnvironmentLabel{background:#fae5e5;color:#4d1020}</style></head>');
+html = replaceOnce(html, /(<div class="compactBrandSubRow">[^\n]*<\/div>)/, '$1\n<div id="testEnvironmentLabel" role="status">AMBIENTE TESTE · DADOS FICTÍCIOS</div>');
+// Explicit fixture-only checkout. No collection of personal data.
+for (const id of ["customerName", "customerPhone", "customerNotes"]) {
+  html = replaceOnce(html, new RegExp('(<(?:input|textarea) id="' + id + '"[^>]*)(>)'), '$1 readonly autocomplete="off"$2');
+}
+html = replaceOnce(html, /ENVIAR PELO WHATSAPP<\/button>/, 'SIMULAR PEDIDO TESTE</button>');
+html = replaceOnce(html, /Ao enviar, o pedido é registrado e o WhatsApp é aberto com a lista pronta\./, 'Neste TESTE, nenhum pedido é enviado ou reservado no sistema comercial.');
+// Remove both sets of original credentials and destinations, without reading their values into a fixture.
+for (const k of ["SUPABASE_URL", "SUPABASE_KEY", "AUTH_REDIRECT_URL", "CENTRAL_SUPABASE_URL", "CENTRAL_SUPABASE_KEY"]) {
+  html = replaceOnce(html, new RegExp('^const ' + k + '=[^\\n]*;$', 'm'), 'const ' + k + '="";');
+}
+html = cut(html, "let products=(JSON.parse(localStorage.getItem", "let order=JSON.parse", "let products=testProducts.map(normalizeProduct);\n");
+html = cut(html, "async function sendWhatsApp(){", "async function copyOrder", `async function sendWhatsApp(){
+ if(!order.length)return appNotice('O pedido está vazio.','Pedido TESTE','warning');
+ let payload;try{payload=checkoutPayload()}catch(e){return appNotice(String(e.message||e),'Pedido TESTE','warning')}
+ const signature=JSON.stringify(payload.p_items);
+ if(testReservations.has(orderDraftId))return appNotice('Este pedido TESTE já foi simulado. Nenhuma reserva adicional.','AMBIENTE TESTE','info');
+ const changes=[];
+ for(const row of payload.p_items){
+   let match=null;
+   for(const p of products)for(const v of p.variants)for(const size of p.sizes){
+      if(v.centralRows?.[size]?.id===row.variante_id)match={p,v,size};
+   }
+   if(!match||currentStock(match.p,match.v.name,match.size)<row.cantidad)return appNotice('Estoque TESTE insuficiente.','Pedido TESTE','warning');
+   changes.push({...match,qty:row.cantidad});
+ }
+ testReservations.set(orderDraftId,signature);
+ for(const {p,v,size,qty} of changes){const k=stockKey(v.name,size);p.stock[k]=Math.max(0,Number(p.stock[k])-qty)}
+ order=[];orderDraftId=newOrderId();cacheProducts();render();saveOrder();closeOrder();
+ return appNotice('Pedido simulado localmente. Nenhum WhatsApp, pagamento ou estoque comercial foi acionado.','AMBIENTE TESTE','success');
+}
+\n`);
+// Fixture generation mirrors the existing offline visual tests.
+const image = color => "data:image/svg+xml," + encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420"><rect width="320" height="420" fill="#e6e1dc"/><path d="M130 44 L150 70 170 70 190 44 206 126 186 164 245 373 75 373 134 164 114 126Z" fill="'+color+'"/></svg>');
+const testProducts = [ [901,"Modelo Teste A","#78334e"], [902,"Modelo Teste B","#24668c"] ].map(([id,name,color]) => {
+ const sizes=["P = 36","M = 38","G = 40"];
+ const variants=[["Marsala","#78334e"],["Royal","#24668c"]].map(([name,color]) => ({name,color,image:image(color),centralRows:Object.fromEntries(sizes.map((s,i)=>[s,{id:`test-${id}-${name}-${i}`,stock_reservado:0,activo:true}]))}));
+ return {id,name,image:image(color),gallery:[image("#535353")],variants,sizes,retailPrice:213,wholesalePrice:173,wholesaleMinQty:3,stock:Object.fromEntries(variants.flatMap(v=>sizes.map(s=>[`${v.name}|||${s}`,4])))};
+});
+const setup = `
+const testProducts=${JSON.stringify(testProducts)};
+const testReservations=new Map();
+// This lexical in-memory store isolates the original UI from all browser persistence.
+const testStorage=new Map([["br_customer_v5",JSON.stringify({name:"CLIENTE TESTE",phone:"",notes:"Simulação"})],["catalog_dark_mode_v1",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"]]);
+const localStorage=Object.freeze({getItem:key=>testStorage.has(key)?testStorage.get(key):null,setItem:(key,value)=>testStorage.set(key,String(value)),removeItem:key=>testStorage.delete(key),clear:()=>testStorage.clear()});
+// All of the source application's calls resolve to a local rejection, never the network.
+const fetch=async()=>new Response(JSON.stringify({message:"AMBIENTE TESTE — conexão externa desativada"}),{status:403,headers:{"Content-Type":"application/json"}});
+`;
+html = replaceOnce(html, /<script>\n\nlet appModalResolver/, '<script>\n' + setup + '\nlet appModalResolver');
+const guards = `
+// Backend-dependent entry points remain unavailable until a dedicated test adapter exists.
+function testUnavailable(){return appNotice('Esta função depende de um serviço não conectado neste ambiente TESTE. Nenhum dado real deve ser informado.','AMBIENTE TESTE','warning')}
+loadCatalogFromCloud=async function(){setSyncStatus('AMBIENTE TESTE — dados fictícios');};
+captureAuthRedirectSession=async function(){return false;};
+restoreClientAccount=async function(){renderClientAccountBar();};
+openClientAccount=testUnavailable;
+openPrivateArea=testUnavailable;
+openAdminFromDrawer=testUnavailable;
+loginAdmin=testUnavailable;
+confirmOrdersAccess=testUnavailable;
+connectCentralAdmin=testUnavailable;
+runCentralMigration=testUnavailable;
+openPasswordResetFlow=testUnavailable;
+chooseAccountAvatar=testUnavailable;
+saveAccountAvatar=testUnavailable;
+`;
+html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+m);
+// Replace example email placeholders with reserved .invalid values.
+html=html.replace(/placeholder="[^"]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/g,'placeholder="teste@example.invalid"');
+// No outbound URI, credential-like values or original data rows may survive.
+// SVG namespace URLs are inert; all other HTTP URLs are forbidden.
+const check=html.replaceAll("http://www.w3.org/2000/svg","");
+assert(!/https?:\/\//i.test(check),"Unexpected external URL");
+assert(!/\beyJ[A-Za-z0-9_.-]{20,}|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i.test(html),"Unexpected credential-like or ID literal");
+assert(!/window\.fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|window\.location\.href\s*=/i.test(html),"Unexpected external transport");
+assert(!/<(?:iframe|object|embed|form)\b/i.test(html),"Unexpected form or embed");
+assert(html.includes('AMBIENTE TESTE') && html.includes('id="catalog"></div>'));
+const destination = process.argv[2] ? resolve(process.argv[2]) : resolve(root,"pages-test");
+mkdirSync(destination,{recursive:true});
+const allowOld = new Set(["index.html","_headers","catalog.js","style.css"]);
+const entries = readdirSync(destination,{withFileTypes:true});
+assert(entries.every(e=>e.isFile()&&allowOld.has(e.name)),"Unexpected file in publish directory");
+for(const old of ["catalog.js","style.css"])if(entries.some(e=>e.name===old))unlinkSync(resolve(destination,old));
+writeFileSync(resolve(destination,"index.html"),html);
+writeFileSync(resolve(destination,"_headers"),`/*\n  Content-Security-Policy: ${csp}; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  X-Robots-Tag: noindex, nofollow\n`);
+assert.deepEqual(readdirSync(destination).sort(),["_headers","index.html"]);
+console.log("Verified clone derived from reviewed catalog; isolated fixture; two publishable files.");
