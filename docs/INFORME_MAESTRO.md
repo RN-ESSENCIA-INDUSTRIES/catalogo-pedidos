@@ -40,3 +40,11 @@
 - El comando de compilación aceptó la rama dedicada y rechazó main y la ausencia de rama. El verificador rechazó un archivo adicional y una referencia a URL externa. `git diff --check` y sintaxis de JavaScript aprobados.
 - Configuración pendiente de publicación autorizada: proyecto `elody-catalogo-test`, rama `test/cloudflare-pages`, preset None, comando `sh tests/pages-test/cloudflare-build.sh`, salida `pages-test`, raíz predeterminada y sin variables manuales. Después del primer despliegue, comprobar su URL y las cabeceras CSP y no indexación. Ninguna escritura en GitHub ni acción en Cloudflare en esta sesión.
 - Commit local del paquete probado: `a6e5589bbeffac85a21b963c2f3487a59a623acf`.
+
+## 2026-12-28 — Rama TEST publicada en GitHub
+
+- Autorización expresa del dueño en la conversación. Rama remota `test/cloudflare-pages` creada a partir de `35ce7d549e831153d5a474161a1aa476c5f665cb` en `RN-ESSENCIA-INDUSTRIES/catalogo-pedidos`.
+- Commit remoto del paquete `64baf5c8f106b32bd601cfbd9d6be162135b68f2`, árbol `cb5d1cac80b13715533eb217ee02156219c9bb11`, idéntico al árbol local del commit `b4e208216fbbace80a068a96db913da44c44bb39`. Cabeza remota verificada después de crear la rama.
+- Revalidación previa a la publicación: verificador de cuatro archivos, sintaxis JS y 4/4 escenarios Chromium 147 (móvil y escritorio, claro/oscuro). Pruebas de datos ficticios y aislamiento superadas.
+- Archivos incluidos en el commit: `docs/INFORME_MAESTRO.md`, `pages-test/_headers`, `pages-test/catalog.js`, `pages-test/index.html`, `pages-test/style.css`, `specs/004-cloudflare-pages-test/plan.md`, `specs/004-cloudflare-pages-test/spec.md`, `specs/004-cloudflare-pages-test/tasks.md`, `tests/pages-test/browser.py`, `tests/pages-test/cloudflare-build.sh`, `tests/pages-test/verify.mjs`.
+- Configuración autorizada del proyecto de pruebas `elody-catalogo-test`: rama `test/cloudflare-pages`, comando `sh tests/pages-test/cloudflare-build.sh`, salida `pages-test`, preset None, raíz predeterminada, sin variables manuales. Al publicar en Pages se comprobará la URL y la CSP. Producción y rama main permanecen fuera del alcance.
