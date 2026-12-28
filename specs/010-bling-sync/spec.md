@@ -1,0 +1,23 @@
+# 010 — Integración Bling: sincronización de variantes y saldos
+
+Fecha: 2026-12-28. Estado: primera implementación de dominio aislada; conexión real no habilitada.
+
+## Alcance aprobado
+El propietario pidió iniciar Proyecto Bling en Catálogo y R&N Nexus, empezando por actualización automática de variantes y cantidades. Cada instalación conserva su propio ámbito, datos y permisos. La primera fase es de referencia de sólo lectura, sin red, credenciales, aplicación registrada ni operaciones comerciales.
+
+Catálogo: conservar modelos, tallas, colores, fotos, precios, favoritos y carrito; vincular cada variante de la interfaz a un identificador externo y SKU aprobados. La información de disponibilidad se actualizará en TEST mediante fixtures antes de adaptar el catálogo original. Los faltantes, sustituciones aprobadas y cobranza US-009 conservan su propio flujo. No modificar pedidos ni descontar reservas comerciales.
+
+## Criterios de aceptación
+1. Una configuración de servidor vincula organización, tienda, conexión, empresa Bling y depósito explícito. No inferir identidad por nombre de modelo/depósito ni usar todas las ubicaciones automáticamente. Vínculos de variante por ID local, ID externo estable y SKU exacto. Un resultado de otro ámbito se rechaza.
+2. Preservar cantidades físicas y virtuales separadas. Reflejar discrepancias negativas sin ofrecer cantidad negativa. No asumir que saldo físico es vendible ni descontar dos veces reservas ya cubiertas por la disponibilidad virtual. El saldo externo no es autorización de venta: conciliar reservas locales con las externas antes de prometer disponibilidad.
+3. Un adaptador de sólo lectura devuelve una captura normalizada, completa y fechada. No sustituir el último estado válido por errores, páginas incompletas, variantes ausentes o conflictos de ID/SKU. Señalar variantes nuevas sin creación automática; eliminación y cambios de vínculo requieren revisión.
+4. Eventos de producto, estoque y estoque virtual disparan una nueva lectura; no aplicar cantidades de un evento como delta. Validar la firma HMAC de los bytes originales y la empresa esperada. Duplicados, retrasos y colisiones no deben hacer retroceder una captura. Otros eventos no realizan operaciones.
+5. Interfaz futura: AMBIENTE TESTE, selección por depósito ficticio, conexión simulada, actualización manual/automática, última lectura, error y estado desactualizado; sin ocultar una lectura fallida ni mostrar stock antiguo como confirmado. No bloquear un pedido en curso para refrescar la página.
+6. Antes de conexión real: autorización específica del ámbito, credenciales exclusivamente servidor, tokens segregados por conexión, permisos mínimos de lectura, pruebas de aislamiento, cola durable con deduplicación por empresa/conexión/eventId y reconciliación periódica, verificación de coste y reversibilidad. Ninguna escritura en Bling está aprobada por esta fase.
+
+## Referencias oficiales
+- https://developer.bling.com.br/perguntas-frequentes — OAuth, state, paginación y límites.
+- https://developer.bling.com.br/webhooks — firma de notificaciones, eventos, reintentos y saldos físico/virtual.
+- https://developer.bling.com.br/ — documentación API v3; validar formas de respuesta y capacidades por cuenta antes de implementar HTTP.
+
+No se ha consultado la cuenta real, configurado Webhooks ni probado una API externa.
