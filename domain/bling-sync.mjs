@@ -115,3 +115,44 @@ export function verifiedBlingRefreshEvent({ rawBody, signature, secret, binding 
     refreshRequired: refreshEvents.has(event.event),
   };
 }
+
+// The page reader serves a pinned synthetic fixture. Page metadata is a local contract.
+export async function collectSyntheticBlingSnapshot({ binding, readPage, pageSize = 100, maxPages = 100 }) {
+  requireScope(binding, binding);
+  require(typeof readPage === 'function', 'MISSING_PAGE_READER');
+  require([pageSize, maxPages].every(value => Number.isSafeInteger(value) && value >= 1 && value <= 100),
+    'INVALID_PAGE_LIMIT');
+  const scope = Object.fromEntries(scopeFields.map(field => [field, binding[field]]));
+  const items = [], ids = new Set(), skus = new Set();
+  let capture;
+  let pageCount = 1;
+
+  for (let page = 1; page <= pageCount; page++) {
+    const result = await readPage({ ...scope, page, pageSize, captureId: capture?.captureId ?? null });
+    requireScope(scope, result);
+    const { captureId, capturedAt, total, rows } = result;
+    require(result.page === page && result.pageSize === pageSize, 'UNEXPECTED_PAGE');
+    require(validId(captureId) && validTime(capturedAt) && validTime(total), 'INVALID_PAGE_METADATA');
+    if (!capture) {
+      capture = { captureId, capturedAt, total };
+      pageCount = Math.max(1, Math.ceil(total / pageSize));
+      require(pageCount <= maxPages, 'PAGE_LIMIT_EXCEEDED');
+    }
+    require(captureId === capture.captureId && capturedAt === capture.capturedAt && total === capture.total,
+      'PAGE_CAPTURE_CHANGED');
+    const expected = Math.min(pageSize, total - (page - 1) * pageSize);
+    require(Array.isArray(rows) && rows.length === expected, 'INCOMPLETE_PAGE');
+
+    for (const row of rows) {
+      requireScope(scope, row);
+      const { blingVariantId, sku, physical, virtual } = row;
+      require(validId(blingVariantId) && validId(sku), 'INVALID_VARIANT');
+      require(validQuantity(physical) && validQuantity(virtual), 'INVALID_QUANTITY');
+      require(!ids.has(blingVariantId) && !skus.has(sku), 'DUPLICATE_VARIANT');
+      ids.add(blingVariantId);
+      skus.add(sku);
+      items.push({ blingVariantId, sku, physical, virtual });
+    }
+  }
+  return { ...scope, capturedAt: capture.capturedAt, complete: true, items };
+}

@@ -21,3 +21,9 @@ Catálogo: conservar modelos, tallas, colores, fotos, precios, favoritos y carri
 - https://developer.bling.com.br/ — documentación API v3; validar formas de respuesta y capacidades por cuenta antes de implementar HTTP.
 
 No se ha consultado la cuenta real, configurado Webhooks ni probado una API externa.
+
+## B004a — Lectura paginada con datos ficticios
+
+Cada página de prueba confirma la organización, tienda, conexión, empresa y depósito. La primera fija ID, fecha y total de la captura. El lector recibe el ID en cada solicitud posterior. Se exige el mismo ámbito en cada fila y se valida el número y la longitud exactos de página, con un tope configurable de 100 páginas de hasta 100 filas. IDs y SKU deben ser únicos dentro de la captura. Las cantidades física y virtual siguen separadas.
+
+Una omisión, discrepancia, lectura fallida o captura de otro ámbito rechaza toda la operación. La reconciliación existente conserva la última vista válida y sigue exigiendo los vínculos aprobados. La paginación es un contrato de prueba local. La atomicidad y el formato de la API externa quedan por verificar.
