@@ -1,7 +1,9 @@
 # Plan US-009
 
 1. Especificar estados y contratos de preparación, sustitución por pieza, aprobación por cliente y versión definitiva del pedido. Separar reserva de inventario y confirmación del pago.
-2. Crear contrato de adaptadores Pix en entorno aislado: capacidades, generación de cobranza identificada, consulta de estado, cancelación cuando sea soportada, notificación y consulta de devolución. Preferir primero un adaptador totalmente simulado con pruebas negativas. La aplicación controla el pedido; el banco confirma la transacción.
-3. Diseñar configuración por tienda en interfaz administrativa con simuladores y modo manual, sin pedir credenciales reales. Probar separación por tienda y privacidad de los comprobantes.
+2. Crear contrato de adaptadores de cobranza (Pix, crédito, débito, boleto) en entorno aislado: capacidades, generación de cobranza identificada, consulta de estado, cancelación cuando sea soportada, notificación y consulta de devolución. Preferir primero un adaptador totalmente simulado con pruebas negativas. La aplicación controla el pedido; el banco confirma la transacción.
+3. Diseñar configuración por tienda en interfaz administrativa con política de recargos por método/cuotas, cotización versionada, simuladores y modo manual de generación de links y boleto, sin pedir credenciales reales. Probar separación por tienda y privacidad de los comprobantes.
 4. Antes de un conector real, verificar documentación vigente, contratación, elegibilidad CPF/CNPJ, tarifas, entorno de prueba separado, gestión de credenciales, autenticación de notificaciones y conciliación. Requerir autorización específica para recursos, credenciales y operaciones comerciales.
 5. Integrar en producción sólo después de revisar y aprobar las pruebas y el flujo correspondiente. La disponibilidad automática depende de los bancos y cuentas validados.
+
+6. Probar primero la propuesta de monto y cuotas sin cobro: importes en centavos, 5% total para dos cuotas como ejemplo, transparencia al cliente, precio congelado, separación de las tasas del proveedor y recargo de tienda y conciliación de pagos reales sólo en etapa autorizada.
