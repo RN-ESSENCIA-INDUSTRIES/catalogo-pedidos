@@ -27,3 +27,11 @@ No se ha consultado la cuenta real, configurado Webhooks ni probado una API exte
 Cada página de prueba confirma la organización, tienda, conexión, empresa y depósito. La primera fija ID, fecha y total de la captura. El lector recibe el ID en cada solicitud posterior. Se exige el mismo ámbito en cada fila y se valida el número y la longitud exactos de página, con un tope configurable de 100 páginas de hasta 100 filas. IDs y SKU deben ser únicos dentro de la captura. Las cantidades física y virtual siguen separadas.
 
 Una omisión, discrepancia, lectura fallida o captura de otro ámbito rechaza toda la operación. La reconciliación existente conserva la última vista válida y sigue exigiendo los vínculos aprobados. La paginación es un contrato de prueba local. La atomicidad y el formato de la API externa quedan por verificar.
+
+## B004b — Cola persistente para la simulación local
+
+La cola usa un archivo SQLite dedicado dentro de un directorio de prueba. Recibe el vínculo de variantes y el ámbito completo desde configuración confiable. Primero verifica la firma y la empresa con el contrato existente. Acepta avisos de relectura y deduplica por organización, tienda, conexión, empresa, depósito e ID, incluso al reabrir el archivo. Sólo guarda el identificador y datos normalizados de la operación.
+
+Una concesión temporal serializa el trabajo de cada ámbito. Cuando vence, otro trabajador puede reclamar el aviso. El token de concesión impide que un resultado tardío confirme o cambie el inventario. La vista reconciliada y la confirmación del aviso se guardan en una única transacción. Las lecturas fallidas, incompletas, antiguas o futuras conservan la vista anterior y retrasan el reintento.
+
+El estado informa si la lectura está pendiente, en curso, actualizada, obsoleta o en error, y distingue fecha de captura, último intento y último éxito. La vista anterior es diagnóstica y requiere conciliación de reservas antes de cualquier cálculo de venta. Esta referencia utiliza ejecución explícita del trabajador. El planificador, la cancelación, la retención y los límites de una API quedan pendientes.
