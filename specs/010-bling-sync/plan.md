@@ -11,3 +11,7 @@ Diseñar OAuth con state de un solo uso, vínculo verificable de empresa y tiend
 
 ## Riesgos
 Datos incompletos, SKU duplicado o cambiado, depósitos confundidos, reservas doblemente aplicadas, desorden/reintento de eventos, pérdida de conexión, estado vencido y diferencias de capacidades por cuenta. No convertir un fallo en saldo cero ni declarar sincronización operativa hasta verificar extremo a extremo.
+
+## B005 — Preparación de la pantalla TEST
+
+Añadir la consulta al panel administrativo de la réplica generada. Leer dos registros ficticios asociados a ID de variante estable. Reusar el cálculo de disponibilidad del catálogo sin aplicar saldos externos. Conservar una lectura válida si falla la siguiente y suspender el refresco automático fuera del apartado. Ejecutar el build, el verificador y la suite aislada Chromium antes de promover a Cloudflare TEST.

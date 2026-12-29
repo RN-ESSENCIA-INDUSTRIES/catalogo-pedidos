@@ -35,3 +35,11 @@ La cola usa un archivo SQLite dedicado dentro de un directorio de prueba. Recibe
 Una concesión temporal serializa el trabajo de cada ámbito. Cuando vence, otro trabajador puede reclamar el aviso. El token de concesión impide que un resultado tardío confirme o cambie el inventario. La vista reconciliada y la confirmación del aviso se guardan en una única transacción. Las lecturas fallidas, incompletas, antiguas o futuras conservan la vista anterior y retrasan el reintento.
 
 El estado informa si la lectura está pendiente, en curso, actualizada, obsoleta o en error, y distingue fecha de captura, último intento y último éxito. La vista anterior es diagnóstica y requiere conciliación de reservas antes de cualquier cálculo de venta. Esta referencia utiliza ejecución explícita del trabajador. El planificador, la cancelación, la retención y los límites de una API quedan pendientes.
+
+## B005 — Consulta de sincronización simulada en TEST
+
+En Ajustes e atualização, el apartado Sincronização permite consultar dos variantes ficticias. La lectura manual y la lectura automática cada 60 segundos con el apartado abierto y la página visible actualizan el estado, la fecha de captura y las cantidades diagnósticas. El reloj interviene únicamente en la demostración. Una referencia de variante ausente impide sustituir la última lectura válida.
+
+La pantalla distingue saldo físico, virtual y disponibilidad del catálogo TEST, calculada desde sus reservas locales. Ninguna lectura altera el inventario, el carrito, sus reservas o el estado de un pedido. El saldo virtual se muestra como diagnóstico hasta resolver B006. El panel identifica los datos como ficticios y la sesión se reinicia al recargar.
+
+La prueba cubre móvil y escritorio en claro y oscuro, aislamiento de red, estado inicial, lectura manual y automática, conservación del dato ante fallo y recuperación, y regresión del aviso de actualización y del pedido. El paquete se genera a partir del mismo HTML revisado.

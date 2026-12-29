@@ -66,3 +66,24 @@ jobs:
           include-hidden-files: true
           retention-days: 7
           if-no-files-found: warn
+  pages-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tests/visual/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify static TEST package and browser journeys
+        shell: bash
+        run: |
+          node tests/pages-test/verify.mjs
+          node tests/pages-test/build-faithful.mjs "$RUNNER_TEMP/catalogo-pages"
+          python tests/pages-test/faithful-browser.py "$RUNNER_TEMP/catalogo-pages"
