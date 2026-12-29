@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { adminDemo } from "./admin-demo.mjs";
+import { blingDemo, blingPanel, blingStyles } from "./bling-demo.mjs";
 import { currentVersionPlaceholder, updateNotice, updateBanner, orderNotice, updateStyles } from "./update-notice.mjs";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync } from "node:fs";
@@ -42,7 +43,8 @@ html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,no
 html = replaceOnce(html, /(<div class="compactBrandSubRow">[^\n]*<\/div>)/, '$1\n<div id="testEnvironmentLabel" role="status">AMBIENTE TESTE · DADOS FICTÍCIOS</div>');
 html = replaceOnce(html, /(<header class="elodyMainHeader compactFashionHeader">)/, '$1\n'+updateBanner);
 html = replaceOnce(html, /(<section class="customerBox" style="box-shadow:none;margin-bottom:10px">)/, orderNotice+'\n$1');
-html = replaceOnce(html, /<\/style><\/head>/, updateStyles+'</style></head>');
+html = replaceOnce(html, /<\/style><\/head>/, updateStyles+blingStyles+'</style></head>');
+html = replaceOnce(html, /<div class="settingsLabel">Atacado<\/div><div class="settingsGroup" style="padding:16px"><div class="field"><label>Mínimo TOTAL de peças para atacado<\/label>/, m=>blingPanel+m);
 // Explicit fixture-only checkout. No collection of personal data.
 for (const id of ["customerName", "customerPhone", "customerNotes"]) {
   html = replaceOnce(html, new RegExp('(<(?:input|textarea) id="' + id + '"[^>]*)(>)'), '$1 readonly autocomplete="off"$2');
@@ -127,7 +129,7 @@ openPasswordResetFlow=testUnavailable;
 chooseAccountAvatar=testUnavailable;
 saveAccountAvatar=testUnavailable;
 `;
-html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+adminDemo+"\n"+m+"\n"+updateNotice);
+html = replaceOnce(html, /^render\(\);saveOrder\(\);fillCustomerMeta\(\);renderClientAccountBar\(\);captureAuthRedirectSession\(\).*$/m, m=>guards+"\n"+blingDemo+"\n"+adminDemo+"\n"+m+"\n"+updateNotice);
 // Replace example email placeholders with reserved .invalid values.
 html=html.replace(/placeholder="[^"]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"/g,'placeholder="teste@example.invalid"');
 // No outbound URI, credential-like values or original data rows may survive.

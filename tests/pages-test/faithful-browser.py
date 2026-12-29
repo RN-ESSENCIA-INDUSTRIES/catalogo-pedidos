@@ -18,6 +18,7 @@ from urllib.parse import unquote
 visual.image=lambda color: "data:image/svg+xml,"+quote(unquote(old_image(color).split(",",1)[1]),safe="-_.!~*'()")
 html=(path/"index.html").read_text()
 assert "AMBIENTE TESTE" in html
+active_version=json.loads((path/"version.json").read_text())["version"]
 reports=[]
 with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory:
     visual.OUT=Path(directory)
@@ -40,11 +41,14 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                 def admin_route(r):
                     if r.request.url==visual.URL:
                         r.fulfill(status=200,content_type="text/html",body=html)
+                    elif r.request.url=="http://catalogo.test/version.json" and r.request.method=="GET":
+                        r.fulfill(status=200,json={"version":active_version})
                     else:
                         extr.append(r.request.method);r.abort()
                 ctx.route("**/*",admin_route)
                 page=ctx.new_page()
                 page.on("pageerror",lambda e:errors.append(str(e)))
+                page.clock.install()
                 page.goto(visual.URL)
                 page.get_by_role("button",name="Menu da conta").click()
                 page.get_by_role("button",name="Acesso administrativo TESTE").click()
@@ -75,6 +79,44 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                     else:
                         scope.locator(".adminBack").click()
                     expect(scope).to_be_hidden()
+                panel=page.locator("#testBlingPanel")
+                state=panel.locator("#testBlingState")
+                capture_date=panel.locator("#testBlingDate")
+                rows=panel.locator("#testBlingRows li")
+                panel.locator("summary").click()
+                expect(state).to_contain_text("Aguardando primeira leitura")
+                expect(rows).to_have_count(0)
+                before=page.evaluate("JSON.stringify({products,order,reservations:[...testReservations]})")
+                panel.get_by_role("button",name="Simular leitura agora").click()
+                expect(state).to_contain_text("manual")
+                expect(rows).to_have_count(2)
+                expect(rows.first).to_contain_text("Modelo Teste A · Marsala · P = 36")
+                expect(rows.first).to_contain_text("Físico: 6 · Virtual: 4 · Disponível no TESTE: 4")
+                manual_time=capture_date.get_attribute("datetime")
+                assert manual_time
+                page.clock.fast_forward(61_000)
+                expect(state).to_contain_text("automática")
+                automatic_time=capture_date.get_attribute("datetime")
+                assert automatic_time > manual_time
+                assert page.evaluate("JSON.stringify({products,order,reservations:[...testReservations]})")==before
+                page.evaluate("""() => {
+                    products.find(p=>p.id===902).variants.find(v=>v.name==='Royal').centralRows['M = 38'].id='fixture-inválida';
+                }""")
+                panel.get_by_role("button",name="Simular leitura agora").click()
+                expect(state).to_contain_text("indisponível")
+                expect(rows).to_have_count(2)
+                expect(capture_date).to_have_attribute("datetime",automatic_time)
+                page.evaluate("""() => {
+                    products.find(p=>p.id===902).variants.find(v=>v.name==='Royal').centralRows['M = 38'].id='test-902-Royal-1';
+                }""")
+                panel.get_by_role("button",name="Simular leitura agora").click()
+                expect(state).to_contain_text("manual")
+                assert panel.evaluate("el => el.scrollWidth <= el.clientWidth + 2")
+                page.screenshot(path=str(visual.OUT/"current"/("bling-"+size+"-"+theme+".png")))
+                recovered_time=capture_date.get_attribute("datetime")
+                panel.locator("summary").click()
+                page.clock.fast_forward(61_000)
+                expect(capture_date).to_have_attribute("datetime",recovered_time)
                 assert page.evaluate("centralAdminToken() === '' && !clientSession && !centralAdminSession")
                 assert page.evaluate("""async () => { for (const call of [()=>almamackRpc('catalog_v13_admin_action'),()=>api('rpc/almamack_admin_set_client_vip')]) { try {await call();return false} catch(e){} } return true }""")
                 page.locator("#privatePanel").get_by_role("button",name="Sair").click() if page.locator("#privatePanel").get_by_role("button",name="Sair").count()==1 else page.locator("#privatePanel .adminBack").click()
@@ -89,7 +131,6 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                 ctx.close()
                 admin_reports.append({"viewport":size,"theme":theme,"panels":6,"external_requests":0,"status":"passed"})
         update_reports=[]
-        active_version=json.loads((path/"version.json").read_text())["version"]
         next_version=("1" if active_version[0]!="1" else "2")+active_version[1:]
         for size,viewport in visual.VIEWPORTS.items():
             for theme in ("light","dark"):
@@ -231,4 +272,4 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         assert not external,external
         ctx.close()
         browser.close()
-print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":52,"isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
+print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":56,"bling_simulation":"passed","isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))

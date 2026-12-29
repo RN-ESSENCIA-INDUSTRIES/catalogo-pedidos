@@ -52,7 +52,7 @@ function testLockAdminControls(){
   const panel=document.getElementById(id);if(!panel)continue;
   // Default deny: new inputs/buttons remain unavailable until reviewed.
   for(const el of panel.querySelectorAll('input,textarea,select,button')){
-   const allowed=el.id==='visualMediaProduct'||(el.tagName==='BUTTON'&&testAdminNavigation.has(el.getAttribute('onclick')));
+   const allowed=el===testBlingRefresh||el.id==='visualMediaProduct'||(el.tagName==='BUTTON'&&testAdminNavigation.has(el.getAttribute('onclick')));
    if(!allowed&&!el.disabled)el.disabled=true;
   }
  }
