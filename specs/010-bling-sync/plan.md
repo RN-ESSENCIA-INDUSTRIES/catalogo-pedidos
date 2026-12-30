@@ -15,3 +15,7 @@ Datos incompletos, SKU duplicado o cambiado, depósitos confundidos, reservas do
 ## B005 — Preparación de la pantalla TEST
 
 Añadir la consulta al panel administrativo de la réplica generada. Leer dos registros ficticios asociados a ID de variante estable. Reusar el cálculo de disponibilidad del catálogo sin aplicar saldos externos. Conservar una lectura válida si falla la siguiente y suspender el refresco automático fuera del apartado. Ejecutar el build, el verificador y la suite aislada Chromium antes de promover a Cloudflare TEST.
+
+## B006 — Conciliación de dominio con fixtures
+
+Añadir a `domain/bling-sync.mjs` una consulta pura sobre la vista existente. Validar ámbito de la captura y de las lecturas de reservas y cobertura. Exigir la misma marca temporal de captura que identifica a la vista en este contrato. Indexar reservas locales activas y cobertura por ID, comprobar variante, cantidad y unicidad de la evidencia. Sumar por variante sólo la parte pendiente confirmada. Señalar resultados indeterminados y diferencias con pruebas de regresión Node. Ejecutar de nuevo las guardas del paquete TEST y usar CI para la regresión visual. El cálculo queda fuera de las rutas publicables y no cambia la réplica, el checkout ni el aviso de actualización.

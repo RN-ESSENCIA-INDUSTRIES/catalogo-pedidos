@@ -156,3 +156,88 @@ export async function collectSyntheticBlingSnapshot({ binding, readPage, pageSiz
   }
   return { ...scope, capturedAt: capture.capturedAt, complete: true, items };
 }
+
+// Test-only reference over trusted, normalized input. The local ledger contains
+// active reservations only. A coverage row attests to the matching virtual capture.
+export function reconcileBlingReservations({ binding, view, reservations, coverage, now, maxAgeMs }) {
+  requireScope(binding, view);
+  requireScope(binding, reservations);
+  requireScope(binding, coverage);
+  require(validTime(now) && validTime(maxAgeMs) && maxAgeMs > 0, 'INVALID_EVALUATION_TIME');
+  require(validTime(view.capturedAt) && view.capturedAt <= now, 'INVALID_CAPTURE_TIME');
+  require(coverage.capturedAt === view.capturedAt, 'COVERAGE_CAPTURE_MISMATCH');
+  require(reservations.asOf === now, 'RESERVATION_TIME_MISMATCH');
+  require(Array.isArray(view.rows), 'INVALID_STOCK_VIEW');
+  require(Array.isArray(reservations.rows) && typeof reservations.complete === 'boolean', 'INVALID_RESERVATION_READ');
+  require(Array.isArray(coverage.rows) && typeof coverage.complete === 'boolean', 'INVALID_COVERAGE_READ');
+
+  const byVariant = new Map();
+  const externalVariants = new Set();
+  for (const row of view.rows) {
+    require(validId(row?.localVariantId) && validId(row.blingVariantId) && validId(row.sku)
+      && validQuantity(row.physical) && validQuantity(row.virtual), 'INVALID_STOCK_VIEW');
+    require(!byVariant.has(row.localVariantId) && !externalVariants.has(row.blingVariantId), 'DUPLICATE_VIEW_VARIANT');
+    byVariant.set(row.localVariantId, { row, reserved: 0, reflected: 0, unknown: false });
+    externalVariants.add(row.blingVariantId);
+  }
+
+  const byReservation = new Map();
+  for (const reservation of reservations.rows) {
+    require(validId(reservation?.reservationId) && validId(reservation.localVariantId)
+      && validQuantity(reservation.quantity) && reservation.quantity > 0, 'INVALID_RESERVATION');
+    require(!byReservation.has(reservation.reservationId), 'DUPLICATE_RESERVATION');
+    const variant = byVariant.get(reservation.localVariantId);
+    require(variant, 'UNKNOWN_VARIANT');
+    variant.reserved += reservation.quantity;
+    require(validQuantity(variant.reserved), 'RESERVATION_TOTAL_OVERFLOW');
+    byReservation.set(reservation.reservationId, reservation);
+  }
+
+  const coveredReservations = new Set();
+  const evidenceIds = new Set();
+  for (const claim of coverage.rows) {
+    const reservation = byReservation.get(claim?.reservationId);
+    require(reservation, 'UNKNOWN_RESERVATION');
+    require(!coveredReservations.has(claim.reservationId), 'DUPLICATE_COVERAGE');
+    const variant = byVariant.get(reservation.localVariantId);
+    require(claim.blingVariantId === variant.row.blingVariantId, 'COVERAGE_VARIANT_MISMATCH');
+    const quantity = claim.reflectedQuantity;
+    require(validQuantity(quantity) && quantity >= 0 && quantity <= reservation.quantity, 'INVALID_COVERAGE_QUANTITY');
+    require(quantity > 0 ? validId(claim.evidenceId) : claim.evidenceId === null, 'INVALID_COVERAGE_EVIDENCE');
+    if (quantity > 0) {
+      require(!evidenceIds.has(claim.evidenceId), 'DUPLICATE_COVERAGE_EVIDENCE');
+      evidenceIds.add(claim.evidenceId);
+    }
+    variant.reflected += quantity;
+    coveredReservations.add(claim.reservationId);
+  }
+  for (const reservation of byReservation.values()) {
+    if (!coveredReservations.has(reservation.reservationId)) {
+      byVariant.get(reservation.localVariantId).unknown = true;
+    }
+  }
+
+  const stale = now - view.capturedAt > maxAgeMs;
+  const incomplete = !reservations.complete || !coverage.complete;
+  const rows = [...byVariant.values()].map(({ row, reserved, reflected, unknown }) => {
+    const { localVariantId, blingVariantId, sku, physical, virtual } = row;
+    let status = 'reconciled';
+    if (stale) status = 'stale';
+    else if (physical < 0 || virtual < 0) status = 'stock-discrepancy';
+    else if (incomplete) status = 'incomplete';
+    else if (unknown) status = 'coverage-unknown';
+
+    const identity = { localVariantId, blingVariantId, sku, physical, virtual, status };
+    if (status !== 'reconciled') {
+      return { ...identity, reflected: null, pending: null, diagnosticAvailable: null, shortfall: null };
+    }
+
+    const pending = reserved - reflected;
+    return {
+      ...identity, reflected, pending,
+      diagnosticAvailable: Math.max(0, virtual - pending),
+      shortfall: Math.max(0, pending - virtual),
+    };
+  });
+  return { capturedAt: view.capturedAt, evaluatedAt: now, rows };
+}

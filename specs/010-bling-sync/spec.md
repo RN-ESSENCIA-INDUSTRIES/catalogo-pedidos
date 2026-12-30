@@ -43,3 +43,11 @@ En Ajustes e atualização, el apartado Sincronização permite consultar dos va
 La pantalla distingue saldo físico, virtual y disponibilidad del catálogo TEST, calculada desde sus reservas locales. Ninguna lectura altera el inventario, el carrito, sus reservas o el estado de un pedido. El saldo virtual se muestra como diagnóstico hasta resolver B006. El panel identifica los datos como ficticios y la sesión se reinicia al recargar.
 
 La prueba cubre móvil y escritorio en claro y oscuro, aislamiento de red, estado inicial, lectura manual y automática, conservación del dato ante fallo y recuperación, y regresión del aviso de actualización y del pedido. El paquete se genera a partir del mismo HTML revisado.
+
+## B006 — Conciliación de reservas con capturas ficticias
+
+La referencia de dominio recibe el ámbito completo, la vista de stock validada, una lectura completa de reservas locales activas a la hora de evaluación y evidencia de cobertura para la captura externa. Estos datos vienen de un fixture confiable. Se distingue entre ausencia de evidencia y cobertura explícita de cero unidades. La cobertura puede ser parcial y sólo se aplica a la misma reserva, variante y captura. Cada referencia ficticia de cobertura positiva puede atribuirse una vez en todo el ámbito.
+
+Ejemplo verificable. Con saldo virtual 10 y tres unidades reservadas localmente, si dos ya están reflejadas en esa captura se resta sólo una y el resultado diagnóstico es 9. Con cobertura cero confirmada se restan tres y con cobertura completa se conserva 10. Ante demanda pendiente mayor que el saldo se muestran cero unidades y una diferencia explícita. Se conservan el físico y el virtual originales.
+
+Una captura obsoleta, un saldo negativo, una lectura incompleta de reservas o evidencia ausente impiden confirmar un resultado para la variante afectada. Una cobertura excesiva, evidencia duplicada o fuera de captura, variante no vinculada o ámbito ajeno se rechaza. La conciliación es de sólo lectura y devuelve cantidades diagnósticas. El cálculo de venta, las transiciones de reserva, la autoridad de cada fuente y el mecanismo real de evidencia requieren validación aparte.
