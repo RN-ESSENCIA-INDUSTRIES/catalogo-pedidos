@@ -9,5 +9,5 @@
 - [ ] Conectores reales exclusivamente con autorización comercial específica y pruebas en entorno aislado.
 
 - [x] Registrar requisitos de links de crédito/débito, boleto y recargo por cuotas por tienda, incluido ejemplo R$ 200 + 5% = R$ 210 en 2 cuotas de R$ 105.
-- [ ] Implementar y probar motor de cotización en centavos con reglas configurables por tienda, desglose, congelamiento de importe y validación de compatibilidad.
+- [ ] US-009a: motor de cotización ficticia en centavos por tienda, desglose congelado, compatibilidad de modalidad/cuotas y comparación con versión definitiva del pedido.
 - [ ] Diseñar instrucciones del link manual vinculado a cotización y validación/conciliación de pagos temporales y boleto.

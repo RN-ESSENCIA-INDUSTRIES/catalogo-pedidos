@@ -7,3 +7,5 @@
 5. Integrar en producción sólo después de revisar y aprobar las pruebas y el flujo correspondiente. La disponibilidad automática depende de los bancos y cuentas validados.
 
 6. Probar primero la propuesta de monto y cuotas sin cobro: importes en centavos, 5% total para dos cuotas como ejemplo, transparencia al cliente, precio congelado, separación de las tasas del proveedor y recargo de tienda y conciliación de pagos reales sólo en etapa autorizada.
+
+7. US-009a implementa `domain/payment-quote.mjs` como módulo puro de cotización y verificación de vigencia frente al pedido. Usar aritmética entera, configuraciones explícitas por tienda, fixtures y pruebas de rechazo. Comprobar regresión del paquete TEST y mantener el cálculo de dominio fuera de la carpeta publicable.

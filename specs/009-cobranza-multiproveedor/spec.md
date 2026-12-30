@@ -38,3 +38,9 @@ Registro de instituciones, vinculación de cuentas reales, pagos, devoluciones, 
 - Ley brasileña 13.455/2017, diferenciación de precios por plazo/instrumento: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13455.htm
 - Senacon, orientación sobre informar condiciones, número de cuotas y total: https://www.gov.br/mj/pt-br/assuntos/arquivos-imprensa/senacon/cartilha-black-friday-senacon-2025#page=9
 - Ejemplos de capacidades dependientes del proveedor (no implican habilitación): https://developers.inter.co/duvidas-frequentes y https://www.mercadopago.com.br/developers/pt/docs/linx/configure-payment-method
+
+## US-009a — Cotización ficticia en centavos
+
+El contrato de referencia recibe una versión definitiva de pedido con faltantes resueltos y dos configuraciones confiables del mismo ámbito: política de la tienda y capacidades sintéticas del proveedor. Sólo emite una cotización para una combinación explícita en ambas configuraciones. Pix, débito y boleto se modelan a una cuota en este incremento. El límite técnico de 120 cuotas evita asignaciones sin cota y no expresa capacidad comercial de ninguna institución.
+
+Aplicar puntos básicos con signo sobre el total base una sola vez. Redondear al centavo más próximo, con medios centavos alejándose de cero, y repartir el remanente comenzando por las primeras cuotas. Rechazar importes inseguros, no positivos o que impliquen cuotas sin valor. La salida congela datos del pedido, política, capacidad y desglose. Un cambio de configuración no altera cotizaciones ya emitidas. El consumidor futuro debe comprobar ámbito, estado, versión e importe del pedido antes de usar una cotización. Cargos externos, vencimientos, aprobación del cliente y ejecución de cobros pertenecen a incrementos posteriores.
