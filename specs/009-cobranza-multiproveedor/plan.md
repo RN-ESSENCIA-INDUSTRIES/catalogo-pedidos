@@ -9,3 +9,5 @@
 6. Probar primero la propuesta de monto y cuotas sin cobro: importes en centavos, 5% total para dos cuotas como ejemplo, transparencia al cliente, precio congelado, separación de las tasas del proveedor y recargo de tienda y conciliación de pagos reales sólo en etapa autorizada.
 
 7. US-009a implementa `domain/payment-quote.mjs` como módulo puro de cotización y verificación de vigencia frente al pedido. Usar aritmética entera, configuraciones explícitas por tienda, fixtures y pruebas de rechazo. Comprobar regresión del paquete TEST y mantener el cálculo de dominio fuera de la carpeta publicable.
+
+8. US-009b implementa un cálculo aislado de la revisión del pedido a partir de líneas preparadas y alternativas confiables de la misma tienda. Aprobar únicamente la versión y el contenido que vio el cliente autenticado. Entregar una versión ficticia apta para cotización y probar faltantes pendientes, cambios de versión o precio, acceso cruzado, retiro completo y compatibilidad con US-009a. Mantener el paquete estático y sus pruebas vigentes.
