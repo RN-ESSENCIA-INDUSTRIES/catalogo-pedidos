@@ -35,9 +35,11 @@ export function reviewPaymentQuote({ context, order, ownership, quote }) {
 
 export function createPaymentAttemptFixture() {
   const attemptsByKey = new Map();
-  const attemptsByOrder = new Map();
+  const attemptsById = new Map();
+  const pendingByOrder = new Map();
+  const consumedReviews = new Set();
 
-  return function requestAttempt({ context, order, ownership, quote, approval, retryKey }) {
+  function requestAttempt({ context, order, ownership, quote, approval, retryKey }) {
     const review = reviewPaymentQuote({ context, order, ownership, quote });
     require(approval?.decision === 'approve' && id(retryKey), 'PAYMENT_APPROVAL_REQUIRED');
     require(approval.contentId === review.contentId, 'PAYMENT_QUOTE_CHANGED');
@@ -46,15 +48,39 @@ export function createPaymentAttemptFixture() {
     const orderKey = JSON.stringify([...scope, order.orderId]);
     const prior = attemptsByKey.get(key);
     if (prior) {
-      require(prior.contentId === review.contentId, 'PAYMENT_KEY_CONFLICT');
-      return prior;
+      require(prior.attempt.contentId === review.contentId && prior.customerId === ownership.customerId,
+        'PAYMENT_KEY_CONFLICT');
+      return prior.attempt;
     }
-    require(!attemptsByOrder.has(orderKey), 'PAYMENT_ATTEMPT_PENDING');
+    require(!pendingByOrder.has(orderKey), 'PAYMENT_ATTEMPT_PENDING');
+    require(!consumedReviews.has(review.contentId), 'PAYMENT_QUOTE_CONSUMED');
 
-    const attempt = Object.freeze({ ...review, attemptId: 'attempt-test-' + (attemptsByKey.size + 1),
+    const attempt = Object.freeze({ ...review, attemptId: 'attempt-test-' + (attemptsById.size + 1),
       status: 'pending-simulation' });
-    attemptsByKey.set(key, attempt);
-    attemptsByOrder.set(orderKey, attempt);
+    const record = { attempt, orderKey, customerId: ownership.customerId,
+      consentVersion: ownership.consentVersion };
+    attemptsByKey.set(key, record);
+    attemptsById.set(attempt.attemptId, record);
+    pendingByOrder.set(orderKey, record);
+    consumedReviews.add(review.contentId);
     return attempt;
-  };
+  }
+
+  function cancelAttempt({ context, order, ownership, attemptId, decision }) {
+    checkOwner(context, order, ownership);
+    const record = attemptsById.get(attemptId);
+    require(record && matches(record.attempt, order, orderFields)
+      && record.customerId === ownership.customerId && record.consentVersion === ownership.consentVersion,
+      'PAYMENT_ACCESS_DENIED');
+    require(decision?.action === 'cancel', 'PAYMENT_CANCELLATION_REQUIRED');
+    require(decision.contentId === record.attempt.contentId, 'PAYMENT_QUOTE_CHANGED');
+    if (record.attempt.status === 'cancelled-simulation') return record.attempt;
+
+    require(pendingByOrder.get(record.orderKey) === record, 'PAYMENT_ATTEMPT_NOT_PENDING');
+    record.attempt = Object.freeze({ ...record.attempt, status: 'cancelled-simulation' });
+    pendingByOrder.delete(record.orderKey);
+    return record.attempt;
+  }
+
+  return Object.assign(requestAttempt, { cancelAttempt });
 }

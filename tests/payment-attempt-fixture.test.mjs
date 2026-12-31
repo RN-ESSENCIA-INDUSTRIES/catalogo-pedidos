@@ -74,3 +74,78 @@ test('retry keys are independent across stores and organizations', () => {
   const otherOrg = request(fixture({ organizationId: 'org-b' }));
   assert.equal(new Set([first.attemptId, otherStore.attemptId, otherOrg.attemptId]).size, 3);
 });
+
+function cancellation(data, attempt) {
+  return {
+    context: data.context,
+    order: data.order,
+    ownership: data.ownership,
+    attemptId: attempt.attemptId,
+    decision: { action: 'cancel', contentId: attempt.contentId },
+  };
+}
+
+test('cancels only the selected attempt and preserves approved terms and creation retry', () => {
+  const request = createPaymentAttemptFixture();
+  const data = fixture();
+  const pending = request(data);
+  const instruction = cancellation(data, pending);
+  const cancelled = request.cancelAttempt(instruction);
+
+  assert.deepEqual(cancelled, { ...pending, status: 'cancelled-simulation' });
+  assert(Object.isFrozen(cancelled));
+  assert.equal(pending.status, 'pending-simulation');
+  assert.equal(request(data), cancelled);
+  assert.equal(request.cancelAttempt(structuredClone(instruction)), cancelled);
+  assert(!JSON.stringify(cancelled).includes(data.ownership.customerId));
+  assert(!JSON.stringify(cancelled).includes(data.ownership.consentVersion));
+});
+
+test('requires another approved quote and repeated cancellation leaves its new attempt pending', () => {
+  const request = createPaymentAttemptFixture();
+  const data = fixture();
+  const instruction = cancellation(data, request(data));
+  const cancelled = request.cancelAttempt(instruction);
+  assert.throws(() => request({ ...data, retryKey: 'new-key' }), /PAYMENT_QUOTE_CONSUMED/);
+  const fresh = fixture({ quoteId: 'new-quote' });
+  assert.throws(() => request({ ...fresh, retryKey: 'new-key', approval: data.approval }), /PAYMENT_QUOTE_CHANGED/);
+  assert.throws(() => request(fresh), /PAYMENT_KEY_CONFLICT/);
+
+  const newer = request({ ...fresh, retryKey: 'new-key' });
+  assert.equal(newer.status, 'pending-simulation');
+  assert.notEqual(newer.attemptId, cancelled.attemptId);
+  assert.equal(request.cancelAttempt(instruction), cancelled);
+  assert.throws(() => request({ ...fixture({ quoteId: 'third-quote' }), retryKey: 'third-key' }), /PAYMENT_ATTEMPT_PENDING/);
+});
+
+test('denies cancellation across scope, version, owner or consent revision and keeps the original pending', () => {
+  const request = createPaymentAttemptFixture();
+  const data = fixture();
+  const pending = request(data);
+  const instruction = cancellation(data, pending);
+  const denied = [
+    { ...instruction, context: { ...instruction.context, authenticated: false } },
+    ...[
+      { storeId: 'other-store' }, { organizationId: 'other-org' }, { orderId: 'other-order' },
+      { orderVersion: 'v2' }, { customerId: 'other-customer' },
+    ].map(changes => cancellation(fixture(changes), pending)),
+    { ...instruction, ownership: { ...instruction.ownership, consentVersion: 'returned-ownership' } },
+    { ...instruction, attemptId: 'unknown-attempt' },
+  ];
+  for (const change of denied) assert.throws(() => request.cancelAttempt(change), /PAYMENT_ACCESS_DENIED/);
+  assert.equal(request(data), pending);
+  assert.throws(() => request({ ...data, retryKey: 'different-key' }), /PAYMENT_ATTEMPT_PENDING/);
+});
+
+test('requires explicit cancellation of the displayed attempt terms', () => {
+  const request = createPaymentAttemptFixture();
+  const data = fixture();
+  const pending = request(data);
+  const instruction = cancellation(data, pending);
+  for (const decision of [null, { ...instruction.decision, action: 'confirm' }]) {
+    assert.throws(() => request.cancelAttempt({ ...instruction, decision }), /PAYMENT_CANCELLATION_REQUIRED/);
+  }
+  assert.throws(() => request.cancelAttempt({ ...instruction,
+    decision: { ...instruction.decision, contentId: 'other-terms' } }), /PAYMENT_QUOTE_CHANGED/);
+  assert.equal(request(data), pending);
+});

@@ -13,3 +13,5 @@
 8. US-009b implementa un cálculo aislado de la revisión del pedido a partir de líneas preparadas y alternativas confiables de la misma tienda. Aprobar únicamente la versión y el contenido que vio el cliente autenticado. Entregar una versión ficticia apta para cotización y probar faltantes pendientes, cambios de versión o precio, acceso cruzado, retiro completo y compatibilidad con US-009a. Mantener el paquete estático y sus pruebas vigentes.
 
 9. US-009c implementa un registro aislado de intentos pendientes en memoria. Reutilizar la validación de US-009a, titularidad versionada del pedido y términos identificados por huella. Probar reintentos, claves en conflicto, nueva versión con tentativa pendiente y aislamiento. Verificar regresión del paquete TEST.
+
+10. US-009d conserva la función de creación y añade una operación explícita de cancelación en el mismo registro ficticio. Validar titularidad vigente, ámbito, versión e intento. Preservar la clave de creación y la huella consumida. Probar que una cancelación repetida o ajena no afecta otros intentos y que un intento nuevo requiere otra cotización aprobada. Ejecutar regresión de dominio y del paquete TEST.
