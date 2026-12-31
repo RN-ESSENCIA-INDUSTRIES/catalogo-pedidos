@@ -12,3 +12,4 @@
 - [x] US-009a: motor de cotización ficticia en centavos por tienda, desglose congelado, compatibilidad de modalidad/cuotas y comparación con versión definitiva del pedido.
 - [ ] Diseñar instrucciones del link manual vinculado a cotización y validación/conciliación de pagos temporales y boleto.
 - [x] US-009b: validar faltantes por línea, generar propuesta ficticia con total y exigir consentimiento exacto del cliente antes de obtener una versión definitiva para US-009a.
+- [ ] US-009c: aprobación de cotización y registro ficticio idempotente de intento pendiente, con bloqueo de cobros duplicados.
