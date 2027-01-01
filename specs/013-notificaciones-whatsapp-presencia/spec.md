@@ -1,0 +1,20 @@
+# US-013 · Avisos de pedidos por WhatsApp condicionados a presencia
+
+## Solicitud del propietario (31/12/2026)
+Añadir al Proyect. Catálogo avisos automáticos por WhatsApp sobre pedidos y sus actualizaciones **sólo cuando el cliente no esté online en el sitio web**. Es una idea registrada para implementación posterior, no una autorización de enviar mensajes ahora.
+
+## Comportamiento propuesto
+- Cada cambio relevante del pedido genera una notificación interna y persistente para su titular. Ejemplos candidatos: pedido recibido, preparado, faltantes que requieren decisión, pago pendiente/confirmado, despacho/entrega o cancelación. No emitir avisos por cambios internos sin relevancia para el cliente.
+- Online significa una sesión autenticada y asociada al titular del pedido, con el catálogo visible y una señal reciente de actividad. Considerar todos los dispositivos/sesiones; no confundir pestaña abandonada o en segundo plano con presencia activa. Usar reloj y expiración del servidor. Propuesta inicial: heartbeat 30 s, expiración 90 s, ajustables tras pruebas; ante error del servicio de presencia, no enviar hasta poder verificar de forma fiable.
+- Si está online, mostrar aviso interno (sin envío automático de WhatsApp). Si está offline, encolar un aviso transaccional sólo si tiene número verificado/consentimiento aplicable y habilitación de WhatsApp. Si se conecta antes del despacho, le llega el aviso interno y se suspende WhatsApp. Si lo lee antes del despacho, cancelar el envío redundante. Si una notificación queda sin leer al desconectarse, se propone reevaluar en una espera corta para eventos relevantes; confirmar regla al implementar.
+- Verificar presencia, titularidad, consentimiento y vigencia de la actualización otra vez inmediatamente antes del despacho. Mantener deduplicación por organización, pedido, destinatario y versión del evento; idempotencia, reintentos limitados, trazabilidad de estados y agrupación de cambios cercanos para evitar ruido o eventos obsoletos.
+- Avisos en portugués con nombre comercial configurable, referencia del pedido, cambio de estado y enlace seguro al pedido; no incluir datos personales innecesarios, información de pago confidencial, ni detalles de otros clientes. El destinatario puede gestionar su preferencia de avisos. Sin marketing ni campañas.
+- Conservar por separado las acciones manuales previamente previstas. Integración futura por proveedor oficial de WhatsApp Business y verificación de requisitos de consentimiento, plantillas, entrega y costos antes de activar. No se usan credenciales ni se envían mensajes reales durante desarrollo.
+
+## Criterios mínimos de aceptación
+1. Titular activo en cualquier dispositivo: aviso interno, cero WhatsApp automático.
+2. Titular offline, acepta notificaciones y evento vigente: un único aviso simulado, con registro.
+3. Reconexión o lectura antes del envío: cero WhatsApp automático duplicado.
+4. Presencia desconocida, número inválido/no verificado, usuario sin consentimiento, evento obsoleto o pedido de otra tienda/titular: no enviar.
+5. Repetición de evento o reintento no duplica; el sistema mantiene auditoría por pedido y aplica política de privacidad.
+6. Pruebas aisladas con datos ficticios en TEST; activación real sólo tras completar y autorizar integración.
