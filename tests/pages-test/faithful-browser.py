@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                 assert res["status"]=="passed",res
                 assert res["blocked_requests"]==0,res
                 reports.append(res)
-        assert len(list((visual.OUT/"current").glob("*.png")))==28
+        assert len(list((visual.OUT/"current").glob("*.png")))==32
         # Administration is a local, read-only preview, not an auth bypass for the commercial app.
         admin_reports=[]
         for size,viewport in visual.VIEWPORTS.items():
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                     expect(scope).to_be_visible()
                     expect(scope).to_contain_text(marker)
                     expect(scope.locator(".testAdminBadge")).to_be_visible()
-                    for selector in {"admin":["#newName","button[onclick='addProduct()']"],"ordersAdmin":["button[onclick*='catalogV13AdminAction']"],"clientsAdmin":["input[type=checkbox]","button[onclick*='saveClientCustomPrices']"],"visualIdentityAdmin":["#visualBrandName","button[onclick='saveVisualIdentity()']"],"visualMediaAdmin":["input[type=file]","button[onclick*='deleteVisualMedia']"],"ownerSecurityModal":["#staffEmail","#ownerNewRecoveryKey","button[onclick='saveStaffAccess()']"]}[panel]:
+                    for selector in {"admin":["#newName","button[onclick='addProduct()']"],"ordersAdmin":["button[onclick*='catalogV13AdminAction']"],"clientsAdmin":["input[type=checkbox]","button[onclick*='saveClientCustomPrices']"],"visualIdentityAdmin":["#visualBrandName","#visualLogoFile","button[onclick='clearVisualLogo()']","button[onclick='saveVisualIdentity()']"],"visualMediaAdmin":["input[type=file]","button[onclick*='deleteVisualMedia']"],"ownerSecurityModal":["#staffEmail","#ownerNewRecoveryKey","button[onclick='saveStaffAccess()']"]}[panel]:
                         expect(scope.locator(selector).first).to_be_disabled()
                     assert scope.evaluate("""el => Array.from(el.querySelectorAll('input,textarea,select')).every(x=>x.disabled||x.id==='visualMediaProduct')""")
                     assert scope.evaluate("""el => el.scrollWidth <= el.clientWidth + 2"""), (size,theme,panel)
@@ -297,4 +297,4 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         assert not external,external
         ctx.close()
         browser.close()
-print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":61,"bling_simulation":"passed","isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
+print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":65,"bling_simulation":"passed","isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
