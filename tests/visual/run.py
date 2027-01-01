@@ -201,13 +201,13 @@ def scenario(browser, size, viewport, theme, html):
         visible(page,"#customerName")
         hidden(page,"#orderReview")
         visible(page,"#orderSubmit")
-        expect(page.locator("#pedidoTotais .totalLine.big")).to_have_text(total)
+        assert page.locator("#pedidoTotais .totalLine.big").inner_text()==total
         assert page.locator("#pedido").evaluate("el => el.scrollWidth <= el.clientWidth + 2")
         page.locator("#pedido .orderBack").click()
         expect(page.locator("#pedido")).to_have_attribute("data-order-step","review")
         hidden(page,"#customerName")
         expect(page.locator(".orderQtyInput")).to_have_value("2")
-        expect(page.locator("#pedidoTotais .totalLine.big")).to_have_text(total)
+        assert page.locator("#pedidoTotais .totalLine.big").inner_text()==total
         try:
             page.locator("#pedido .orderBack").click()
         except Exception:
