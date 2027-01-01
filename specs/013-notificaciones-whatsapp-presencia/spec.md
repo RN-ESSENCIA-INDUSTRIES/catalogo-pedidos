@@ -18,3 +18,9 @@ Añadir al Proyect. Catálogo avisos automáticos por WhatsApp sobre pedidos y s
 4. Presencia desconocida, número inválido/no verificado, usuario sin consentimiento, evento obsoleto o pedido de otra tienda/titular: no enviar.
 5. Repetición de evento o reintento no duplica; el sistema mantiene auditoría por pedido y aplica política de privacidad.
 6. Pruebas aisladas con datos ficticios en TEST; activación real sólo tras completar y autorizar integración.
+
+## US-013a · Clasificación de presencia con datos ficticios
+
+Una instantánea confiable debe corresponder a la organización, tienda y titular del pedido. Para declarar ausencia se exige una lectura explícitamente completa y reciente. La lectura inválida, parcial, futura, caducada o de otro ámbito se clasifica como desconocida. Si la lectura es válida, una sesión autenticada, no revocada, visible y con actividad dentro de la ventana basta para declarar presencia. Solo cuando ninguna sesión cumple se declara ausencia. La edad se calcula con reloj de servidor y cada ventana excluye su límite superior. La instantánea vacía y completa acredita ausencia durante su vigencia. Las ventanas se proporcionan como parámetros de prueba.
+
+La clasificación solo devuelve online, offline o unknown. No expone identificadores ni genera avisos. Se prueba con fixtures sin sesión real, señal enviada por el navegador, teléfono ni proveedor. La bandeja, el consentimiento, la reevaluación al despachar y la retención quedan pendientes.

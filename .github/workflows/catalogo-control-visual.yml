@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test isolated domain contracts
-        run: node --test tests/bling*.test.mjs tests/payment-quote.test.mjs tests/order-revision.test.mjs tests/payment-attempt-fixture.test.mjs
+        run: node --test tests/bling*.test.mjs tests/payment-quote.test.mjs tests/order-revision.test.mjs tests/payment-attempt-fixture.test.mjs tests/order-presence.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

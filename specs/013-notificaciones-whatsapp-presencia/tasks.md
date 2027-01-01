@@ -5,3 +5,4 @@
 - [ ] Implementar cola, verificación antes del envío e idempotencia.
 - [ ] Probar simulación de WhatsApp, consentimiento y reconexión en TEST.
 - [ ] Validar integración oficial y autorizar activación real.
+- [x] US-013a: clasificar una instantánea ficticia de presencia multidispositivo con rechazo seguro de lectura incompleta o inválida.
