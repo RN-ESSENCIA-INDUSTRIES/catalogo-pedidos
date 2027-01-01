@@ -106,3 +106,9 @@
 - Promoção seletiva dos blobs revisados de desenvolvimento `747ff1e8e6ebd6b8db060002a6966f3072a7252d`, sem merge ou alteração de main. Revisão mostra itens/quantidades, preço e total; dados do cliente ficam somente na etapa seguinte. A tela vazia não expõe resumo nem ações de envio. Voltar preserva o carrinho; Continuar não reserva nem envia pedido. A rotina de envio existente é mantida.
 - [CI 53064068389](https://github.com/RN-ESSENCIA-INDUSTRIES/catalogo-pedidos/actions/runs/53064068389): Spec Kit, visual e pages-test aprovados. 58 testes de domínio; quatro cenários responsivos e de tema, 61 capturas no TEST, zero solicitações externas; checkout, reservas e Bling fictício aprovados. Revisão manual das capturas de mobile escuro e desktop claro. Artefato visual SHA-256 `e8b707b0d02e9d4d3be529a91ba257ed75935ac6cfadeb6beb9714234f4a4fba`.
 - Build isolado validado com identidade de conteúdo entre desenvolvimento e TEST. A verificação da publicação em Cloudflare será registrada após o deploy. Sem alterações de estoque, pagamentos, autenticação ou Bling real.
+
+
+### Verificação final 011 — 31/12/2026
+
+- CI do candidato `747ff1e8e6ebd6b8db060002a6966f3072a7252d`: 3/3 jobs aprovados; 58/58 testes de domínio; quatro cenários visual e funcional em Chromium; 61 capturas no TEST fiel, zero solicitações externas.
+- TEST publicado em `f4529f9aad469a686970f72a38b99de945e8fe7c` com atualização fast-forward e lease da cabeça anterior. Na URL pública https://elody-catalogo-test.pages.dev/ confirmou-se a nova UI: Modelo Teste A / Marsala / P, quantidade 1 e total R$ 213,00; dados do cliente ausentes na revisão, visíveis somente em Continuar; Voltar preserva item e total. O pedido fictício não foi enviado. Sem pagamento, consulta real ao Bling, alterações de estoque ou main. Conferência dos dois temas e viewports realizada pelo CI; no navegador público foi verificado o fluxo de navegação.

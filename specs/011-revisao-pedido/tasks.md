@@ -3,4 +3,4 @@
 - [x] Ajustar HTML, CSS e navegação da revisão sem alterar regra comercial.
 - [x] Adaptar build TEST e cenários visual/funcional.
 - [x] Verificar CI (Spec Kit, visual, pages-test).
-- [ ] Confirmar disponibilização e navegação no site TEST.
+- [x] Publicar e confirmar navegação no site TEST; registrar evidência no informe maestro.
