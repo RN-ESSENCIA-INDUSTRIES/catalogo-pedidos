@@ -30,3 +30,31 @@ export function classifyOrderPresence({ scope, snapshot, now, activityWindowMs, 
 
   return online ? 'online' : 'offline';
 }
+
+/**
+ * Evaluates a queued reference against fresh server-side state and presence.
+ * Eligibility is advisory. This function neither claims the queue entry nor sends anything.
+ */
+export function evaluateOrderNotice(input) {
+  const { candidate, dispatchState, snapshot, now, activityWindowMs, snapshotWindowMs, stateWindowMs } = input ?? {};
+  if (!scopeFields.every(field => validId(candidate?.[field]))
+    || !validId(candidate?.orderId) || !positiveWindow(candidate?.version)
+    || !sameScope(dispatchState, candidate) || dispatchState.orderId !== candidate.orderId
+    || dispatchState.complete !== true || !timestamp(now) || !positiveWindow(stateWindowMs)
+    || !timestamp(dispatchState.capturedAt) || dispatchState.capturedAt > now
+    || now - dispatchState.capturedAt >= stateWindowMs
+    || !positiveWindow(dispatchState.version) || !timestamp(dispatchState.expiresAt)
+    || !['read', 'channelEnabled', 'consented', 'recipientVerified'].every(field => typeof dispatchState[field] === 'boolean')) {
+    return 'state-unverified';
+  }
+
+  if (candidate.version !== dispatchState.version || now >= dispatchState.expiresAt) return 'event-obsolete';
+  if (dispatchState.read) return 'already-read';
+  if (!dispatchState.channelEnabled || !dispatchState.consented || !dispatchState.recipientVerified) {
+    return 'channel-ineligible';
+  }
+
+  const presence = classifyOrderPresence({ scope: candidate, snapshot, now, activityWindowMs, snapshotWindowMs });
+  if (presence === 'online') return 'customer-online';
+  return presence === 'offline' ? 'eligible' : 'presence-unverified';
+}

@@ -6,3 +6,5 @@
 5. Revisar requisitos actuales de integración oficial de WhatsApp, plantillas, permisos, costos y configuración por tienda; habilitar únicamente tras autorización de lanzamiento. Mantener modo manual existente.
 
 6. US-013a implementa primero la clasificación pura. Validar alcance exacto de la instantánea y cada sesión, reloj, integridad, duplicados, visibilidad, autenticación y vigencia. Verificar límites y múltiples dispositivos mediante pruebas Node. Mantener el módulo fuera del paquete estático.
+
+7. US-013b reutiliza la clasificación 013a y añade un verificador puro de alcance, versión vigente, vigencia, lectura, habilitación y consentimiento. Probar la evaluación repetida antes de un despacho ficticio. Aislar del build de Pages. La futura cola deberá arbitrar concurrencia y reevaluar con fuentes autenticadas antes de toda acción de proveedor.

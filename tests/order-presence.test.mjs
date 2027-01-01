@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyOrderPresence } from '../domain/order-presence.mjs';
+import { classifyOrderPresence, evaluateOrderNotice } from '../domain/order-presence.mjs';
 
 const scope = { organizationId:'org-test', storeId:'store-test', customerId:'owner-test' };
 const session = (patch = {}) => ({
@@ -53,4 +53,70 @@ test('duplicate or malformed sessions cannot be used to infer presence', () => {
     assert.equal(read([session(patch)]), 'unknown');
   }
   assert.equal(read([null]), 'unknown');
+});
+
+const queuedNotice = { ...scope, orderId: 'order-test', version: 2 };
+const currentState = {
+  ...queuedNotice, complete: true, capturedAt: 995, expiresAt: 1100,
+  read: false, channelEnabled: true, consented: true, recipientVerified: true,
+};
+const presenceSnapshot = { ...scope, complete: true, capturedAt: 995, sessions: [] };
+const dispatch = (patch = {}) => evaluateOrderNotice({
+  candidate: queuedNotice, dispatchState: currentState, snapshot: presenceSnapshot,
+  now: 1000, activityWindowMs: 100, snapshotWindowMs: 25, stateWindowMs: 20,
+  ...patch,
+});
+
+test('a fresh, scoped, unread notice for an offline verified customer is eligible in simulation', () => {
+  const state = structuredClone(currentState);
+  assert.equal(dispatch({ dispatchState: state }), 'eligible');
+  assert.deepEqual(state, currentState);
+  assert.equal(dispatch({ dispatchState: { ...state, capturedAt: 981, expiresAt: 1001 } }), 'eligible');
+});
+
+test('reevaluation blocks reconnection on any device, reading and consent revocation', () => {
+  assert.equal(dispatch(), 'eligible');
+  const active = session({ sessionId: 'device-2-test' });
+  const snapshot = { ...presenceSnapshot, sessions: [session({ visible: false }), active] };
+  assert.equal(dispatch({ snapshot }), 'customer-online');
+  assert.equal(dispatch({ dispatchState: { ...currentState, read: true } }), 'already-read');
+  assert.equal(dispatch({ dispatchState: { ...currentState, consented: false } }), 'channel-ineligible');
+  assert.equal(dispatch({ dispatchState: { ...currentState, channelEnabled: false } }), 'channel-ineligible');
+  assert.equal(dispatch({ dispatchState: { ...currentState, recipientVerified: false } }), 'channel-ineligible');
+});
+
+test('newer or mismatched event versions and expiry at the exact boundary block dispatch', () => {
+  for (const version of [1, 3]) {
+    assert.equal(dispatch({ dispatchState: { ...currentState, version } }), 'event-obsolete');
+  }
+  for (const expiresAt of [999, 1000]) {
+    assert.equal(dispatch({ dispatchState: { ...currentState, expiresAt } }), 'event-obsolete');
+  }
+});
+
+test('different organization, store, owner or order cannot supply dispatch state', () => {
+  for (const field of [...Object.keys(scope), 'orderId']) {
+    assert.equal(dispatch({ dispatchState: { ...currentState, [field]: 'other-test' } }), 'state-unverified');
+  }
+  assert.equal(dispatch({ candidate: { ...queuedNotice, orderId: '' } }), 'state-unverified');
+});
+
+test('missing, stale, foreign or invalid presence cannot authorize dispatch', () => {
+  for (const patch of [{ complete: false }, { capturedAt: 975 }, { capturedAt: 1001 },
+    { sessions: null }, { customerId: 'other-test' }]) {
+    assert.equal(dispatch({ snapshot: { ...presenceSnapshot, ...patch } }), 'presence-unverified');
+  }
+  assert.equal(dispatch({ snapshot: null }), 'presence-unverified');
+});
+
+test('malformed, incomplete, stale or future dispatch state fails closed', () => {
+  for (const patch of [{ complete: false }, { capturedAt: 980 }, { capturedAt: 1001 },
+    { read: null }, { channelEnabled: 'true' }, { consented: undefined },
+    { recipientVerified: 'true' }, { version: 0 }, { expiresAt: '1100' }]) {
+    assert.equal(dispatch({ dispatchState: { ...currentState, ...patch } }), 'state-unverified');
+  }
+  for (const patch of [{ dispatchState: null }, { candidate: null }, { stateWindowMs: 0 }, { now: NaN }]) {
+    assert.equal(dispatch(patch), 'state-unverified');
+  }
+  assert.equal(evaluateOrderNotice(null), 'state-unverified');
 });
