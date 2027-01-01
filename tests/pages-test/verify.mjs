@@ -12,7 +12,7 @@ try {
   assert.deepEqual(readdirSync(dir).sort(),["_headers","index.html","version.json"]);
   const html=readFileSync(join(dir,"index.html"),"utf8");
   const headers=readFileSync(join(dir,"_headers"),"utf8");
-  for(const marker of ["AMBIENTE TESTE","compactFashionHeader","productDetailModal","modelSizeGuideModal","catalogFilterModal","accountDrawer","SIMULAR PEDIDO TESTE","testBlingPanel","Simular leitura agora"])assert(html.includes(marker));
+  for(const marker of ["AMBIENTE TESTE","compactFashionHeader","productDetailModal","modelSizeGuideModal","catalogFilterModal","accountDrawer","SIMULAR PEDIDO TESTE","testBlingPanel","Simular leitura agora","orderReviewStyles","orderContinue","orderCheckout","orderSummaryArea"])assert(html.includes(marker));
   assert(headers.includes("connect-src 'self'")&&headers.includes("X-Robots-Tag: noindex, nofollow"));
   const {version}=JSON.parse(readFileSync(join(dir,"version.json"),"utf8"));
   assert.match(version,/^[a-f0-9]{64}$/);

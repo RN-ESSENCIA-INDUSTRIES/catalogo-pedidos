@@ -2097,6 +2097,80 @@ body.catalog-dark-mode #productDetailModal .productDetailSelection{background:#1
 body.catalog-dark-mode #pedido .orderTop{background:#1f1f1f!important;border-color:#4b4b4b!important}
 body.catalog-dark-mode #pedido .orderTop small{color:#dedede!important}
 </style>
+<style id="orderReviewStyles">
+#pedido.orderWindow{
+ --order-bg:#f5f2ef;--order-card:#fff;--order-ink:#282421;--order-muted:#706962;--order-line:#e7dfd9;
+ --order-accent:#712c42;--order-on-accent:#fff;--order-control:#f2ede9;--order-shadow:0 8px 24px #281a1610;
+ background:var(--order-bg)!important;color:var(--order-ink)!important
+}
+body.catalog-dark-mode #pedido.orderWindow{
+ --order-bg:#1b1b1b;--order-card:#262626;--order-ink:#f3efec;--order-muted:#c2bbb5;--order-line:#414141;
+ --order-accent:#edc6d1;--order-on-accent:#3d1727;--order-control:#343434;--order-shadow:0 8px 24px #0003;
+ background:var(--order-bg)!important;color:var(--order-ink)!important
+}
+#pedido [hidden]{display:none!important}
+#pedido .orderShell{width:min(1040px,100%)!important;padding:0 20px 32px!important;background:var(--order-bg)!important;color:var(--order-ink)!important}
+#pedido .orderTop{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;background:var(--order-bg)!important;border-color:var(--order-line)!important;padding:14px 0!important;margin-bottom:16px}
+#pedido .orderTop h2{color:var(--order-ink)!important;font-size:clamp(20px,4vw,25px)!important;line-height:1.2}
+#pedido .orderTop small{color:var(--order-muted)!important;font-size:12px!important;margin:5px 0 0}
+#pedido .orderBack{min-width:64px!important;padding:9px 12px!important;border:1px solid var(--order-line)!important;border-radius:11px!important;background:var(--order-card)!important;color:var(--order-ink)!important;box-shadow:none!important}
+#pedido .orderSpacer{width:64px!important}
+#pedido .orderLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,330px);align-items:start;gap:18px}
+#pedido .orderLayout>*,#pedido .orderReview,#pedido .orderCheckout{min-width:0}
+#pedido[data-order-empty="true"] .orderLayout{grid-template-columns:minmax(0,1fr)}
+#pedido .orderSummaryArea{position:sticky;top:86px}
+#pedido .orderSummaryArea>h3{font-size:15px;margin:0 0 10px;color:var(--order-ink)!important;font-weight:750}
+#pedido .modelGroup,#pedido .customerBox,#pedido .totalBox,#pedido .orderReview .empty{background:var(--order-card)!important;color:var(--order-ink)!important;border:1px solid var(--order-line)!important;border-radius:16px!important;box-shadow:var(--order-shadow)!important;padding:15px!important;margin:0 0 14px!important}
+#pedido .modelGroup h4{font-size:16px;margin:0 0 6px;color:var(--order-ink)!important}
+#pedido .pedido-item.editable{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0!important;background:transparent!important;border-color:var(--order-line)!important;color:var(--order-ink)!important}
+#pedido .pedido-item.editable img{width:58px;height:70px;border-radius:10px}
+#pedido .pedido-item.editable .txt{min-width:0}
+#pedido .pedido-item.editable .itemName{font-size:14px!important;line-height:1.35;white-space:normal;overflow-wrap:anywhere;color:var(--order-ink)!important}
+#pedido .pedido-item.editable .itemMeta{font-size:12px!important;color:var(--order-muted)!important;line-height:1.4}
+#pedido .pedido-item.editable .itemPrice{font-size:15px!important;color:var(--order-ink)!important;font-variant-numeric:tabular-nums}
+#pedido .orderEditBox{gap:8px}
+#pedido .orderQtyEditor{grid-template-columns:36px 40px 36px;background:var(--order-control)!important;border:1px solid var(--order-line)!important;border-radius:11px!important;box-shadow:none!important}
+#pedido .orderQtyEditor button,#pedido .orderQtyEditor .orderQtyInput{height:40px;min-height:40px;padding:4px!important;color:var(--order-ink)!important;background:var(--order-control)!important;font-size:16px!important}
+#pedido .orderQtyEditor button.plus{color:var(--order-on-accent)!important;background:var(--order-accent)!important}
+#pedido .orderQtyEditor button:disabled{opacity:.45!important;cursor:not-allowed}
+#pedido .orderQtyEditor .orderQtyInput{background:var(--order-card)!important}
+#pedido .removeLine{background:transparent!important;color:var(--order-muted)!important;border:1px solid var(--order-line)!important;width:40px;height:40px;border-radius:10px!important;line-height:1!important;box-shadow:none!important}
+#pedido .modelSubtotal{font-size:12px;color:var(--order-muted)!important;font-weight:700;margin-top:10px}
+#pedido .totalBox{margin-bottom:8px!important}
+#pedido .totalLine{font-size:14px;line-height:1.45;color:var(--order-muted)!important;padding:6px 0!important;font-variant-numeric:tabular-nums}
+#pedido .totalLine b{color:var(--order-ink)!important}
+#pedido .totalLine.big{font-size:21px!important;color:var(--order-ink)!important;border-color:var(--order-line)!important;padding-top:14px!important;margin-top:8px!important;background:transparent!important}
+#pedido .orderActions{position:static!important;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:transparent!important;backdrop-filter:none!important;padding:0!important;margin:0!important}
+#pedido .orderActions .primary,#pedido .orderEmptyBack{min-height:46px;border-radius:12px!important;background:var(--order-accent)!important;color:var(--order-on-accent)!important;border:1px solid var(--order-accent)!important;font-size:14px!important;box-shadow:none!important}
+#pedido .orderActions .orderClear{min-height:40px;background:transparent!important;color:var(--order-muted)!important;border:0!important;box-shadow:none!important;text-decoration:underline;text-underline-offset:3px;font-size:12px!important}
+#pedido .orderReview .empty{max-width:480px;margin:22px auto!important;text-align:center;padding:28px 20px!important;color:var(--order-muted)!important}
+#pedido .orderReview .empty .orderEmptyBack{max-width:270px;margin-top:18px}
+#pedido .orderCheckout h3{margin:0 0 14px!important;font-size:16px}
+#pedido .orderCheckout label{font-size:13px;color:var(--order-muted)!important}
+#pedido .orderCheckout input,#pedido .orderCheckout textarea{background:var(--order-control)!important;border:1px solid var(--order-line)!important;color:var(--order-ink)!important;border-radius:10px!important;box-shadow:none!important}
+#pedido .orderCheckout .help{display:block;color:var(--order-muted)!important;line-height:1.5;margin:12px 0 0!important;font-size:12px!important}
+#pedido button{transition:transform 120ms ease,opacity 120ms ease,box-shadow 120ms ease}
+#pedido button:active:not(:disabled){transform:scale(.97)}
+#pedido button:focus-visible,#pedido input:focus-visible,#pedido textarea:focus-visible{outline:2px solid var(--order-accent)!important;outline-offset:2px}
+@media(hover:hover){#pedido button:hover:not(:disabled){opacity:.88}}
+@media(max-width:720px){
+ #pedido .orderShell{padding:0 12px 26px!important}
+ #pedido .orderLayout{grid-template-columns:minmax(0,1fr);gap:8px}
+ #pedido .orderSummaryArea{position:static}
+ #pedido .orderTop{padding:12px 0!important;gap:6px}
+ #pedido .orderTop small{font-size:11px!important}
+ #pedido .orderBack{min-width:48px!important;padding:9px 8px!important}
+ #pedido .orderSpacer{width:48px!important}
+}
+@media(max-width:520px){
+ #pedido .pedido-item.editable{grid-template-columns:55px minmax(0,1fr);gap:5px 10px}
+ #pedido .pedido-item.editable img{grid-row:1/3;align-self:start;width:55px;height:70px}
+ #pedido .orderEditBox{grid-column:2;justify-content:space-between;min-width:0}
+ #pedido .orderQtyEditor{grid-template-columns:34px 36px 34px}
+ #pedido .modelGroup,#pedido .totalBox{padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#pedido button{transition:none!important}#pedido button:active{transform:none!important}}
+</style>
 </head>
 <body class="">
 <header class="elodyMainHeader compactFashionHeader">
@@ -2738,28 +2812,38 @@ body.catalog-dark-mode #pedido .orderTop small{color:#dedede!important}
    </div>
   </div></details></div>
 
-<section id="pedido" class="pedido orderWindow hide" role="dialog" aria-modal="true" aria-label="Meu pedido">
+<section id="pedido" class="pedido orderWindow hide" role="dialog" aria-modal="true" aria-label="Meu pedido" data-order-step="review" data-order-empty="true">
  <div class="orderShell">
   <div class="orderTop">
-   <button class="secondary orderBack" onclick="closeOrder()">← Voltar</button>
-   <div><h2>Meu pedido</h2><small>Edite quantidades antes de enviar</small></div>
-   <div class="orderSpacer"></div>
+   <button class="secondary orderBack" type="button" onclick="backOrderStep()">← Voltar</button>
+   <div><h2 id="orderHeading" tabindex="-1">Meu pedido</h2><small id="orderSubtitle">Revise os itens e quantidades</small></div>
+   <div class="orderSpacer" aria-hidden="true"></div>
   </div>
-  <section class="customerBox" style="box-shadow:none;margin-bottom:10px">
-   <h3 style="margin-top:0">Dados do cliente</h3>
-   <div class="grid">
-    <div class="field"><label>Nome</label><input id="customerName" placeholder="Nome do cliente" oninput="saveCustomerMeta()"></div>
-    <div class="field"><label>Telefone</label><input id="customerPhone" inputmode="tel" placeholder="(11) 99999-9999" oninput="saveCustomerMeta()"></div>
+  <div class="orderLayout">
+   <div id="orderReview" class="orderReview">
+    <div id="pedidoItens"></div>
    </div>
-   <div class="field" style="margin-top:8px"><label>Observações</label><textarea id="customerNotes" placeholder="Ex.: entrega, referência, ajustes..." oninput="saveCustomerMeta()"></textarea></div>
-  </section>
-  <div id="pedidoItens"></div>
-  <div id="pedidoTotais"></div>
-  <div class="orderActions">
-   <button class="primary" onclick="sendWhatsApp()">ENVIAR PELO WHATSAPP</button>
-   <button class="danger" onclick="clearOrder()">Limpar</button>
+   <div id="orderCheckout" class="orderCheckout" hidden>
+    <section class="customerBox" style="box-shadow:none;margin-bottom:10px">
+     <h3>Dados do cliente</h3>
+     <div class="grid">
+      <div class="field"><label for="customerName">Nome</label><input id="customerName" placeholder="Nome do cliente" oninput="saveCustomerMeta()"></div>
+      <div class="field"><label for="customerPhone">Telefone</label><input id="customerPhone" inputmode="tel" placeholder="(11) 99999-9999" oninput="saveCustomerMeta()"></div>
+     </div>
+     <div class="field" style="margin-top:8px"><label for="customerNotes">Observações</label><textarea id="customerNotes" placeholder="Ex.: entrega, referência, ajustes..." oninput="saveCustomerMeta()"></textarea></div>
+     <small class="help">Ao enviar, o pedido é registrado e o WhatsApp é aberto com a lista pronta.</small>
+    </section>
+   </div>
+   <aside id="orderSummaryArea" class="orderSummaryArea" aria-label="Resumo do pedido" hidden>
+    <h3>Resumo do pedido</h3>
+    <div id="pedidoTotais"></div>
+    <div class="orderActions">
+     <button id="orderContinue" type="button" class="primary" onclick="continueOrder()">Continuar</button>
+     <button id="orderSubmit" type="button" class="primary" onclick="sendWhatsApp()" hidden>ENVIAR PELO WHATSAPP</button>
+     <button id="orderClear" type="button" class="orderClear" onclick="clearOrder()">Limpar pedido</button>
+    </div>
+   </aside>
   </div>
-  <small class="help">Use − e + ou toque no número para digitar a quantidade exata. Ao enviar, o pedido é registrado e o WhatsApp é aberto com a lista pronta.</small>
  </div>
 </section>
 </main>
@@ -3547,11 +3631,34 @@ function lineInfo(o){let p=products.find(x=>String(x.id)===String(o.id));if(!p)r
 function orderSummary(){let subtotal=0,discount=0,total=0,units=0;order.forEach(o=>{let pi=lineInfo(o);subtotal+=pi.gross;discount+=pi.discountValue;total+=pi.total;units+=o.qty});return {subtotal,discount,total,units}}
 function groupedOrder(){let map=new Map();order.forEach((o,i)=>{let key=String(o.id);if(!map.has(key))map.set(key,{id:o.id,name:o.name,items:[],subtotal:0});let g=map.get(key),pi=lineInfo(o);g.items.push({...o,_index:i,_price:pi});g.subtotal+=pi.total});return [...map.values()]}
 function updateCount(){let s=orderSummary(),c=document.getElementById("count"),b=document.getElementById("bottomTotal"),h=document.getElementById("headerCartCount"),f=document.getElementById("floatingCartCount");if(c)c.textContent=s.units;if(b)b.textContent=money(s.total);if(h)h.textContent=s.units;if(f)f.textContent=s.units}
+function setOrderStep(step,focus=false){
+ const panel=document.getElementById('pedido');
+ const empty=!order.length,checkout=step==='checkout'&&!empty;
+ panel.dataset.orderStep=checkout?'checkout':'review';
+ panel.dataset.orderEmpty=String(empty);
+ panel.setAttribute('aria-label',checkout?'Dados para envio':'Meu pedido');
+ document.getElementById('orderReview').hidden=checkout;
+ document.getElementById('orderCheckout').hidden=!checkout;
+ document.getElementById('orderSummaryArea').hidden=empty;
+ document.getElementById('orderContinue').hidden=checkout||empty;
+ document.getElementById('orderSubmit').hidden=!checkout;
+ document.getElementById('orderClear').hidden=checkout||empty;
+ document.getElementById('orderHeading').textContent=checkout?'Dados para envio':'Meu pedido';
+ document.getElementById('orderSubtitle').textContent=checkout?'Confira os dados antes de enviar':'Revise os itens e quantidades';
+ if(focus){panel.scrollTop=0;document.getElementById('orderHeading').focus({preventScroll:true})}
+}
+function continueOrder(){if(order.length){fillCustomerMeta();setOrderStep('checkout',true)}}
+function backOrderStep(){
+ const panel=document.getElementById('pedido');
+ if(panel.dataset.orderStep==='checkout')setOrderStep('review',true);
+ else closeOrder();
+}
 function showOrder(scroll=true){
  const panel=document.getElementById("pedido");panel.classList.remove("hide");document.body.classList.add('order-open');fillCustomerMeta();let x=document.getElementById("pedidoItens");
  if(!order.length)x.innerHTML=`<div class="empty">Nenhum produto selecionado ainda.<button class="secondary orderEmptyBack" onclick="closeOrder()">Voltar ao catálogo</button></div>`;
- else x.innerHTML=groupedOrder().map(g=>`<div class="modelGroup"><h4>${esc(g.name)}</h4>${g.items.map(o=>{let p=products.find(x=>String(x.id)===String(o.id)),st=p?currentStock(p,o.variant,o.size):null,plusBlocked=!!(p?.out||st===0||(st!==null&&o.qty>=st));return `<div class="pedido-item editable"><img src="${o.image||blank}"><div class="txt"><div class="itemName">${esc(o.variant)} · ${esc(shortSize(o.size))}</div><div class="itemMeta">${money(o._price.unit)} / un. · ${o._price.mode}${o._price.discount>0?` · -${o._price.discount}%`:''}</div><div class="itemPrice">${money(o._price.total)}</div></div><div class="orderEditBox"><div class="orderQtyEditor"><button onclick="changeOrderQty(${o._index},-1)" ${o.qty<=1?'disabled':''}>−</button><input class="orderQtyInput" type="number" min="1" inputmode="numeric" value="${o.qty}" aria-label="Quantidade" onfocus="this.select()" onkeydown="if(event.key==='Enter')this.blur()" onchange="setOrderQty(${o._index},this.value)"><button class="plus" onclick="changeOrderQty(${o._index},1)" ${plusBlocked?'disabled':''}>+</button></div><button class="danger removeLine" title="Remover" aria-label="Remover ${esc(o.variant)}" onclick="removeOrder(${o._index})">×</button></div></div>`}).join('')}<div class="modelSubtotal">Subtotal: ${money(g.subtotal)}</div></div>`).join('');
+ else x.innerHTML=groupedOrder().map(g=>`<div class="modelGroup"><h4>${esc(g.name)}</h4>${g.items.map(o=>{let p=products.find(x=>String(x.id)===String(o.id)),st=p?currentStock(p,o.variant,o.size):null,plusBlocked=!!(p?.out||st===0||(st!==null&&o.qty>=st));return `<div class="pedido-item editable"><img src="${o.image||blank}"><div class="txt"><div class="itemName">${esc(o.variant)} · ${esc(shortSize(o.size))}</div><div class="itemMeta">${money(o._price.unit)} / un. · ${o._price.mode}${o._price.discount>0?` · -${o._price.discount}%`:''}</div><div class="itemPrice">${money(o._price.total)}</div></div><div class="orderEditBox"><div class="orderQtyEditor"><button type="button" aria-label="Diminuir quantidade" onclick="changeOrderQty(${o._index},-1)" ${o.qty<=1?'disabled':''}>−</button><input class="orderQtyInput" type="number" min="1" inputmode="numeric" value="${o.qty}" aria-label="Quantidade" onfocus="this.select()" onkeydown="if(event.key==='Enter')this.blur()" onchange="setOrderQty(${o._index},this.value)"><button type="button" class="plus" aria-label="Aumentar quantidade" onclick="changeOrderQty(${o._index},1)" ${plusBlocked?'disabled':''}>+</button></div><button class="danger removeLine" title="Remover" aria-label="Remover ${esc(o.variant)}" onclick="removeOrder(${o._index})">×</button></div></div>`}).join('')}<div class="modelSubtotal">Subtotal: ${money(g.subtotal)}</div></div>`).join('');
  let s=orderSummary(),minAt=getGlobalWholesaleMinQty(),at=wholesaleActive(s.units),special=clientHasWholesaleNoMin(),personal=orderHasPersonalizedPrice();document.getElementById('pedidoTotais').innerHTML=`<div class="totalBox"><div class="totalLine"><span>Peças</span><b>${s.units}</b></div>${(minAt>0||special||personal)?`<div class="totalLine"><span>Preço</span><b>${priceModeLabel(s.units)}</b></div>${(!at&&!special&&!personal&&minAt>0)?`<div class="totalLine"><span>Faltam para atacado</span><b>${Math.max(0,minAt-s.units)} peça(s)</b></div>`:''}`:''}<div class="totalLine"><span>Subtotal</span><b>${money(s.subtotal)}</b></div>${s.discount>0?`<div class="totalLine"><span>Descontos</span><b>- ${money(s.discount)}</b></div>`:''}<div class="totalLine big"><span>TOTAL</span><span>${money(s.total)}</span></div></div>`;
+ setOrderStep(scroll?'review':panel.dataset.orderStep);
  if(scroll)panel.scrollTop=0
 }
 function closeOrder(){document.getElementById('pedido').classList.add('hide');document.body.classList.remove('order-open')}

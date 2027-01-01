@@ -174,6 +174,13 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
                 assert banner.evaluate("el => el.getBoundingClientRect().top < 30 && el.scrollWidth <= el.clientWidth + 2")
                 page.locator("#floatingCartBubble").click()
                 expect(page.locator("#testOrderUpdateNotice")).to_be_visible()
+                expect(page.locator("#customerName")).to_be_hidden()
+                expect(page.locator("#orderSubmit")).to_be_hidden()
+                page.locator("#orderContinue").click()
+                expect(page.locator("#customerName")).to_be_visible()
+                expect(page.locator("#testOrderUpdateNotice")).to_be_visible()
+                assert page.evaluate("testReservations.size")==0
+                page.screenshot(path=str(visual.OUT/"current"/("checkout-"+size+"-"+theme+".png")))
                 page.get_by_role("button",name="SIMULAR PEDIDO TESTE").click()
                 expect(page.locator("#appModalMessage")).to_contain_text("Pedido simulado localmente")
                 expect(button).to_be_disabled()
@@ -204,13 +211,31 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         page.goto(visual.URL)
         card=page.locator('#catalog details.card[data-product-id="901"]')
         expect(card).to_be_visible()
+        # An empty order should not expose personal fields or inactive totals/actions.
+        page.evaluate("showOrder()")
+        expect(page.locator("#pedido")).to_have_attribute("data-order-empty","true")
+        expect(page.locator("#pedido .empty")).to_be_visible()
+        for selector in ("#orderCheckout","#orderSummaryArea","#orderContinue","#orderSubmit","#orderClear"):
+            expect(page.locator(selector)).to_be_hidden()
+        page.screenshot(path=str(visual.OUT/"current"/"order-empty-mobile.png"))
+        page.locator("#pedido .orderEmptyBack").click()
+        expect(page.locator("#pedido")).to_be_hidden()
         card.locator(".compactProductName").click()
         page.locator("#productDetailOptions .colorOption").first.locator(".plus").click()
         page.locator("#productDetailOptions .colorOption").nth(1).locator(".plus").click()
         page.locator("#productDetailAddBtn").click()
         page.locator("#floatingCartBubble").click()
+        expect(page.locator("#customerName")).to_be_hidden()
+        expect(page.locator("#orderSubmit")).to_be_hidden()
+        page.locator("#orderContinue").click()
+        expect(page.locator("#customerName")).to_be_visible()
         expect(page.locator("#customerName")).to_have_attribute("readonly","")
         expect(page.locator("#customerName")).to_have_value("CLIENTE TESTE")
+        assert page.evaluate("testReservations.size")==0
+        page.locator("#pedido .orderBack").click()
+        expect(page.locator("#customerName")).to_be_hidden()
+        assert page.evaluate("orderSummary().units")==2
+        page.locator("#orderContinue").click()
         # Duplicate demand and stale reservations are injected only in the isolated fixture.
         submit=page.get_by_role("button",name="SIMULAR PEDIDO TESTE")
         snapshot=page.evaluate("""() => {
@@ -272,4 +297,4 @@ with tempfile.TemporaryDirectory(prefix="elody-faithful-captures-") as directory
         assert not external,external
         ctx.close()
         browser.close()
-print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":56,"bling_simulation":"passed","isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
+print(json.dumps({"visual":reports,"admin":admin_reports,"update_notice":update_reports,"captures":61,"bling_simulation":"passed","isolated_checkout":"passed","variant_reservations":"passed","external_requests":0},ensure_ascii=False))
