@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyOrderPresence, evaluateOrderNotice } from '../domain/order-presence.mjs';
+import { classifyOrderPresence, createOrderNoticeClaimFixture, evaluateOrderNotice } from '../domain/order-presence.mjs';
 
 const scope = { organizationId:'org-test', storeId:'store-test', customerId:'owner-test' };
 const session = (patch = {}) => ({
@@ -61,11 +61,13 @@ const currentState = {
   read: false, channelEnabled: true, consented: true, recipientVerified: true,
 };
 const presenceSnapshot = { ...scope, complete: true, capturedAt: 995, sessions: [] };
-const dispatch = (patch = {}) => evaluateOrderNotice({
+const dispatchInput = (patch = {}) => ({
   candidate: queuedNotice, dispatchState: currentState, snapshot: presenceSnapshot,
   now: 1000, activityWindowMs: 100, snapshotWindowMs: 25, stateWindowMs: 20,
   ...patch,
 });
+
+const dispatch = patch => evaluateOrderNotice(dispatchInput(patch));
 
 test('a fresh, scoped, unread notice for an offline verified customer is eligible in simulation', () => {
   const state = structuredClone(currentState);
@@ -119,4 +121,46 @@ test('malformed, incomplete, stale or future dispatch state fails closed', () =>
     assert.equal(dispatch(patch), 'state-unverified');
   }
   assert.equal(evaluateOrderNotice(null), 'state-unverified');
+});
+
+test('a synthetic claim is recorded once per instance and returns no payload', async () => {
+  const reserve = createOrderNoticeClaimFixture();
+  const input = dispatchInput();
+  const before = structuredClone(input);
+  const outcomes = await Promise.all(Array.from({ length: 4 }, () => Promise.resolve().then(() => reserve(input))));
+  assert.deepEqual(outcomes, ['reserved', 'already-reserved', 'already-reserved', 'already-reserved']);
+  assert.deepEqual(input, before);
+  assert.equal(createOrderNoticeClaimFixture()(input), 'reserved');
+});
+
+test('negative evaluations never consume the reference and take precedence over duplicate status', () => {
+  const reserve = createOrderNoticeClaimFixture();
+  const cases = [
+    [dispatchInput({ snapshot: null }), 'presence-unverified'],
+    [dispatchInput({ snapshot: { ...presenceSnapshot, sessions: [session()] } }), 'customer-online'],
+    [dispatchInput({ dispatchState: { ...currentState, read: true } }), 'already-read'],
+    [dispatchInput({ dispatchState: { ...currentState, consented: false } }), 'channel-ineligible'],
+    [dispatchInput({ dispatchState: { ...currentState, version: 3 } }), 'event-obsolete'],
+    [dispatchInput({ dispatchState: { ...currentState, storeId: 'foreign-test' } }), 'state-unverified'],
+  ];
+  for (const [input, status] of cases) assert.equal(reserve(input), status);
+  assert.equal(reserve(dispatchInput()), 'reserved');
+  for (const [input, status] of cases) assert.equal(reserve(input), status);
+  assert.equal(reserve(dispatchInput()), 'already-reserved');
+});
+
+test('unique keys retain all scope dimensions and version without delimiter collisions', () => {
+  const reserve = createOrderNoticeClaimFixture();
+  const variants = [queuedNotice, ...Object.keys(queuedNotice).map(field => ({
+    ...queuedNotice, [field]: field === 'version' ? 3 : 'different-test',
+  })), { ...queuedNotice, organizationId: 'org|store', storeId: 'test' },
+  { ...queuedNotice, organizationId: 'org', storeId: 'store|test' }];
+  for (const candidate of variants) {
+    const input = dispatchInput({
+      candidate, dispatchState: { ...currentState, ...candidate },
+      snapshot: { ...presenceSnapshot, ...candidate },
+    });
+    assert.equal(reserve(input), 'reserved');
+    assert.equal(reserve(input), 'already-reserved');
+  }
 });

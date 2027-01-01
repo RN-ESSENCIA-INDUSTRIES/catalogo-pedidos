@@ -8,3 +8,5 @@
 6. US-013a implementa primero la clasificación pura. Validar alcance exacto de la instantánea y cada sesión, reloj, integridad, duplicados, visibilidad, autenticación y vigencia. Verificar límites y múltiples dispositivos mediante pruebas Node. Mantener el módulo fuera del paquete estático.
 
 7. US-013b reutiliza la clasificación 013a y añade un verificador puro de alcance, versión vigente, vigencia, lectura, habilitación y consentimiento. Probar la evaluación repetida antes de un despacho ficticio. Aislar del build de Pages. La futura cola deberá arbitrar concurrencia y reevaluar con fuentes autenticadas antes de toda acción de proveedor.
+
+8. US-013c prueba deduplicación de un intento ficticio en una instancia en memoria. Reutilizar la evaluación justo antes de reservar y excluir el módulo de Pages. Validar que reconexión, lectura, revocación o estado incompleto no consuman ni revelen una reserva.

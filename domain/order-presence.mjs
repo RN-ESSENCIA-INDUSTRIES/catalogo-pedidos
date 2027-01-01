@@ -58,3 +58,22 @@ export function evaluateOrderNotice(input) {
   if (presence === 'online') return 'customer-online';
   return presence === 'offline' ? 'eligible' : 'presence-unverified';
 }
+
+/**
+ * Creates a single-instance synthetic claim ledger. No provider, persistence or retry scheduling.
+ */
+export function createOrderNoticeClaimFixture() {
+  const reserved = new Set();
+
+  return function reserveOrderNotice(input) {
+    const eligibility = evaluateOrderNotice(input);
+    if (eligibility !== 'eligible') return eligibility;
+
+    const { organizationId, storeId, customerId, orderId, version } = input.candidate;
+    const key = JSON.stringify([organizationId, storeId, customerId, orderId, version]);
+    if (reserved.has(key)) return 'already-reserved';
+
+    reserved.add(key);
+    return 'reserved';
+  };
+}
