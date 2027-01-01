@@ -1,5 +1,6 @@
 """Offline UI smoke tests, screenshots and explicit reference comparison."""
 import argparse
+from io import BytesIO
 import json
 import re
 import sys
@@ -17,7 +18,7 @@ BASELINES = Path(__file__).with_name("baselines")
 URL = "http://catalogo.test/index.html"
 VIEWPORTS = {"mobile": {"width": 390, "height": 844},
              "desktop": {"width": 1280, "height": 900}}
-SCENES = ("inicio", "favoritos", "detalle", "color", "guia", "carrito", "menu")
+SCENES = ("inicio", "favoritos", "filtros", "detalle", "color", "guia", "carrito", "menu")
 EXPECTED = {f"{size}-{theme}-{scene}.png" for size in VIEWPORTS
             for theme in ("light", "dark") for scene in SCENES}
 # Reference tolerance: pixel is different if any RGB channel changes by >16.
@@ -143,6 +144,22 @@ def scenario(browser, size, viewport, theme, html):
         prefix = f"{size}-{theme}"
         shot = lambda scene: capture(page, f"{prefix}-{scene}.png")
         shot("inicio")
+        # Navigate through both advanced filters and the regular catalog without changing stock.
+        page.locator("#advancedFilterButton").click()
+        visible(page,"#catalogFilterModal")
+        hidden(page,"#floatingCartBubble")
+        page.locator("#catalogFilterSizes .catalogSizeChoice").first.click()
+        page.locator("#catalogFilterColors .catalogColorChoice").first.click()
+        expect(page.locator("#advancedFilterCount")).to_have_text("2")
+        assert page.locator(".catalogFilterCard").evaluate("el => el.scrollWidth <= el.clientWidth + 2")
+        shot("filtros")
+        page.locator(".catalogApplyFilters").click()
+        hidden(page,"#catalogFilterModal")
+        page.locator("#advancedFilterButton").click()
+        page.locator(".catalogClearFilters").click()
+        page.locator(".catalogApplyFilters").click()
+        hidden(page,"#advancedFilterCount")
+        expect(page.locator("#catalog details.card")).to_have_count(2)
 
         card.locator(".compactFavoriteBtn").click()
         expect(page.locator("#favoritesCount")).to_have_text("1")
@@ -228,6 +245,46 @@ def scenario(browser, size, viewport, theme, html):
         expect(page.locator("#darkModeRow")).to_have_attribute("aria-checked", "false" if theme == "dark" else "true")
         page.locator("#accountDrawer .accountDrawerClose").click()
         hidden(page, "#accountDrawer")
+        # Branding editing is tested with an isolated role fixture only in the raw source.
+        # The public Pages demo remains read-only.
+        if "AMBIENTE TESTE · DADOS FICTÍCIOS" not in html:
+            assert not page.evaluate("canEditVisualIdentity()")
+            assert not page.evaluate("storeVisualIdentity({brandName:'Denied'})")
+            page.evaluate("window.almamackAccess={role:'admin_total'};openVisualIdentitySettings()")
+            visible(page,"#visualIdentityAdmin")
+            page.locator("#visualBrandName").fill("Atelier Teste")
+            page.locator("#visualPrimaryColor").fill("#d9e8ff")
+            page.locator("#visualSecondaryColor").fill("#13487f")
+            page.locator("#visualGoldColor").fill("#c4a66c")
+            stream=BytesIO()
+            Image.new("RGB",(60,40),(45,80,120)).save(stream,format="PNG")
+            logo={"name":"logo-teste.png","mimeType":"image/png","buffer":stream.getvalue()}
+            page.locator("#visualLogoFile").set_input_files(logo)
+            visible(page,"#visualLogoPreviewImg")
+            page.locator("#visualIdentityAdmin button[onclick='clearVisualLogo()']").click()
+            hidden(page,"#visualLogoPreviewImg")
+            page.locator("#visualLogoFile").set_input_files(logo)
+            visible(page,"#visualLogoPreviewImg")
+            page.locator("#visualIdentityAdmin button[onclick='saveVisualIdentity()']").click()
+            hidden(page,"#visualIdentityAdmin")
+            expect(page.locator("#catalogBrandName")).to_have_text("Atelier Teste")
+            visible(page,"#catalogBrandLogo")
+            assert page.evaluate("currentVisualIdentity().logo.startsWith('data:image/png;base64,')")
+            assert page.evaluate("currentVisualIdentity().secondary==='#13487f' && currentVisualIdentity().gold==='#c4a66c'")
+            expect(page.locator("#catalogQuickFilters button.active")).to_have_css("background-color","rgb(217, 232, 255)")
+            expect(page.locator("#catalogQuickFilters button.active")).to_have_css("color","rgb(0, 0, 0)")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            # Reapply the persisted branding and check both light/dark contrast decisions.
+            page.evaluate("applyVisualIdentity(currentVisualIdentity());openVisualIdentitySettings()")
+            expect(page.locator("#visualBrandName")).to_have_value("Atelier Teste")
+            visible(page,"#visualLogoPreviewImg")
+            page.locator("#visualIdentityAdmin button[onclick='resetVisualIdentity()']").click()
+            hidden(page,"#visualLogoPreviewImg")
+            page.locator("#visualIdentityAdmin .adminBack").click()
+            expect(page.locator("#catalogBrandName")).to_have_text("ELODY ESSÊNCIA")
+            hidden(page,"#catalogBrandLogo")
+            expect(page.locator("#catalogQuickFilters button.active")).to_have_css("color","rgb(255, 255, 255)")
+            page.evaluate("window.almamackAccess={}")
         assert not writes, "Se intentó una escritura: bloqueada"
         assert not errors, f"Errores JS: {len(errors)}"
         return {"scenario": prefix, "status": "failed" if interaction_failures else "passed",
