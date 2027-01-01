@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = readFileSync(resolve(root, "index.html"), "utf8");
 // Fail closed: new source revisions must be reviewed for exported data and integrations.
-const reviewed = "959eabb625e0bd55ba71a25430afe6436c429863911f7af8eb1b19110b874b14";
+const reviewed = "a8c7c6767182d5e682cf4f6ef0b54ae660d1a56b054628264c8d54e09ce0ebb3";
 assert.equal(createHash("sha256").update(source).digest("hex"), reviewed, "Unreviewed catalog revision");
 
 function replaceOnce(text, regexp, replacement) {
@@ -42,7 +42,7 @@ html = replaceOnce(html, /<title>[^<]*<\/title>/, '<title>Elody Essência | Cat�
 html = replaceOnce(html, /^<\/head>$/m, '<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="' + csp + '"><style>#testEnvironmentLabel{display:block;background:#8f0f25;color:white;font:700 8px/1.25 system-ui,sans-serif;text-align:center;padding:2px 5px;margin-top:3px;border-radius:3px;letter-spacing:.04em;white-space:nowrap} .catalog-dark-mode #testEnvironmentLabel{background:#fae5e5;color:#4d1020}.testAdminBadge{background:#8f0f25;color:#fff;font:700 10px/1.5 system-ui,sans-serif;padding:5px 10px;text-align:center;border-radius:4px;flex-basis:100%;min-width:0;white-space:normal}.adminWorkspaceHeader:has(.testAdminBadge){flex-wrap:wrap}.adminWorkspace :disabled,.appDialog :disabled{opacity:.72}</style></head>');
 html = replaceOnce(html, /(<div class="compactBrandSubRow">[^\n]*<\/div>)/, '$1\n<div id="testEnvironmentLabel" role="status">AMBIENTE TESTE · DADOS FICTÍCIOS</div>');
 html = replaceOnce(html, /(<header class="elodyMainHeader compactFashionHeader">)/, '$1\n'+updateBanner);
-html = replaceOnce(html, /(<section class="customerBox" style="box-shadow:none;margin-bottom:10px">)/, orderNotice+'\n$1');
+html = replaceOnce(html, /(<div class="orderLayout">)/, orderNotice+'\n$1');
 html = replaceOnce(html, /<\/style><\/head>/, updateStyles+blingStyles+'</style></head>');
 html = replaceOnce(html, /<div class="settingsLabel">Atacado<\/div><div class="settingsGroup" style="padding:16px"><div class="field"><label>Mínimo TOTAL de peças para atacado<\/label>/, m=>blingPanel+m);
 // Explicit fixture-only checkout. No collection of personal data.

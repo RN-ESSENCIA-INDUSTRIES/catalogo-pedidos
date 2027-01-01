@@ -184,10 +184,30 @@ def scenario(browser, size, viewport, theme, html):
         page.locator("#floatingCartBubble").click()
         visible(page, "#pedido")
         hidden(page, "#floatingCartBubble")
+        expect(page.locator("#pedido")).to_have_attribute("data-order-step","review")
+        for field in ("#customerName","#customerPhone","#customerNotes"):
+            hidden(page, field)
+        hidden(page, "#orderSubmit")
+        visible(page, "#orderContinue")
         expect(page.locator(".orderQtyInput")).to_have_value("1")
         page.locator(".orderQtyEditor .plus").click()
         expect(page.locator(".orderQtyInput")).to_have_value("2")
+        assert page.locator("#pedido").evaluate("el => el.scrollWidth <= el.clientWidth + 2")
+        total=page.locator("#pedidoTotais .totalLine.big").inner_text()
         shot("carrito")
+        page.locator("#orderContinue").click()
+        expect(page.locator("#pedido")).to_have_attribute("data-order-step","checkout")
+        visible(page,"#orderCheckout")
+        visible(page,"#customerName")
+        hidden(page,"#orderReview")
+        visible(page,"#orderSubmit")
+        assert page.locator("#pedidoTotais .totalLine.big").inner_text()==total
+        assert page.locator("#pedido").evaluate("el => el.scrollWidth <= el.clientWidth + 2")
+        page.locator("#pedido .orderBack").click()
+        expect(page.locator("#pedido")).to_have_attribute("data-order-step","review")
+        hidden(page,"#customerName")
+        expect(page.locator(".orderQtyInput")).to_have_value("2")
+        assert page.locator("#pedidoTotais .totalLine.big").inner_text()==total
         try:
             page.locator("#pedido .orderBack").click()
         except Exception:
