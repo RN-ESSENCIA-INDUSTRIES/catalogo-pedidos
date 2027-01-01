@@ -143,6 +143,10 @@ def scenario(browser, size, viewport, theme, html):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Desbordamiento horizontal"
         prefix = f"{size}-{theme}"
         shot = lambda scene: capture(page, f"{prefix}-{scene}.png")
+        # Verify actual rendered contrast/brand color in both themes, not only stored tokens.
+        for selector in ("#catalogQuickFilters button.active","#floatingCartBubble"):
+            expect(page.locator(selector)).to_have_css("background-color","rgb(143, 15, 37)")
+            expect(page.locator(selector)).to_have_css("color","rgb(255, 255, 255)")
         shot("inicio")
         # Navigate through both advanced filters and the regular catalog without changing stock.
         page.locator("#advancedFilterButton").click()
@@ -174,6 +178,8 @@ def scenario(browser, size, viewport, theme, html):
         hidden(page, "#floatingCartBubble")
         expect(page.locator("#productDetailTitle")).to_have_text("Modelo Teste A")
         expect(page.locator("#productDetailStage img")).to_have_attribute("src", image("#78334e"))
+        expect(page.locator("#productDetailOptions .sizeBtn.active")).to_have_css("background-color","rgb(143, 15, 37)")
+        expect(page.locator("#productDetailOptions .sizeBtn.active")).to_have_css("color","rgb(255, 255, 255)")
         shot("detalle")
         royal = page.locator("#productDetailOptions .colorOption").filter(has_text="Royal")
         expect(royal.locator(".colorSwatch")).to_have_css("background-color", "rgb(36, 102, 140)")

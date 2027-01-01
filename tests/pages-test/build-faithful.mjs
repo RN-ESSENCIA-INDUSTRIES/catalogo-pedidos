@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const source = readFileSync(resolve(root, "index.html"), "utf8");
 // Fail closed: new source revisions must be reviewed for exported data and integrations.
-const reviewed = "8cc9bc032602ff6cfba8c3a97923059c18c07f55fcf67faa2f98a3aea6391a58";
+const reviewed = "5703d59f276947f8eef1532b7862c8bf5aa0e8a779acd81ca8e3416f72f1d4f9";
 assert.equal(createHash("sha256").update(source).digest("hex"), reviewed, "Unreviewed catalog revision");
 
 function replaceOnce(text, regexp, replacement) {
