@@ -9,3 +9,4 @@
 - [x] US-013b: evaluar si una referencia en espera sigue siendo elegible en el momento de un posible despacho simulado y probar aislamiento, reconexión, lectura y revocación.
 - [x] US-013c: reservar como máximo un intento elegible por referencia en un fixture en memoria y probar deduplicación, reevaluación y ámbitos independientes.
 - [x] US-013d: persistir la reserva ficticia y verificar reapertura, aislamiento, reevaluación y rollback local.
+- [x] US-013e · Verificar con procesos independientes que una carrera conserva una sola reserva y que una lectura caducada no revela el resultado del arbitraje.

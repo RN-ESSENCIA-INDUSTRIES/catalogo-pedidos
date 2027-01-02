@@ -42,3 +42,7 @@ La reserva es síncrona dentro de una instancia de prueba. Guarda solo la clave 
 El registro de intentos ficticios conserva una sola reserva por referencia al cerrar y reabrir un archivo SQLite dedicado. Bajo el bloqueo de escritura, la evaluación de US-013b usa el reloj confiable del fixture y valida la vigencia de las lecturas antes de consultar la clave. Un aviso que ya no es elegible conserva su motivo y no revela ni crea una reserva. Dos conexiones al mismo archivo comparten la restricción de unicidad.
 
 El archivo registra únicamente la clave compuesta de IDs ficticios. Una reserva no equivale a entrega. Quedan pendientes la retención, el estado de entrega, la recuperación de intentos interrumpidos y el backend autorizado con lecturas de servidor transaccionales.
+
+## US-013e · Arbitraje de reservas entre procesos de prueba
+
+Dos procesos Node independientes abren el mismo fixture SQLite y esperan una señal común para intentar reservar un aviso elegible con la misma referencia. Exactamente uno debe obtener `reserved` y el otro `already-reserved`. Un tercer proceso con una lectura caducada recibe `state-unverified` aunque compita por la misma referencia. Al reabrir el archivo queda una sola clave ficticia. La prueba verifica arbitraje local por archivo. La coordinación distribuida y el despacho siguen pendientes.

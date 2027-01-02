@@ -12,3 +12,5 @@
 8. US-013c prueba deduplicación de un intento ficticio en una instancia en memoria. Reutilizar la evaluación justo antes de reservar y excluir el módulo de Pages. Validar que reconexión, lectura, revocación o estado incompleto no consuman ni revelen una reserva.
 
 9. US-013d añade un fixture SQLite dedicado para conservar la deduplicación al reabrir el archivo. Usar un identificador de aplicación y versión, una escritura atómica por clave y un reloj inyectado. Probar reapertura, conexiones independientes, fallo de inserción y reevaluación antes de deduplicar. Excluirlo de Pages.
+
+10. US-013e verifica el árbitro SQLite existente con procesos separados, una barrera antes de reservar y una referencia de prueba compartida. Incluir un participante con evidencia caducada. Comprobar resultados y número de filas al reabrir. Verificar la regresión y la equivalencia del paquete Pages.

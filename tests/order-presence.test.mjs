@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -238,4 +240,67 @@ test('existing foreign SQLite files and symlinks are rejected', t => {
   rmSync(path);
   symlinkSync(join(directory, 'missing.sqlite'), path);
   assert.throws(() => openSyntheticNoticeClaims({ directory }), /INVALID_FIXTURE_DATABASE_PATH/);
+});
+
+test('independent processes racing for a notice store one claim and suppress it for stale evidence', { timeout:15000 }, async t => {
+  const directory = claimDirectory(t);
+  openSyntheticNoticeClaims({ directory }).close();
+  const moduleUrl = new URL('../domain/order-notice-claim-fixture.mjs', import.meta.url).href;
+  const workerScript = `
+    import { openSyntheticNoticeClaims } from ${JSON.stringify(moduleUrl)};
+    const { directory, now, input } = JSON.parse(process.argv[1]);
+    const claims = openSyntheticNoticeClaims({ directory, clock:() => now });
+    process.once('message', () => {
+      try {
+        console.log(JSON.stringify(claims.reserve(input)));
+      } finally {
+        claims.close();
+        process.disconnect();
+      }
+    });
+    process.send('ready');
+  `;
+
+  const workers = [1000, 1000, 1020].map(now => {
+    const payload = JSON.stringify({ directory, now, input:dispatchInput() });
+    const child = spawn(process.execPath, ['--input-type=module', '-e', workerScript, payload], {
+      stdio:['ignore', 'pipe', 'pipe', 'ipc'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', chunk => { stdout += chunk; });
+    child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
+    const closed = once(child, 'close');
+    const ready = Promise.race([
+      once(child, 'message').then(([message]) => assert.equal(message, 'ready')),
+      closed.then(() => assert.fail(`Worker closed before the reservation barrier: ${stderr}`)),
+    ]);
+    return { child, ready, closed, output:() => JSON.parse(stdout), error:() => stderr };
+  });
+
+  try {
+    await Promise.all(workers.map(worker => worker.ready));
+    assert.equal(new Set(workers.map(worker => worker.child.pid)).size, 3);
+    await Promise.all(workers.map(({ child }) => new Promise((resolve, reject) => {
+      child.send('reserve', error => error ? reject(error) : resolve());
+    })));
+    const exits = await Promise.all(workers.map(worker => worker.closed));
+    exits.forEach(([code, signal], index) => {
+      assert.equal(signal, null);
+      assert.equal(code, 0, workers[index].error());
+    });
+    const [first, second, stale] = workers.map(worker => worker.output());
+    assert.deepEqual([first, second].sort(), ['already-reserved', 'reserved']);
+    assert.equal(stale, 'state-unverified');
+  } finally {
+    for (const { child } of workers) if (child.exitCode === null) child.kill();
+    await Promise.allSettled(workers.map(worker => worker.closed));
+  }
+
+  const db = new DatabaseSync(join(directory, 'catalogo-notice-claims-fixture.sqlite'), { readOnly:true });
+  try {
+    assert.equal(db.prepare('SELECT count(*) AS count FROM notice_claims').get().count, 1);
+  } finally {
+    db.close();
+  }
 });
