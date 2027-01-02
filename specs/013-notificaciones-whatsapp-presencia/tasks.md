@@ -8,3 +8,4 @@
 - [x] US-013a: clasificar una instantánea ficticia de presencia multidispositivo con rechazo seguro de lectura incompleta o inválida.
 - [x] US-013b: evaluar si una referencia en espera sigue siendo elegible en el momento de un posible despacho simulado y probar aislamiento, reconexión, lectura y revocación.
 - [x] US-013c: reservar como máximo un intento elegible por referencia en un fixture en memoria y probar deduplicación, reevaluación y ámbitos independientes.
+- [x] US-013d: persistir la reserva ficticia y verificar reapertura, aislamiento, reevaluación y rollback local.

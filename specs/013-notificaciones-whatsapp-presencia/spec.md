@@ -36,3 +36,9 @@ Solo una lectura válida, un evento vigente sin leer y un titular offline en la 
 Un árbitro en memoria reevalúa US-013b en cada intento. Solo un aviso elegible puede reservarse. La primera reserva devuelve `reserved`. Otra reserva elegible de la misma organización, tienda, titular, pedido y versión devuelve `already-reserved`. Una evaluación negativa conserva su motivo aunque exista una reserva anterior y nunca consume una clave. Las versiones y ámbitos autorizados conservan claves independientes.
 
 La reserva es síncrona dentro de una instancia de prueba. Guarda solo la clave compuesta y devuelve un código sin datos de contacto ni contenido. El consumidor debe proporcionar estado actual del servidor. Persistencia, concurrencia multiproceso, caducidad de reservas, reintentos de proveedor y envío se especificarán por separado.
+
+## US-013d · Reserva durable de prueba
+
+El registro de intentos ficticios conserva una sola reserva por referencia al cerrar y reabrir un archivo SQLite dedicado. Bajo el bloqueo de escritura, la evaluación de US-013b usa el reloj confiable del fixture y valida la vigencia de las lecturas antes de consultar la clave. Un aviso que ya no es elegible conserva su motivo y no revela ni crea una reserva. Dos conexiones al mismo archivo comparten la restricción de unicidad.
+
+El archivo registra únicamente la clave compuesta de IDs ficticios. Una reserva no equivale a entrega. Quedan pendientes la retención, el estado de entrega, la recuperación de intentos interrumpidos y el backend autorizado con lecturas de servidor transaccionales.

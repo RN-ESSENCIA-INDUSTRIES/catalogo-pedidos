@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { openSyntheticNoticeClaims } from '../domain/order-notice-claim-fixture.mjs';
 import { classifyOrderPresence, createOrderNoticeClaimFixture, evaluateOrderNotice } from '../domain/order-presence.mjs';
 
 const scope = { organizationId:'org-test', storeId:'store-test', customerId:'owner-test' };
@@ -163,4 +168,74 @@ test('unique keys retain all scope dimensions and version without delimiter coll
     assert.equal(reserve(input), 'reserved');
     assert.equal(reserve(input), 'already-reserved');
   }
+});
+
+function claimDirectory(t) {
+  const directory = mkdtempSync(join(tmpdir(), 'notice-claims-test-'));
+  t.after(() => rmSync(directory, { recursive:true, force:true }));
+  return directory;
+}
+
+test('durable reservation survives reopening and is shared between independent connections', t => {
+  const directory = claimDirectory(t);
+  const open = () => openSyntheticNoticeClaims({ directory, clock:() => 1000 });
+  const first = open();
+  const second = open();
+  try {
+    assert.equal(first.reserve(dispatchInput()), 'reserved');
+    assert.equal(second.reserve(dispatchInput()), 'already-reserved');
+    const candidate = { ...queuedNotice, version:3 };
+    assert.equal(second.reserve(dispatchInput({ candidate, dispatchState:{ ...currentState, ...candidate } })), 'reserved');
+  } finally {
+    second.close();
+    first.close();
+  }
+  const reopened = open();
+  try {
+    assert.equal(reopened.reserve(dispatchInput()), 'already-reserved');
+  } finally {
+    reopened.close();
+  }
+});
+
+test('durable reservation reevaluates from the fixture clock before exposing duplicate status', t => {
+  let now = 1020;
+  const db = openSyntheticNoticeClaims({ directory:claimDirectory(t), clock:() => now });
+  try {
+    assert.equal(db.reserve(dispatchInput()), 'state-unverified');
+    now = 1000;
+    assert.equal(db.reserve(dispatchInput()), 'reserved');
+    assert.equal(db.reserve(dispatchInput({ dispatchState:{ ...currentState, consented:false } })), 'channel-ineligible');
+    assert.equal(db.reserve(dispatchInput({ snapshot:{ ...presenceSnapshot, sessions:[session()] } })), 'customer-online');
+  } finally {
+    db.close();
+  }
+});
+
+test('insertion failure rolls back and leaves the synthetic reference free for retry', t => {
+  const directory = claimDirectory(t);
+  const ledger = openSyntheticNoticeClaims({ directory, clock:() => 1000 });
+  const db = new DatabaseSync(join(directory, 'catalogo-notice-claims-fixture.sqlite'));
+  try {
+    db.exec("CREATE TRIGGER test_fail BEFORE INSERT ON notice_claims BEGIN SELECT RAISE(ABORT,'TEST_FAILURE'); END");
+    assert.throws(() => ledger.reserve(dispatchInput()), /TEST_FAILURE/);
+    assert.equal(db.prepare('SELECT count(*) AS count FROM notice_claims').get().count, 0);
+    db.exec('DROP TRIGGER test_fail');
+    assert.equal(ledger.reserve(dispatchInput()), 'reserved');
+  } finally {
+    db.close();
+    ledger.close();
+  }
+});
+
+test('existing foreign SQLite files and symlinks are rejected', t => {
+  const directory = claimDirectory(t);
+  const path = join(directory, 'catalogo-notice-claims-fixture.sqlite');
+  const db = new DatabaseSync(path);
+  db.exec('CREATE TABLE foreign_table (id INTEGER)');
+  db.close();
+  assert.throws(() => openSyntheticNoticeClaims({ directory }), /UNRECOGNIZED_FIXTURE_DATABASE/);
+  rmSync(path);
+  symlinkSync(join(directory, 'missing.sqlite'), path);
+  assert.throws(() => openSyntheticNoticeClaims({ directory }), /INVALID_FIXTURE_DATABASE_PATH/);
 });

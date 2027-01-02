@@ -10,3 +10,5 @@
 7. US-013b reutiliza la clasificación 013a y añade un verificador puro de alcance, versión vigente, vigencia, lectura, habilitación y consentimiento. Probar la evaluación repetida antes de un despacho ficticio. Aislar del build de Pages. La futura cola deberá arbitrar concurrencia y reevaluar con fuentes autenticadas antes de toda acción de proveedor.
 
 8. US-013c prueba deduplicación de un intento ficticio en una instancia en memoria. Reutilizar la evaluación justo antes de reservar y excluir el módulo de Pages. Validar que reconexión, lectura, revocación o estado incompleto no consuman ni revelen una reserva.
+
+9. US-013d añade un fixture SQLite dedicado para conservar la deduplicación al reabrir el archivo. Usar un identificador de aplicación y versión, una escritura atómica por clave y un reloj inyectado. Probar reapertura, conexiones independientes, fallo de inserción y reevaluación antes de deduplicar. Excluirlo de Pages.
